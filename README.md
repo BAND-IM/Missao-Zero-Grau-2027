@@ -21,6 +21,8 @@ As credenciais ficam em `backend/.env` (modelo em `.env.example`). Não envie es
 
 Com o servidor aberto, acesse `http://localhost:8027/` e compare a tabela com a story do SAC. **Atualizar dados** lê o Datasphere de novo, sempre no mês atual. Os arquivos ficam em `validacao/`.
 
+**Na internet:** https://band-im.github.io/Missao-Zero-Grau-2027/ (pública). É republicada a cada leitura automática. O botão **Atualizar dados** não aparece nela; para ler na hora, use o Actions.
+
 ## Atualização automática
 
 O GitHub Actions (`.github/workflows/atualizar-dados.yml`) lê o Datasphere todos os dias, das 7h às 19h de 2 em 2 horas e às 22h, e grava `api/` e `dados/`. Para rodar na hora: aba **Actions > Atualizar dados > Run workflow**.

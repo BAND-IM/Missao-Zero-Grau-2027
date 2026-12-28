@@ -1,0 +1,46 @@
+# Publica no GitHub Pages só a tela de validação e os JSON de api/v1.
+name: Publicar tela de validação
+
+on:
+  push:
+    branches: [main]
+    paths: ["validacao/**", "api/**", ".github/workflows/publicar-tela.yml"]
+  # O commit do robô não dispara o "push" acima; por isso a tela sai também ao fim de cada leitura
+  workflow_run:
+    workflows: ["Atualizar dados (Datasphere)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Montar o site
+        run: |
+          mkdir -p _site/api
+          cp -r validacao _site/validacao
+          cp -r api/v1 _site/api/v1
+          echo '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Missão Zero Grau</title><meta http-equiv="refresh" content="0; url=validacao/"><a href="validacao/">Abrir a tela de validação</a></html>' > _site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: pages
+        uses: actions/deploy-pages@v4
