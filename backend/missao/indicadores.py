@@ -1,0 +1,128 @@
+"""indicadores.py: transforma as linhas do Datasphere nos indicadores. Sem rede e sem arquivos."""
+from __future__ import annotations
+
+from collections import defaultdict
+
+from . import regras as R
+
+
+def meses_do_trimestre(mes: str) -> list[str]:
+    inicio = (int(mes[4:]) - 1) // 3 * 3 + 1
+    return [f"{mes[:4]}{m:02d}" for m in range(inicio, inicio + 3)]
+
+
+def id_trimestre(mes: str) -> str:
+    return f"{mes[:4]}T{(int(mes[4:]) - 1) // 3 + 1}"
+
+
+def pct(parte: float | None, todo: float | None) -> float | None:
+    """Percentual com 2 casas, truncado (99,999 não vira 100 e não muda a faixa de pontos)."""
+    if parte is None or not todo:
+        return None
+    return int(round(parte / todo * 1e6) / 100) / 100
+
+
+def cpi_apresentacao(ativas, meta, venda_zero, perdidos) -> float | None:
+    """(Ativas + Meta - Venda Zero - Perdidas) / (Ativas + Meta + Perdidas); Ativas = base instalada."""
+    if None in (ativas, meta, venda_zero, perdidos):
+        return None
+    return pct(ativas + meta - venda_zero - perdidos, ativas + meta + perdidos)
+
+
+def cpi_sac(base, venda_zero, perdidos) -> float | None:
+    """(Base - Venda Zero - Perdidos) / Base."""
+    return None if None in (base, venda_zero, perdidos) else pct(base - venda_zero - perdidos, base)
+
+
+def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str]]:
+    """({rota: supervisão}, supervisões em que a segmentação Mista tem mais clientes)."""
+    por_rota: dict = defaultdict(lambda: defaultdict(float))
+    por_sv: dict = defaultdict(lambda: defaultdict(float))
+    for l in linhas:
+        if l["sv"]:
+            por_rota[l["rota"]][l["sv"]] += l["clientes"]
+            por_sv[l["sv"]][l["segmentacao"]] += l["clientes"]
+    rotas = {r: max(s, key=s.get) for r, s in por_rota.items()}
+    return rotas, sorted(s for s, g in por_sv.items() if max(g, key=g.get) == R.SEGMENTACAO_MISTA
+                         and s.split(".")[0] in R.GERENCIAS)
+
+
+class Calculo:
+    def __init__(self, dados: dict, foto: dict | None = None, parque: dict | None = None):
+        self.d = dados
+        self.foto = foto                    # {medida: {"gc": {...}, "sv": {...}}} ou None (indisponível)
+        self.parque = parque                # {"gc": {...}, "sv": {...}} ou None
+        self.rota_sv, self.mistas = estrutura_rotas(dados["estrutura"])
+
+    def _fluxo(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
+        return sum(l["valor"] for l in self.d[nome] if l[campo] in ids and l["mes"] in meses)
+
+    def _volume(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
+        def dono(rota):
+            sv = self.rota_sv.get(rota, "")
+            return sv if campo == "sv" else sv.split(".")[0]
+        return sum(l["valor"] for l in self.d[nome] if l["mes"] in meses and dono(l["rota"]) in ids)
+
+    def _meta(self, ids: set[str], meses: list[str]) -> float | None:
+        """Soma das metas; None se faltar qualquer gerência ou mês (meta parcial daria atingimento falso)."""
+        if any(m in R.MESES_INCENTIVO for m in meses):
+            return self._meta_incentivo(ids, meses)
+        metas = {(l["gc"], l["mes"]): l["valor"] for l in self.d["metas"]}
+        chaves = [(g, m) for g in ids for m in meses]
+        return sum(metas[c] for c in chaves) if all(c in metas for c in chaves) else None
+
+    @staticmethod
+    def _meta_incentivo(ids: set[str], meses: list[str]) -> float | None:
+        """Metas do slide. None quando os ids não formam GCs completas (ex.: só Gurupi, que tem meta com Porangatu)."""
+        if not all(m in R.MESES_INCENTIVO for m in meses):
+            return None
+        faltam = set(ids)
+        total = 0
+        for grupo, meta in R.METAS_INCENTIVO.items():
+            if set(R.AGRUPADAS[grupo]) <= faltam:
+                total += meta
+                faltam -= set(R.AGRUPADAS[grupo])
+        return None if faltam else total * len(meses)
+
+    def bloco(self, campo: str, ids: list[str], meses: list[str]) -> dict:
+        ids = set(ids)
+        inst, ret = (self._fluxo(n, campo, ids, meses) for n in ("instalacoes", "retiradas"))
+        foto = {n: sum(self.foto[n][campo].get(i, 0) for i in ids) if self.foto else None for n in R.FOTO}
+        parque = sum(self.parque[campo].get(i, 0) for i in ids) if self.parque else None
+        meta = self._meta(ids, meses) if campo == "gc" else None
+        v_meta, v_real = (self._volume(n, campo, ids, meses) for n in ("volume_meta", "volume_real"))
+        base, vz, perd = foto["base_instalada"], foto["venda_zero"], foto["perdidos"]
+        return {
+            "instalacao": {"parque_inicial": parque, "instalacoes": inst, "retiradas": ret, "liquida": inst - ret,
+                           "meta": None if meta is None else round(meta, 2), "atingimento_pct": pct(inst - ret, meta)},
+            "cpi": {"base_instalada": base, "venda_zero": vz, "perdidos": perd,
+                    "cpi_pct": cpi_apresentacao(base, meta, vz, perd), "cpi_sac_pct": cpi_sac(base, vz, perd)},
+            "volume_refri": {"meta": round(v_meta, 2) or None, "realizado": round(v_real, 2),
+                             "atingimento_pct": pct(v_real, v_meta)},
+            "lista_foco": {"status": "pendente", "ativacoes_foco": None, "percentual": None},
+        }
+
+    def niveis(self, meses: list[str], gm_sm: dict[str, list[str]]) -> dict:
+        return {
+            "empresa": self.bloco("gc", list(R.GERENCIAS), meses),
+            "incentivo": self.bloco("gc", [g for gs in R.AGRUPADAS.values() for g in gs], meses),
+            "gerencias": [{"id": g, "nome": n, **self.bloco("gc", [g], meses)} for g, n in R.GERENCIAS.items()],
+            "gerencias_agrupadas": [{"id": i, "nome": " + ".join(R.GERENCIAS[g] for g in gs), "gerencias": gs,
+                                     **self.bloco("gc", gs, meses)} for i, gs in R.AGRUPADAS.items()],
+            "gm_sm": [{"id": n, "nome": n, "gerencias": gs, **self.bloco("gc", gs, meses)} for n, gs in gm_sm.items()],
+            "supervisoes_mistas": [{"id": s, "gerencia": s.split(".")[0], **self.bloco("sv", [s], meses)}
+                                   for s in self.mistas],
+        }
+
+
+def resumir_foto(dados: dict) -> dict:
+    """{medida: {"gc": {id: total}, "sv": {id: total}}} das medidas de situação atual."""
+    saida = {}
+    for nome in R.FOTO:
+        saida[nome] = {"gc": defaultdict(float), "sv": defaultdict(float)}
+        for l in dados[nome]:
+            saida[nome]["gc"][l["gc"]] += l["valor"]
+            if l["sv"]:
+                saida[nome]["sv"][l["sv"]] += l["valor"]
+        saida[nome] = {k: dict(v) for k, v in saida[nome].items()}
+    return saida

@@ -1,0 +1,80 @@
+# API Missão Zero Grau 2027
+
+Guia para quem vai construir o front. A API entrega **dados e indicadores**. Pontos, gatilhos, ranking e prêmios são calculados no front.
+
+## Como acessar
+
+São arquivos JSON. Para começar sem credenciais, use a pasta `exemplos/v1/`: ela tem o mesmo formato, com **realizados fictícios** (`"simulado": true`) e as metas de instalação de 2027.
+
+Com o projeto na sua máquina e Python 3.12 instalado:
+
+```
+cd backend
+python servidor.py --exemplos
+```
+
+Endereço: `http://localhost:8027/v1/index.json`. O servidor atende somente páginas abertas na própria máquina (`localhost`).
+
+| Arquivo | Conteúdo |
+|---|---|
+| `index.json` | Leia primeiro: data da atualização, mês e trimestre de referência, períodos disponíveis, gerências e pendências |
+| `meses/{AAAAMM}.json` | Indicadores de um mês, ex.: `meses/202702.json` |
+| `trimestres/{AAAA}T{N}.json` | Indicadores do trimestre, ex.: `trimestres/2027T1.json`. É a base da apuração |
+
+## Níveis
+
+Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo bloco de indicadores:
+
+| Campo | O que é |
+|---|---|
+| `incentivo` | Total das GCs do incentivo, **sem a AT**. É o que se compara com a meta da BAND (389 por mês, 1.167 por trimestre) |
+| `empresa` | Total das 16 gerências, com a AT, para conferir com o SAC. Em 2027 vem sem meta de instalação |
+| `gerencias` | Uma por gerência (`AN`, `AP`...) |
+| `gerencias_agrupadas` | Agrupamento da apresentação: `GU_PO`, `RI_UR`, `IT_MO`, `PA_DI` e as demais sozinhas. **Use este nível no ranking de GC**, pois é nele que existe a meta. A `AT` não entra: ela segue a regra Segmentada |
+| `gm_sm` | Um por GM/SM. Vem vazio até definirmos as gerências de cada um |
+| `supervisoes_mistas` | Supervisões em que a maioria dos clientes é da segmentação Mista. Os números incluem todas as rotas da supervisão |
+
+## Bloco de indicadores
+
+```json
+{
+  "instalacao": { "parque_inicial": 2936, "instalacoes": 44, "retiradas": 20, "liquida": 24, "meta": 36, "atingimento_pct": 66.66 },
+  "cpi": { "base_instalada": 2960, "venda_zero": 120, "perdidos": 16, "cpi_pct": 94.95, "cpi_sac_pct": 95.4 },
+  "volume_refri": { "meta": 372000, "realizado": 341000, "atingimento_pct": 91.66 },
+  "lista_foco": { "status": "pendente", "ativacoes_foco": null, "percentual": null }
+}
+```
+
+| Campo | Significado |
+|---|---|
+| `instalacao.parque_inicial` | Geladeiras no mercado em 31/12/2026 |
+| `instalacao.liquida` | `instalacoes - retiradas` no período |
+| `instalacao.atingimento_pct` | `liquida / meta`. Pode ser negativo |
+| `cpi.cpi_pct` | **Use este no gatilho.** `(ativas + meta - venda zero - perdidas) / (ativas + meta + perdidas)`, com a base instalada como "ativas" e a meta de instalação do período |
+| `cpi.cpi_sac_pct` | Fórmula do relatório do SAC, só para conferência |
+| `volume_refri` | Refrigerantes, realizado contra a meta |
+
+Regras de leitura:
+
+- **Metas de instalação de 2027:** vêm do slide "Metas 2027" (janeiro a setembro). Em `gerencias`, as que formam pares (GU, PO, RI, UR, IT, MO, PA e DI) vêm com meta `null`, porque só existe a meta conjunta.
+- **AT:** aparece em `gerencias` só para conferência. Não a inclua no ranking nem no resultado da BAND.
+- **`null` é "sem dado", não zero.** A meta só aparece quando todos os meses do período estão carregados.
+- **Percentuais têm duas casas e não são arredondados para cima.** 89,999% vem como `89.99`. Compare direto com 90, 100 e 120, sem arredondar antes.
+- Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` eles vêm zerados e aparecem só na gerência.
+- Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
+- Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.
+
+## Regras para calcular no front
+
+Da apresentação do incentivo, por trimestre:
+
+- **Pontos de instalação:** abaixo de 90% = 0; de 90% até menos de 100% = 90; a partir de 100% = 100, mais 2 por ponto percentual, com teto de 140 em 120%.
+- **Lista Foco:** +50 pontos quando 50% ou mais das geladeiras ativadas forem em clientes da lista. Máximo de 190 pontos.
+- **Gatilhos:** volume de refrigerantes de pelo menos 90% e CPI de pelo menos 85%.
+- **Desempate:** maior CPI, depois maior percentual de volume.
+
+A apresentação não diz se 105,5% vale 110 ou 111 pontos. Confirme antes de programar.
+
+## Antes de publicar números
+
+Leia `comodato_validado` e `pendencias` no `index.json`. Enquanto `comodato_validado` for `false`, instalação e CPI **não podem ser divulgados**: ainda estão em conferência com o SAC.

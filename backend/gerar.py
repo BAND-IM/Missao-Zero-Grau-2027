@@ -1,0 +1,150 @@
+"""
+gerar.py: gera a API (arquivos JSON) da Missão Zero Grau.
+
+    python gerar.py                      mês atual e o trimestre dele
+    python gerar.py --mes 202612         outro mês (base, Venda Zero e perdidos só existem se foram salvos na época)
+    python gerar.py --congelar-parque    salva a foto do parque: rodar em 31/12/2026
+    python gerar.py --simulado           números fictícios em exemplos/, sem credenciais
+"""
+from __future__ import annotations
+
+import argparse
+import gzip
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from missao import regras as R
+from missao.consultas import Datasphere, coletar
+from missao.indicadores import Calculo, id_trimestre, meses_do_trimestre, resumir_foto
+from missao.simulado import Simulado
+from odata import ErroAutenticacao, ErroConfiguracao, ErroOData
+
+RAIZ = Path(__file__).resolve().parent.parent
+BRASILIA = timezone(timedelta(hours=-3))
+
+
+def ler(arquivo: Path):
+    return json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else None
+
+
+def gravar(arquivo: Path, conteudo) -> None:
+    """Grava em temporário e troca, para o front nunca ler um arquivo pela metade."""
+    arquivo.parent.mkdir(parents=True, exist_ok=True)
+    tmp = arquivo.with_suffix(".tmp")
+    tmp.write_text(json.dumps(conteudo, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, arquivo)
+
+
+def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
+    destino = pasta / "parque.json"
+    if agora.strftime("%Y%m") > R.PARQUE_MES and not forcar:
+        sys.exit("O parque de 31/12/2026 não pode mais ser fotografado: o Datasphere já mostra outra data.\n"
+                 "Use --forcar só se aceitar a posição de hoje como ponto de partida.")
+    linhas = fonte.comodato("base_instalada", [])
+    foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})["base_instalada"]
+    if not foto["gc"]:
+        sys.exit("O Datasphere não devolveu o parque. Nada foi gravado.")
+    if detalhar and isinstance(fonte, Datasphere):
+        regra = R.MEDIDAS["base_instalada"]
+        detalhe = fonte.parque_detalhe()
+        conferido = sum(float(l[R.QTD] or 0) for l in detalhe
+                        if all(l[c] in v for c, v in regra["filtros"].items())
+                        and not any(l[c] in v for c, v in regra["excluir"].items()))
+        if conferido != sum(l["valor"] for l in linhas):
+            sys.exit(f"O detalhe ({conferido:.0f}) não fecha com o total do parque. Nada foi gravado; rode de novo.")
+        arquivo = pasta / "parque_detalhe.json.gz"
+        arquivo.parent.mkdir(parents=True, exist_ok=True)
+        tmp = arquivo.with_suffix(".tmp")
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
+            json.dump({"capturado_em": agora.isoformat(timespec="seconds"), "linhas": detalhe}, f, ensure_ascii=False)
+        os.replace(tmp, arquivo)
+        print(f"Detalhe salvo: {len(detalhe)} contratos.")
+    gravar(destino, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+    print(f"Parque salvo em {destino}: {sum(foto['gc'].get(g, 0) for g in R.GERENCIAS):.0f} geladeiras.")
+
+
+def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto) -> list[dict]:
+    itens = [
+        (not R.COMODATO_VALIDADO, "comodato_nao_validado", "Medidas de comodato ainda em conferência com a story do SAC."),
+        (True, "lista_foco", "Origem da Lista Foco ainda não definida."),
+        (True, "metas_supervisao", "Metas de instalação da Supervisão Mista ainda não existem no Datasphere."),
+        (not gm_sm, "gm_sm", "Falta informar as gerências de cada GM/SM em config/gm_sm.json."),
+        (not parque_ok, "parque", "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."),
+        (True, "metas_pares", "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."),
+        (not metas_ok, "metas_trimestre", "Metas de instalação incompletas no trimestre."),
+        (not foto, "foto_mes", "Base, Venda Zero e perdidos deste mês não foram salvos na época."),
+    ]
+    return [{"id": i, "descricao": d} for falta, i, d in itens if falta]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Gera a API da Missão Zero Grau")
+    ap.add_argument("--mes", help="AAAAMM (padrão: mês atual)")
+    ap.add_argument("--congelar-parque", action="store_true")
+    ap.add_argument("--forcar", action="store_true")
+    ap.add_argument("--sem-detalhe", action="store_true", help="não grava o detalhe por contrato (GitHub Actions)")
+    ap.add_argument("--simulado", action="store_true")
+    a = ap.parse_args()
+
+    agora = datetime.now(BRASILIA)
+    atual = agora.strftime("%Y%m")
+    mes = a.mes or ("202702" if a.simulado else atual)
+    if not re.fullmatch(r"20\d{2}(0[1-9]|1[0-2])", mes):
+        ap.error("--mes deve estar no formato AAAAMM, por exemplo 202701")
+    fonte = Simulado() if a.simulado else Datasphere()
+    dados_dir = RAIZ / ("exemplos/dados" if a.simulado else "dados")
+    api = RAIZ / ("exemplos" if a.simulado else "api") / "v1"
+
+    if a.congelar_parque:
+        return congelar_parque(fonte, dados_dir, agora, a.forcar, not a.sem_detalhe)
+
+    eh_atual = a.simulado or mes == atual
+    if not eh_atual and mes > atual:
+        ap.error("--mes não pode ser futuro")
+    trimestre = meses_do_trimestre(mes)
+    dados = coletar(fonte, trimestre, com_foto=eh_atual)
+
+    arq_foto = dados_dir / "fotos" / f"{mes}.json"
+    if eh_atual:
+        foto = resumir_foto(dados)
+        if not foto["base_instalada"]["gc"]:
+            sys.exit("O Datasphere não devolveu a base instalada. Nada foi gravado.")
+        if not a.simulado:
+            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+    else:
+        foto = ler(arq_foto)
+    parque = {k: foto["base_instalada"][k] for k in ("gc", "sv")} if a.simulado else ler(dados_dir / "parque.json")
+    parque_ok = a.simulado or bool(parque and parque["capturado_em"] >= "2026-12-31")
+    if mes <= R.PARQUE_MES:
+        parque = None                       # o ponto de partida só vale para 2027
+    gm_sm = {"Exemplo GM": ["AN", "AP"], "Exemplo SM": ["G1", "G2", "G3"]} if a.simulado else (
+        ler(RAIZ / "config" / "gm_sm.json") or {})
+    if invalidas := {g for gs in gm_sm.values() for g in gs} - set(R.GERENCIAS):
+        sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
+
+    calc = Calculo(dados, foto, parque)
+    cab = {"atualizado_em": agora.isoformat(timespec="seconds"), "simulado": a.simulado,
+           "comodato_validado": R.COMODATO_VALIDADO}
+    mensal, tri = calc.niveis([mes], gm_sm), calc.niveis(trimestre, gm_sm)
+    gravar(api / "meses" / f"{mes}.json", {**cab, "mes": mes, **mensal})
+    gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
+           {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
+    gravar(api / "index.json", {
+        **cab, "mes_referencia": mes, "trimestre_referencia": id_trimestre(mes),
+        "meses": sorted(p.stem for p in (api / "meses").glob("*.json")),
+        "trimestres": sorted(p.stem for p in (api / "trimestres").glob("*.json")),
+        "gerencias": [{"id": g, "nome": n} for g, n in R.GERENCIAS.items()],
+        "notas": [{"titulo": t, "texto": x} for t, x in R.NOTAS],
+        "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto)})
+    print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ErroAutenticacao, ErroConfiguracao, ErroOData) as erro:
+        sys.exit(f"Falha ao ler o Datasphere. Nada foi gravado.\n{erro}")

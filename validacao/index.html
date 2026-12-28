@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Validação da API | Missão Zero Grau</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- media="print": as fontes não seguram a tabela se a rede estiver lenta -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media=\'all\'">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="titulo">
+    <h1>Missão Zero Grau</h1>
+    <p>Validação da API com o SAP Analytics Cloud</p>
+  </div>
+  <div class="acoes">
+    <p class="leitura">Última leitura<br><strong id="leitura">–</strong></p>
+    <button id="atualizar" class="principal" type="button" hidden>Atualizar dados</button>
+  </div>
+</header>
+
+<main>
+  <p id="aviso" class="aviso" role="alert" hidden></p>
+  <p id="estado" class="so-leitor" role="status"></p>
+
+  <div class="controles">
+    <div class="abas" role="tablist" aria-label="Assunto">
+      <button role="tab" id="aba-comodato" aria-controls="painel" aria-selected="true" type="button">Comodato e CPI</button>
+      <button role="tab" id="aba-volume" aria-controls="painel" aria-selected="false" tabindex="-1" type="button">Volume de refrigerantes</button>
+    </div>
+    <div class="filtros">
+      <fieldset class="nivel">
+        <legend class="so-leitor">Nível</legend>
+        <label><input type="radio" name="nivel" value="gerencias" checked><span>Gerência</span></label>
+        <label><input type="radio" name="nivel" value="gerencias_agrupadas"><span>GC do incentivo</span></label>
+        <label><input type="radio" name="nivel" value="supervisoes_mistas"><span>Supervisão Mista</span></label>
+      </fieldset>
+      <label class="periodo"><span>Período</span><select id="periodo"></select></label>
+    </div>
+  </div>
+
+  <section id="painel" role="tabpanel" aria-labelledby="aba-comodato">
+    <div class="rolagem" tabindex="0" role="region" aria-label="Tabela de valores">
+      <table id="tabela"><caption class="so-leitor" id="legenda"></caption><thead></thead><tbody><tr><th scope="row">Carregando dados…</th></tr></tbody><tfoot></tfoot></table>
+    </div>
+  </section>
+</main>
+
+<footer id="rodape" hidden>
+  <section><h2>Como os números são calculados</h2><dl id="notas"></dl></section>
+  <section><h2>Pendências da API</h2><ul id="pendencias"></ul></section>
+</footer>
+<script src="tela.js"></script>
+</body>
+</html>

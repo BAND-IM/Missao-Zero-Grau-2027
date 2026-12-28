@@ -1,0 +1,11 @@
+# Credenciais
+.env
+backend/.env
+
+# Detalhe por contrato: tem código de cliente, nunca enviar
+dados/*.gz
+
+*.tmp
+__pycache__/
+*.pyc
+.venv/

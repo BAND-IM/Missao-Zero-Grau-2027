@@ -1,0 +1,163 @@
+{
+ "atualizado_em": "2026-12-28T13:33:16-03:00",
+ "simulado": false,
+ "comodato_validado": false,
+ "mes_referencia": "202612",
+ "trimestre_referencia": "2026T4",
+ "meses": [
+  "202612"
+ ],
+ "trimestres": [
+  "2026T4"
+ ],
+ "gerencias": [
+  {
+   "id": "AN",
+   "nome": "Anápolis"
+  },
+  {
+   "id": "AP",
+   "nome": "Aparecida"
+  },
+  {
+   "id": "AT",
+   "nome": "Atacados"
+  },
+  {
+   "id": "DI",
+   "nome": "Dianópolis"
+  },
+  {
+   "id": "G1",
+   "nome": "Goiânia 01"
+  },
+  {
+   "id": "G2",
+   "nome": "Goiânia 02"
+  },
+  {
+   "id": "G3",
+   "nome": "Goiânia 03"
+  },
+  {
+   "id": "GU",
+   "nome": "Gurupi"
+  },
+  {
+   "id": "IT",
+   "nome": "Itumbiara"
+  },
+  {
+   "id": "MO",
+   "nome": "Morrinhos"
+  },
+  {
+   "id": "PA",
+   "nome": "Palmas"
+  },
+  {
+   "id": "PO",
+   "nome": "Porangatu"
+  },
+  {
+   "id": "RI",
+   "nome": "Rialma"
+  },
+  {
+   "id": "RV",
+   "nome": "Rio Verde"
+  },
+  {
+   "id": "SL",
+   "nome": "São Luís"
+  },
+  {
+   "id": "UR",
+   "nome": "Uruaçu"
+  }
+ ],
+ "notas": [
+  {
+   "titulo": "Meta de instalação",
+   "texto": "De janeiro a setembro de 2027, a do slide Metas 2027. Nos demais meses, a do Datasphere."
+  },
+  {
+   "titulo": "Gc. At",
+   "texto": "Fora da visão GC do incentivo e do total dela: segue a regra Segmentada."
+  },
+  {
+   "titulo": "Equipamentos",
+   "texto": "Agrupador Total Ko e classe Geladeira, somados por registro de comodato."
+  },
+  {
+   "titulo": "Parque",
+   "texto": "Ponto de partida, congelado em 31/12/2026. Até lá, mostra a base da última leitura como prévia."
+  },
+  {
+   "titulo": "Crescimento líquido",
+   "texto": "Instalações menos retiradas do período: quanto o parque cresceu. É o valor comparado à meta."
+  },
+  {
+   "titulo": "Atingimento",
+   "texto": "Crescimento líquido ÷ meta."
+  },
+  {
+   "titulo": "Base instalada",
+   "texto": "Contratos ativos na data da leitura."
+  },
+  {
+   "titulo": "Venda Zero",
+   "texto": "Contratos ativos com giro zero e mais de 30 dias."
+  },
+  {
+   "titulo": "Perdidos",
+   "texto": "Contratos ativos nas rotas de perdidos de cada gerência (ANE, APE, DIE...)."
+  },
+  {
+   "titulo": "Fora da conta",
+   "texto": "Rotas eventuais e clientes sem Dia de Visita, exceto em Perdidos."
+  },
+  {
+   "titulo": "CPI SAC",
+   "texto": "(Base − Venda Zero − Perdidos) ÷ Base."
+  },
+  {
+   "titulo": "CPI Apresentação",
+   "texto": "(Base + Meta − Venda Zero − Perdidos) ÷ (Base + Meta + Perdidos). Não aparece no SAC."
+  },
+  {
+   "titulo": "Volume",
+   "texto": "Agrupador Refrigerantes, pela rota da meta. Não inclui os pedidos de hoje."
+  }
+ ],
+ "pendencias": [
+  {
+   "id": "comodato_nao_validado",
+   "descricao": "Medidas de comodato ainda em conferência com a story do SAC."
+  },
+  {
+   "id": "lista_foco",
+   "descricao": "Origem da Lista Foco ainda não definida."
+  },
+  {
+   "id": "metas_supervisao",
+   "descricao": "Metas de instalação da Supervisão Mista ainda não existem no Datasphere."
+  },
+  {
+   "id": "gm_sm",
+   "descricao": "Falta informar as gerências de cada GM/SM em config/gm_sm.json."
+  },
+  {
+   "id": "parque",
+   "descricao": "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."
+  },
+  {
+   "id": "metas_pares",
+   "descricao": "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."
+  },
+  {
+   "id": "metas_trimestre",
+   "descricao": "Metas de instalação incompletas no trimestre."
+  }
+ ]
+}
