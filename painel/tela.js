@@ -99,11 +99,12 @@ const TELAS = {
   ranking() {
     const lista = paginar(E.apurado.gerencias_agrupadas, "gerências");
     const g = ok => (ok == null ? "Pendente" : ok ? selo("Bateu", "bateu") : selo("Ainda não", "falta"));
-    const colunas = ["Ordem", "GC", "Pts instalação", "Pts Lista Foco", "Total", "Volume Refri", "CPI SAC", "CPI Apresentação", "Gatilho volume", "Gatilho CPI", "Status"];
+    const colunas = ["Ordem", "Posição oficial", "GC", "Pts instalação", "Pts Lista Foco", "Total", "Volume Refri", "CPI SAC", "CPI Apresentação", "Gatilho volume", "Gatilho CPI", "Status"];
     return el("table", { class: "ranking" },
       el("thead", {}, el("tr", { class: "colunas" }, ...colunas.map(c => el("th", { scope: "col" }, c)))),
       el("tbody", {}, ...lista.map(u => el("tr", { class: u.status },
-        el("td", { class: u.posicao && "oficial" }, `${u.posicao ?? u.ordem}º`),
+        el("td", {}, u.ordem),
+        el("td", { class: "oficial" }, u.posicao ? `${u.posicao}º` : "–"),
         el("th", { scope: "row" }, u.id),
         el("td", {}, pontos(u.pontos.instalacao)), el("td", {}, pontos(u.pontos.lista)),
         el("td", { class: "pontos" }, pontos(u.pontos.total)),
