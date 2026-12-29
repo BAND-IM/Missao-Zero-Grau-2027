@@ -1,10 +1,9 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarTrimestre, totalizar, truncar } from "./motor.js";
+import { apurarTrimestre, maximoPontos, paraExibir, pct, totalizar, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
-const POR_PAGINA = 15;                       // linhas que cabem na janela maximizada de um notebook
-const ABAS = ["rota", "supervisao", "gerencia", "ranking", "regras"];
-const STATUS = { premiado: "Em posição premiada", fora: "Bateu os gatilhos", nao: "–", pendente: "Regra ou dado pendente" };
+const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
+const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras"];
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
@@ -27,34 +26,42 @@ function el(tag, attrs = {}, ...filhos) {
 const selo = (texto, classe) => (texto === "–" ? texto : el("span", { class: `selo ${classe ?? ""}` }, texto));
 const seloGatilho = (valor, ok) => selo(percentual(valor), ok == null ? "" : ok ? "bateu" : "falta");
 
-// [rótulo, valor(unidade), classe da célula(unidade)]
-const BLOCOS = [
-  ["Pilar 1: Instalação líquida", "instalacao", [
+const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "Bateu" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
+// Cor da faixa alcançada: a mesma no % e nos pontos. Na Lista Foco são só duas, e os pontos podem ficar
+// zerados mesmo com a meta batida, quando a regra exige o mínimo de instalação.
+const corInstalacao = u => (u.instalacao.faixa == null ? "" : `f${u.instalacao.faixa}`);
+const corSimNao = ok => (ok == null ? "" : ok ? "bateu" : "falta");
+
+/** Fórmulas do CPI na tela: só a oficial, ou todas enquanto a regra está pendente. */
+const formulas = () => {
+  const oficial = E.regras.gatilhos.cpi_formula;
+  return oficial ? [["CPI", oficial]] : Object.entries(FORMULAS).map(([f, nome]) => [`CPI ${nome}`, f]);
+};
+
+// Cada bloco: [título, classe, colunas]. Cada coluna: [rótulo, valor(unidade), classe da célula(unidade)].
+const blocos = () => [
+  ["Instalação líquida", "instalacao", [
     ["Meta", u => numero(u.instalacao.meta)],
     ["Instal.", u => numero(u.instalacao.instalacoes), () => "fraco"],
     ["Retir.", u => numero(u.instalacao.retiradas), () => "fraco"],
     ["Líquida", u => numero(u.instalacao.liquida), u => u.instalacao.liquida < 0 && "negativo"],
     ["Dif", u => numero(u.instalacao.dif), u => u.instalacao.dif < 0 && "negativo"],
-    ["%", u => selo(percentual(u.instalacao.pct), `f${u.instalacao.faixa}`)],
-    ["Pts", u => pontos(u.pontos.instalacao)]]],
-  ["Pilar 2: Lista Foco", "lista", [
-    ["%", u => percentual(u.lista.percentual)],
-    ["Pts", u => pontos(u.pontos.lista)]]],
+    ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
+    ["Pts", u => selo(pontos(u.pontos.instalacao), corInstalacao(u))]]],
+  ["Lista Foco", "lista", [
+    ["Meta", u => numero(u.lista.meta)],
+    ["Real", u => numero(u.lista.realizado)],
+    ["%", u => selo(percentual(u.lista.pct), corSimNao(u.lista.alcancou))],
+    ["Pts", u => selo(pontos(u.pontos.lista), corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
   ["Total", "pontos", [["Pts", u => pontos(u.pontos.total)]]],
-  ["Gatilho: Volume Refri", "volume", [
-    ["Meta", u => numero(u.volume.meta)],
-    ["Real", u => numero(u.volume.realizado)],
-    ["%", u => seloGatilho(u.volume.pct, u.gatilhos.volume)]]],
-  ["Gatilho: CPI", "cpi", [
-    ["Base", u => numero(u.cpi.base_instalada)],
-    ["V. Zero", u => numero(u.cpi.venda_zero), () => "fraco"],
-    ["Perdidas", u => numero(u.cpi.perdidos), () => "fraco"],
-    ...Object.keys(FORMULAS).map(f => [f === "sac" ? "SAC" : "Apres.",
-      u => seloGatilho(u.cpi[f], E.regras.gatilhos.cpi_formula === f ? u.gatilhos.cpi : null)])]],
+  ["Gatilhos", "volume", [
+    ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
+    ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)]),
+    ["Status", u => seloSituacao(u.gatilhos.todos)]]],
 ];
 
 function tabela(rotulo, unidades, total, codigo = u => u.id) {
-  const colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
+  const BLOCOS = blocos(), colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
   const linha = (u, nome, extra) => el("tr", { class: extra }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
       extra && titulo === "Pts" ? "" : valor(u))));        // o total não disputa: não tem pontos
@@ -114,33 +121,66 @@ const TELAS = {
     return tabela("Supervisão", paginar(lista, "supervisões"), total, u => `SV.${u.id}`);
   },
   ranking() {
-    const lista = paginar(E.apurado.gerencias_agrupadas, "gerências");
-    const g = ok => (ok == null ? "Pendente" : ok ? selo("Bateu", "bateu") : selo("Ainda não", "falta"));
-    const colunas = ["Ordem", "Posição oficial", "GC", "Pts instalação", "Pts Lista Foco", "Total", "Volume Refri", "CPI SAC", "CPI Apresentação", "Gatilho volume", "Gatilho CPI", "Status"];
-    return el("table", { class: "ranking" },
-      el("thead", {}, el("tr", { class: "colunas" }, ...colunas.map(c => el("th", { scope: "col" }, c)))),
-      el("tbody", {}, ...lista.map(u => el("tr", { class: u.status },
-        el("td", {}, u.ordem),
-        el("td", { class: "oficial" }, u.posicao ? `${u.posicao}º` : "–"),
-        el("th", { scope: "row" }, u.id),
-        el("td", {}, pontos(u.pontos.instalacao)), el("td", {}, pontos(u.pontos.lista)),
-        el("td", { class: "pontos" }, pontos(u.pontos.total)),
-        el("td", {}, percentual(u.volume.pct)), el("td", {}, percentual(u.cpi.sac)), el("td", {}, percentual(u.cpi.apresentacao)),
-        el("td", {}, g(u.gatilhos.volume)), el("td", {}, g(u.gatilhos.cpi)),
-        el("td", {}, u.status === "nao" || u.status === "pendente" ? STATUS[u.status] : selo(STATUS[u.status], u.status === "premiado" ? "bateu" : "f2"))))));
+    const premiadas = E.regras.posicoes_premiadas.gerencias_agrupadas, maximo = maximoPontos(E.regras);
+    const lista = paraExibir(E.apurado.gerencias_agrupadas), oficial = lista.some(u => u.posicao);
+    const podio = lista.slice(0, 3).filter(u => u.status === "premiado"), resto = lista.slice(podio.length);
+    const barra = u => el("div", { class: "barra-pontos", "aria-hidden": "true" },
+      el("i", { class: "b-instalacao", style: `width:${pct(u.pontos.instalacao, maximo) ?? 0}%` }),
+      el("i", { class: "b-lista", style: `width:${pct(u.pontos.lista, maximo) ?? 0}%` }));
+    const parte = (p, nome) => (p == null ? `${nome} sem dado` : `${pontos(p)} de ${nome}`);
+    const partes = u => `${parte(u.pontos.instalacao, "instalação")} + ${parte(u.pontos.lista, "Lista Foco")}`;
+    const cpis = u => formulas().map(([nome, f]) => [nome, seloGatilho(u.cpi[f], u.gatilhos.cpi)]);
+    const cartao = u => el("li", { class: `lugar-${u.posicao}` },
+      el("span", { class: "lugar" }, `${u.posicao}º`),
+      el("div", { class: "quem" }, el("b", {}, u.id), el("small", {}, partes(u)), barra(u)),
+      el("div", { class: "total-pontos" }, el("b", {}, pontos(u.pontos.total)), el("small", {}, "pontos")),
+      el("div", { class: "gatilhos" }, ...[["Volume Refri", seloGatilho(u.volume.pct, u.gatilhos.volume)], ...cpis(u)]
+        .map(([nome, valor]) => el("span", {}, nome, " ", valor))));
+    const situacao = u => {
+      if (u.status === "premiado") return selo("Em posição premiada", "bateu");
+      if (u.status === "fora") return selo("Bateu, fora da premiação", "f2");
+      if (u.status === "pendente") return selo("Regra ou dado pendente", "");
+      const falta = [u.gatilhos.volume === false && "Volume Refri", u.gatilhos.cpi === false && "CPI"].filter(Boolean);
+      return selo(falta.length ? `Falta ${falta.join(" e ")}` : "Sem pontos", "falta");
+    };
+    const colunas = ["Posição", "GC", "Pontos", "Instalação e Lista Foco", "Volume Refri", ...formulas().map(([nome]) => nome), "Status"];
+    const linha = u => el("tr", { class: u.status },
+      el("td", { class: u.posicao ? "oficial" : null }, u.posicao ? `${u.posicao}º` : u.linha),
+      el("th", { scope: "row" }, u.id),
+      el("td", { class: "total-linha" }, pontos(u.pontos.total)),
+      el("td", { class: "composicao" }, barra(u), el("small", {}, partes(u))),
+      el("td", {}, seloGatilho(u.volume.pct, u.gatilhos.volume)),
+      ...cpis(u).map(([, valor]) => el("td", {}, valor)),
+      el("td", {}, situacao(u)));
+    const faixa = texto => el("tr", { class: "divisa" }, el("th", { colspan: colunas.length, scope: "rowgroup" }, texto));
+    const pagina = paginar(resto, podio.length ? "gerências abaixo do pódio" : "gerências");
+    $("paginas").hidden = resto.length <= POR_PAGINA;
+    const dentro = pagina.filter(u => u.status === "premiado"), fora = pagina.filter(u => u.status !== "premiado");
+    return el("div", { class: "ranking" },
+      el("p", { class: "legenda" },
+        el("span", {}, oficial ? `Os ${premiadas} primeiros que batem os gatilhos ficam em posição premiada.`
+          : "Ainda sem posição oficial: há regra ou dado pendente. A ordem abaixo é só pelos pontos."),
+        el("span", {}, el("i", { class: "b-instalacao" }), "Instalação líquida"),
+        el("span", {}, el("i", { class: "b-lista" }), "Lista Foco")),
+      podio.length ? el("ol", { class: "podio", "aria-label": "Primeiras posições" }, ...podio.map(cartao)) : null,
+      el("div", { class: "rolagem" }, el("table", {},
+        el("thead", {}, el("tr", { class: "colunas" }, ...colunas.map(c => el("th", { scope: "col" }, c)))),
+        el("tbody", {}, ...(dentro.length ? [faixa("Também em posição premiada"), ...dentro.map(linha)] : []),
+          ...(oficial && fora.length ? [faixa("Fora da premiação até aqui")] : []), ...fora.map(linha)))));
   },
   regras() {
     $("paginas").hidden = true;
     const r = E.regras, fs = r.instalacao.faixas;
     const textoFaixa = (f, i) => (fs[i + 1] ? `De ${f.de_pct}% até menos de ${fs[i + 1].de_pct}%` : `${f.de_pct}% ou mais`);
     const valorFaixa = f => (f.pontos_por_pp ? `${f.pontos}, mais ${f.pontos_por_pp} por ponto percentual` : String(f.pontos));
-    const linhas = pares => el("ul", { class: "linhas" }, ...pares.map(([a, b]) => el("li", {}, el("span", {}, a), el("b", {}, b))));
+    const linhas = pares => el("ul", { class: "linhas" }, ...pares.map(([a, b, cor]) => el("li", {}, el("span", {}, a), el("b", { class: cor && `selo ${cor}` }, b))));
     return el("div", { class: "regras" },
       el("div", {},
         el("h2", {}, "Pontos de instalação líquida"),
-        linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f)])]),
+        linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0", "f-1"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f), `f${i}`])]),
         el("h2", {}, "Lista Foco"),
-        linhas([[`${r.lista_foco.de_pct}% ou mais das ativadas na lista`, `+${r.lista_foco.pontos}`]]),
+        linhas([["Meta", `${r.lista_foco.de_pct}% das geladeiras ativadas`], ["Real", "ativadas em clientes da lista"],
+          ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"]]),
         el("h2", {}, "Gatilhos"),
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],

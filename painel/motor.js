@@ -42,6 +42,23 @@ export function pontosLista(lista, pctInstalacao, regras) {
   return exige == null ? null : exige ? 0 : regras.lista_foco.pontos;
 }
 
+/** % sobre a meta e se ela foi alcançada. */
+function alcance(realizado, meta) {
+  const p = pct(realizado, meta);
+  return { pct: p, alcancou: p == null ? null : atinge(p, 100) };
+}
+
+/**
+ * Meta, real e % da Lista Foco em quantidade de geladeiras.
+ * Meta: menor número inteiro de ativações na lista que alcança o percentual da regra. Assim, real >= meta
+ * equivale a cumprir a regra, e o % é real / meta, como nos outros blocos.
+ */
+export function medirLista(lista, regra) {
+  const { ativacoes = null, ativacoes_foco: realizado = null } = lista ?? {};
+  const meta = temDado(ativacoes) ? Math.ceil(ativacoes * regra.de_pct / 100 - FOLGA) : null;
+  return { ...lista, meta, realizado, percentual: pct(realizado, ativacoes) ?? lista?.percentual ?? null, ...alcance(realizado, meta) };
+}
+
 export const cpiSac = c =>
   temDado(c.base_instalada, c.venda_zero, c.perdidos)
     ? pct(c.base_instalada - c.venda_zero - c.perdidos, c.base_instalada) : null;
@@ -53,9 +70,13 @@ export const cpiApresentacao = (c, meta) =>
 /** true, false ou null (sem dado ou regra pendente). */
 const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : null);
 
+/** Junta os gatilhos: false se algum falhou, null se falta decidir, true se todos bateram. */
+const juntar = gs => (gs.includes(false) ? false : gs.includes(null) ? null : true);
+
 /** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
 export function apurar(unidade, regras) {
-  const { instalacao: ins, cpi, volume_refri: vol, lista_foco: lista } = unidade;
+  const { instalacao: ins, cpi, volume_refri: vol } = unidade;
+  const lista = medirLista(unidade.lista_foco, regras.lista_foco);
   const pctInst = pct(ins.liquida, ins.meta);
   const pctVol = pct(vol.realizado, vol.meta);
   const cpis = { sac: cpiSac(cpi), apresentacao: cpiApresentacao(cpi, ins.meta) };
@@ -66,6 +87,7 @@ export function apurar(unidade, regras) {
     instalacao: pontosInstalacao(pctInst, regras.instalacao),
     lista: pontosLista(lista, pctInst, regras),
   };
+  const gVolume = gatilho(pctVol, regras.gatilhos.volume_pct), gCpi = gatilho(cpiOficial, regras.gatilhos.cpi_pct);
   const conhecidos = Object.values(pontos).filter(p => p != null);
   return {
     id: unidade.id,
@@ -73,12 +95,12 @@ export function apurar(unidade, regras) {
     supervisao: unidade.supervisao ?? null,
     instalacao: { ...ins, pct: pctInst, dif: temDado(ins.liquida, ins.meta) ? ins.liquida - ins.meta : null,
                   faixa: temDado(pctInst) ? faixa(pctInst, regras.instalacao.faixas) : null },
-    lista: { ...lista },
+    lista,
     volume: { meta: vol.meta, realizado: vol.realizado, pct: pctVol },
     cpi: { ...cpi, ...cpis, oficial: cpiOficial },
     pontos: { ...pontos, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
               incompleto: conhecidos.length < Object.keys(pontos).length },
-    gatilhos: { volume: gatilho(pctVol, regras.gatilhos.volume_pct), cpi: gatilho(cpiOficial, regras.gatilhos.cpi_pct) },
+    gatilhos: { volume: gVolume, cpi: gCpi, todos: juntar([gVolume, gCpi]) },
   };
 }
 
@@ -121,27 +143,47 @@ export function classificar(unidades, premiadas) {
   });
 }
 
+/** Ordem de leitura do ranking: primeiro quem tem posição oficial, depois os demais. `linha` é só a ordem na tela. */
+export const paraExibir = classificadas => [...classificadas]
+  .sort((a, b) => (a.posicao == null) - (b.posicao == null) || a.posicao - b.posicao || a.ordem - b.ordem)
+  .map((u, i) => ({ ...u, linha: i + 1 }));
+
+/** Máximo de pontos possível no trimestre. */
+export const maximoPontos = regras => Math.max(...regras.instalacao.faixas.map(f => f.pontos)) + regras.lista_foco.pontos;
+
+/** Lista Foco da linha de total: soma as metas e os realizados já apurados. */
+function somarListas(apuradas) {
+  const soma = campo => {
+    const vs = apuradas.map(u => u.lista[campo]);
+    return vs.length && temDado(...vs) ? vs.reduce((a, b) => a + b, 0) : null;
+  };
+  const meta = soma("meta"), realizado = soma("realizado");
+  return { status: "total", percentual: null, meta, realizado, ...alcance(realizado, meta) };
+}
+
 /** Soma os blocos da API em um só. Se falta o valor de uma unidade, o total também fica sem dado. */
 export function totalizar(id, unidades, regras) {
   const somar = (grupo, campos) => Object.fromEntries(campos.map(c => {
     const valores = unidades.map(u => u[grupo][c]);
     return [c, valores.length && temDado(...valores) ? valores.reduce((a, b) => a + b, 0) : null];
   }));
-  return apurar({
+  const total = apurar({
     id,
     instalacao: somar("instalacao", ["parque_inicial", "instalacoes", "retiradas", "liquida", "meta"]),
     cpi: somar("cpi", ["base_instalada", "venda_zero", "perdidos"]),
     volume_refri: somar("volume_refri", ["meta", "realizado"]),
     lista_foco: { status: "pendente", percentual: null },
   }, regras);
+  return { ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) };
 }
 
 /** Apura todos os níveis de um arquivo de trimestre da API. */
 export function apurarTrimestre(dados, regras) {
   const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras)), regras.posicoes_premiadas[nome]);
+  const gerencias = nivel("gerencias_agrupadas");
   return {
-    total: apurar({ id: "BAND", ...dados.incentivo }, regras),
-    gerencias_agrupadas: nivel("gerencias_agrupadas"),
+    total: { ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) },
+    gerencias_agrupadas: gerencias,
     gm_sm: nivel("gm_sm"),
     supervisoes_mistas: nivel("supervisoes_mistas"),
     rotas: (dados.rotas ?? []).map(u => apurar(u, regras)),      // a rota acompanha, não disputa ranking

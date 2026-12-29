@@ -104,7 +104,7 @@ class Calculo:
                     "cpi_pct": cpi_apresentacao(base, meta, vz, perd), "cpi_sac_pct": cpi_sac(base, vz, perd)},
             "volume_refri": {"meta": round(v_meta, 2) or None, "realizado": round(v_real, 2),
                              "atingimento_pct": pct(v_real, v_meta)},
-            "lista_foco": {"status": "pendente", "ativacoes_foco": None, "percentual": None},
+            "lista_foco": {"status": "pendente", "ativacoes": None, "ativacoes_foco": None, "percentual": None},
         }
 
     def niveis(self, meses: list[str], gm_sm: dict[str, list[str]], rotas: bool = True) -> dict:

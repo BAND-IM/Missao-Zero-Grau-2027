@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apurar, apurarTrimestre, classificar, pontosInstalacao, pontosLista, totalizar, truncar } from "../motor.js";
+import { apurar, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, truncar } from "../motor.js";
 
 const ler = caminho => readFileSync(new URL(caminho, import.meta.url), "utf8");
 const REGRAS = JSON.parse(ler("../regras.json"));
@@ -60,8 +60,36 @@ test("Lista Foco: limite, lista curta, pendência e mínimo de instalação", ()
   assert.equal(p({ status: "ok", percentual: 60 }, 80, com({ lista_foco: { exige_faixa_instalacao: false } })), 50);
 });
 
+test("Lista Foco: bater a meta em quantidade é o mesmo que cumprir o percentual da regra", () => {
+  for (let ativacoes = 1; ativacoes <= 60; ativacoes++) for (let foco = 0; foco <= ativacoes; foco++) {
+    const l = medirLista({ status: "ok", ativacoes, ativacoes_foco: foco }, REGRAS.lista_foco);
+    assert.equal(l.pct >= 100, pontosLista(l, 100, REGRAS) > 0, `${foco} de ${ativacoes}`);
+  }
+  const l = medirLista({ status: "ok", ativacoes: 15, ativacoes_foco: 8 }, REGRAS.lista_foco);
+  assert.deepEqual([l.meta, l.realizado, l.pct], [8, 8, 100]);
+  assert.equal(medirLista({ status: "pendente", ativacoes: null, ativacoes_foco: null }, REGRAS.lista_foco).meta, null);
+});
+
+test("total da Lista Foco é a soma das linhas, e falta de dado não vira zero", () => {
+  const u = (id, ativacoes, ativacoes_foco) => unidade(id, { lista: { status: "ok", ativacoes, ativacoes_foco } });
+  const t = totalizar("T", [u("A", 15, 8), u("B", 15, 4)], DEFINIDA);
+  assert.deepEqual([t.lista.meta, t.lista.realizado, t.lista.alcancou], [16, 12, false]);
+  assert.equal(totalizar("T", [u("A", 15, 8), unidade("B", { lista: { status: "pendente" } })], DEFINIDA).lista.meta, null);
+});
+
+test("status dos gatilhos: um que falha basta; pendente só quando nada falhou", () => {
+  const g = (o, r = DEFINIDA) => apurar(unidade("A", o), r).gatilhos.todos;
+  assert.deepEqual([g({}), g({ volume: 899 }), g({ vz: 151 }), g({}, REGRAS), g({ volume: 899 }, REGRAS)], [true, false, false, null, false]);
+});
+
+test("ranking na tela: posições oficiais primeiro, sem perder ninguém", () => {
+  const r = paraExibir(classificar([unidade("A", { liquida: 130, vz: 151 }), unidade("B", { liquida: 110 }), unidade("C")].map(u => apurar(u, DEFINIDA)), 2));
+  assert.deepEqual(r.map(u => [u.id, u.posicao, u.linha]), [["B", 1, 1], ["C", 2, 2], ["A", null, 3]]);
+});
+
 test("máximo do trimestre é 190", () => {
   assert.equal(apurar(unidade("A", { liquida: 500, lista: { status: "ok", percentual: 100 } }), DEFINIDA).pontos.total, 190);
+  assert.equal(maximoPontos(REGRAS), 190);
 });
 
 test("CPI: as duas fórmulas e a escolha da oficial", () => {

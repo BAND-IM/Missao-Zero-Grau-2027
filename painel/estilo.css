@@ -24,15 +24,18 @@ select { min-height: 32px; background: var(--bloco); border: 1px solid #5b5665; 
   100% { opacity: 0; transform: translate(var(--x), 106vh) rotate(var(--r)); }
 }
 
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 4px 24px; background: linear-gradient(90deg, #8a0016, var(--vermelho) 22%, var(--vermelho) 78%, #8a0016); box-shadow: 0 6px 28px rgba(228, 0, 43, .45); }
+header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px 32px; padding: 8px 24px; background: linear-gradient(90deg, #8a0016, var(--vermelho) 22%, var(--vermelho) 78%, #8a0016); box-shadow: 0 6px 28px rgba(228, 0, 43, .45); }
+.marcas { display: flex; align-items: center; gap: 20px; }
+.marcas img { display: block; height: 58px; width: auto; }
+.marcas img + img { height: 62px; box-sizing: content-box; padding-left: 20px; border-left: 1px solid rgba(255, 255, 255, .45); }
 h1 { line-height: 0; }
-h1 img { display: block; height: 104px; width: auto; max-width: 100%; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
-header dl { display: flex; flex-wrap: wrap; gap: 6px 28px; }
+h1 img { display: block; height: 160px; width: auto; max-width: 100%; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
+header dl { display: grid; grid-template-columns: auto auto; justify-content: end; gap: 8px 28px; }
 header dt { font-size: 13px; }
 header dd { font-weight: 700; min-height: 32px; display: flex; align-items: center; }
 header select { background: #8f001b; border-color: #ffc2cc; font-weight: 700; }
 
-main { padding: 12px 24px 0; }
+main { padding: 22px 24px 0; }
 #aviso { padding: 7px 12px; margin-bottom: 8px; border-radius: 6px; background: var(--ambar); color: #1d1500; font-weight: 700; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
@@ -57,16 +60,37 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .cpi { background: #1c4596; } td.cpi { background: rgba(92, 140, 255, .08); }
 td.fraco { color: var(--cinza); }
 td.negativo { color: var(--rosa); }
-.selo { display: inline-block; min-width: 62px; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, .1); }
+.selo { display: inline-block; text-align: center; min-width: 62px; padding: 2px 6px; border-radius: 4px; background: rgba(255, 255, 255, .1); }
 .selo.f-1, .selo.falta { background: rgba(255, 120, 145, .2); color: var(--rosa); }
 .selo.f0 { background: rgba(255, 210, 122, .18); color: var(--ambar); }
 .selo.f1, .selo.bateu { background: rgba(99, 214, 141, .18); color: var(--verde); }
 .selo.f2 { background: rgba(143, 220, 255, .22); color: var(--gelo); }
 
-.ranking td, .ranking th { height: 34px; }
-.ranking td:first-child { color: var(--cinza); font-weight: 500; }
-.ranking td.oficial { color: #fff; font-weight: 700; }
-.ranking tr.premiado { background: rgba(99, 214, 141, .2); }
+.legenda { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-bottom: 10px; color: #d5d7dd; }
+.legenda span:first-child { margin-right: auto; }
+.legenda i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+.b-instalacao { background: #ff4a63; } .b-lista { background: #ffc84a; }
+.barra-pontos { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .13); }
+.podio { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+.podio li { --medalha: #cfd8e3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 14px 16px; border-radius: 12px; background: #1b1820; border: 1px solid var(--medalha); }
+.podio .lugar-1 { --medalha: #ffc84a; background: #2b2314; } .podio .lugar-3 { --medalha: #e0a070; }
+.lugar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--medalha); color: #17130a; font: 400 24px/1 var(--titulo); }
+.quem b { display: block; font-size: 24px; line-height: 1.1; }
+.quem small, .total-pontos small, .composicao small { color: #c6c9d1; font-size: 13.5px; }
+.quem .barra-pontos { margin-top: 6px; }
+.total-pontos { text-align: right; }
+.total-pontos b { display: block; font: 400 38px/1 var(--titulo); color: var(--medalha); }
+.podio .gatilhos { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14); }
+.ranking .rolagem { overflow-x: auto; }
+.ranking td, .ranking th { height: 38px; }
+.ranking tr > :first-child { width: 84px; text-align: center; padding-left: 6px; color: var(--cinza); font-weight: 500; }
+.ranking td.oficial { color: #fff !important; font-weight: 700 !important; font-size: 17px; }
+.ranking tbody th { font-size: 17px; }
+.ranking .total-linha { font: 400 21px/1 var(--titulo); }
+.ranking .composicao { width: 30%; text-align: left; padding: 0 18px; }
+.ranking .composicao small { display: block; margin-top: 3px; line-height: 1.1; }
+.ranking tr.premiado { background: rgba(99, 214, 141, .16); }
+.ranking .divisa th { height: 28px; text-align: left; padding-left: 12px; color: #d5d7dd; font-size: 14px; font-weight: 700; background: #1b1820; }
 
 .regras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px 40px; }
 .regras h2 { font: 400 20px/1.2 var(--titulo); margin: 6px 0; }
@@ -87,13 +111,19 @@ footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); bor
 
 @media (max-width: 760px) {
   header, main, footer { padding-inline: 14px; }
-  h1 { width: 100%; }
+  header { grid-template-columns: minmax(0, 1fr); }
+  .marcas { justify-content: center; }
+  .marcas img { height: 44px; } .marcas img + img { height: 46px; }
+  header dl { justify-content: start; }
+  .podio { grid-template-columns: minmax(0, 1fr); }
+  .ranking .composicao { min-width: 220px; }
+  main { padding-top: 14px; }
   h1 img { height: auto; width: min(100%, 320px); margin-inline: auto; }
   .regras { grid-template-columns: minmax(0, 1fr); }
   .quadro { padding-inline: 8px; }
   footer button, nav button, #botoes button { min-height: 44px; }
   #botoes button { min-width: 44px; }
   #painel tr > :first-child { position: sticky; left: 0; background: #0e0c10; }
-  .regras tr > :first-child { position: static !important; }
+  .ranking tr > :first-child { position: static !important; background: none !important; }
 }
 @media print { * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } #neve, #botoes, #pausar-neve { display: none; } select { appearance: none; } }
