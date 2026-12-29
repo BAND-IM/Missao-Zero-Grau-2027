@@ -5,10 +5,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; min-height: 100vh;
-  background: radial-gradient(34vw 230px at 50% 60px, rgba(92, 200, 255, .3), transparent), radial-gradient(60vw 90vh at 0 55%, rgba(228, 0, 43, .42), transparent), radial-gradient(60vw 90vh at 100% 55%, rgba(29, 100, 255, .34), transparent),
-    radial-gradient(70vw 40vh at 50% 105%, rgba(92, 200, 255, .3), transparent), var(--fundo);
-  background-attachment: fixed; color: var(--texto); font: 500 15px/1.35 Barlow, "Arial Narrow", Arial, sans-serif; }
+body { margin: 0; min-height: 100vh; background: var(--fundo); color: var(--texto); font: 500 15px/1.35 Barlow, "Arial Narrow", Arial, sans-serif; }
 h1, h2, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 button, select, input { font: inherit; color: inherit; }
 select { min-height: 32px; background: var(--bloco); border: 1px solid #5b5665; border-radius: 6px; padding: 0 8px; }
@@ -16,6 +13,8 @@ input { width: 120px; min-height: 32px; background: var(--bloco); border: 1px so
 input::placeholder { color: var(--cinza); }
 :focus-visible { outline: 2px solid var(--gelo); outline-offset: 2px; }
 
+/* Fundo parado, atrás da neve. Camada própria porque background-attachment: fixed falha em celular. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; background: url(fundo.jpg) center / cover no-repeat; }
 #neve { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 #neve i { position: absolute; top: -44px; background: center / contain no-repeat; opacity: 0; animation: neve linear infinite; }
 #neve.parada { display: none; }
@@ -124,7 +123,8 @@ td.negativo { color: var(--rosa); }
 #botoes button { min-width: 34px; min-height: 34px; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; cursor: pointer; }
 #botoes button[aria-current] { background: #fff; color: var(--fundo); font-weight: 700; }
 #botoes button:disabled { opacity: .35; cursor: default; }
-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 38px 10px; color: #d5d7dd; font-size: 14px; }
+footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 8px 24px 10px; color: #d5d7dd; font-size: 14px; }
+#rodape { padding: 5px 14px; border-radius: 8px; background: rgba(12, 10, 16, .85); }
 footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-radius: 6px; cursor: pointer; flex: none; }
 
 @media (max-width: 760px) {
