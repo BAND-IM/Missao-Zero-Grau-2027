@@ -244,9 +244,9 @@ async function carregar() {
   $("situacao").textContent = `Prévia até ${nomeMes(dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
   $("aviso").hidden = !dados.simulado && dados.comodato_validado;
   $("aviso").textContent = dados.simulado
-    ? "DEMONSTRAÇÃO COM DADOS FICTÍCIOS. O incentivo começa em janeiro de 2027. Só as metas de instalação são reais."
-    : "Instalação e CPI ainda em conferência com o SAC. Não divulgar.";
-  $("rodape").textContent = dados.simulado ? "Origem: arquivo de exemplo da API, com realizados fictícios."
+    ? "DEMONSTRAÇÃO COM DADOS FICTÍCIOS"
+    : "INSTALAÇÃO E CPI EM CONFERÊNCIA. NÃO DIVULGAR";
+  $("rodape").textContent = dados.simulado ? "Origem: arquivo de exemplo da API, com realizados fictícios. Só as metas de instalação são reais."
     : `Origem: SAP Datasphere, pela API da Missão Zero Grau. Corte: ${corte}.`;
   montarFiltros();
   desenhar();

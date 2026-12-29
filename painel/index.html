@@ -21,15 +21,14 @@
     <img src="im.png" alt="Inteligência de Mercado" width="393" height="400">
   </div>
   <h1><img src="logo.svg" alt="Missão Zero Grau 2027" width="989" height="414"></h1>
-  <dl>
-    <div><dt>Trimestre</dt><dd><select id="periodo" aria-label="Trimestre"></select></dd></div>
-    <div><dt>Corte dos dados</dt><dd id="corte">–</dd></div>
-    <div><dt>Filtro</dt><dd id="filtro">–</dd></div>
-    <div><dt>Situação</dt><dd id="situacao">–</dd></div>
-  </dl>
+  <div class="info">
+    <p id="aviso" role="status" hidden></p>
+    <p>Corte: <b id="corte">–</b> · Filtro: <b id="filtro">–</b></p>
+    <p id="situacao">–</p>
+    <label>Trimestre <select id="periodo"></select></label>
+  </div>
 </header>
 <main>
-  <p id="aviso" role="status" hidden></p>
   <div class="barra">
     <nav role="tablist" aria-label="Abas do painel">
       <button type="button" role="tab" id="aba-gerencia" aria-controls="painel">Gerência</button>
