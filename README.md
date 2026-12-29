@@ -23,6 +23,20 @@ Com o servidor aberto, acesse `http://localhost:8027/` e compare a tabela com a 
 
 **Na internet:** https://band-im.github.io/Missao-Zero-Grau-2027/ (pública). É republicada a cada leitura automática. O botão **Atualizar dados** não aparece nela; para ler na hora, use o Actions.
 
+## Painel do incentivo
+
+Com o servidor aberto, acesse `http://localhost:8027/painel/`. Enquanto não houver trimestre de 2027 na API, ele abre uma **demonstração com dados fictícios** da pasta `exemplos/`. O painel ainda não é publicado na internet.
+
+| Arquivo | O que faz |
+|---|---|
+| `painel/regras.json` | Faixas, gatilhos, posições premiadas e pendências. **Mudou uma regra, mude aqui** |
+| `painel/motor.js` | Único lugar que calcula pontos, gatilhos, status e ranking |
+| `painel/tela.js` | Só mostra o resultado do motor |
+
+A fórmula do CPI está pendente (`"cpi_formula": null`): o painel mostra as duas e ninguém recebe posição oficial. Quando for definida, troque por `"sac"` ou `"apresentacao"`.
+
+Testes do motor: `node --test painel/testes/*.test.mjs` (Node 22).
+
 ## Atualização automática
 
 O GitHub Actions (`.github/workflows/atualizar-dados.yml`) lê o Datasphere todos os dias, das 7h às 19h de 2 em 2 horas e às 22h, e grava `api/` e `dados/`. Para rodar na hora: aba **Actions > Atualizar dados > Run workflow**.

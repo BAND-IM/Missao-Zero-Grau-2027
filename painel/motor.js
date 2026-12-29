@@ -1,0 +1,147 @@
+// motor.js: ÚNICO lugar que calcula pontos, gatilhos, status e ranking. A tela só mostra o que sai daqui.
+// Todo número de regra vem de regras.json. null quer dizer "sem dado" ou "regra pendente", nunca zero.
+
+// Folga para o erro do ponto flutuante (0,1 + 0,2). É menor que qualquer diferença real e não muda faixa.
+const FOLGA = 1e-9;
+const temDado = (...valores) => valores.every(v => v != null && Number.isFinite(v));
+
+/** Percentual bruto, sem arredondar. */
+export const pct = (parte, todo) => (temDado(parte, todo) && todo > 0 ? parte * 100 / todo : null);
+
+/** Corta as casas sem arredondar: 99,996 vira 99,99. Só para mostrar na tela. */
+export function truncar(valor, casas = 2) {
+  if (!temDado(valor)) return null;
+  const f = 10 ** casas;
+  return Math.trunc(valor * f + Math.sign(valor) * FOLGA * f) / f || 0;
+}
+
+const atinge = (valor, minimo) => valor + FOLGA >= minimo;
+
+/** Faixa em que o percentual cai; -1 quando não alcança a primeira. */
+export function faixa(percentual, faixas) {
+  return faixas.reduce((achada, f, i) => (atinge(percentual, f.de_pct) ? i : achada), -1);
+}
+
+export function pontosInstalacao(percentual, regra) {
+  if (!temDado(percentual)) return null;
+  const f = regra.faixas[faixa(percentual, regra.faixas)];
+  if (!f) return 0;
+  if (!f.pontos_por_pp) return f.pontos;
+  const acima = percentual - f.de_pct;
+  return f.pontos + f.pontos_por_pp * (regra.fracao === "inteira" ? Math.floor(acima + FOLGA) : acima);
+}
+
+export function pontosLista(lista, pctInstalacao, regras) {
+  if (!lista || lista.status === "pendente") return null;
+  if (lista.status !== "capturada" && !temDado(lista.percentual)) return null;
+  const bateu = lista.status === "capturada" || atinge(lista.percentual, regras.lista_foco.de_pct);
+  if (!bateu) return 0;
+  if (!temDado(pctInstalacao)) return null;
+  if (faixa(pctInstalacao, regras.instalacao.faixas) >= 0) return regras.lista_foco.pontos;
+  const exige = regras.lista_foco.exige_faixa_instalacao;
+  return exige == null ? null : exige ? 0 : regras.lista_foco.pontos;
+}
+
+export const cpiSac = c =>
+  temDado(c.base_instalada, c.venda_zero, c.perdidos)
+    ? pct(c.base_instalada - c.venda_zero - c.perdidos, c.base_instalada) : null;
+
+export const cpiApresentacao = (c, meta) =>
+  temDado(c.base_instalada, c.venda_zero, c.perdidos, meta)
+    ? pct(c.base_instalada + meta - c.venda_zero - c.perdidos, c.base_instalada + meta + c.perdidos) : null;
+
+/** true, false ou null (sem dado ou regra pendente). */
+const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : null);
+
+/** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
+export function apurar(unidade, regras) {
+  const { instalacao: ins, cpi, volume_refri: vol, lista_foco: lista } = unidade;
+  const pctInst = pct(ins.liquida, ins.meta);
+  const pctVol = pct(vol.realizado, vol.meta);
+  const cpis = { sac: cpiSac(cpi), apresentacao: cpiApresentacao(cpi, ins.meta) };
+  const formula = regras.gatilhos.cpi_formula;
+  if (formula != null && !(formula in cpis)) throw new Error(`Fórmula de CPI desconhecida: ${formula}`);
+  const cpiOficial = formula == null ? null : cpis[formula];
+  const pontos = {
+    instalacao: pontosInstalacao(pctInst, regras.instalacao),
+    lista: pontosLista(lista, pctInst, regras),
+  };
+  const conhecidos = Object.values(pontos).filter(p => p != null);
+  return {
+    id: unidade.id,
+    gerencia: unidade.gerencia ?? null,
+    instalacao: { ...ins, pct: pctInst, dif: temDado(ins.liquida, ins.meta) ? ins.liquida - ins.meta : null,
+                  faixa: temDado(pctInst) ? faixa(pctInst, regras.instalacao.faixas) : null },
+    lista: { ...lista },
+    volume: { meta: vol.meta, realizado: vol.realizado, pct: pctVol },
+    cpi: { ...cpi, ...cpis, oficial: cpiOficial },
+    pontos: { ...pontos, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
+              incompleto: conhecidos.length < Object.keys(pontos).length },
+    gatilhos: { volume: gatilho(pctVol, regras.gatilhos.volume_pct), cpi: gatilho(cpiOficial, regras.gatilhos.cpi_pct) },
+  };
+}
+
+// Maior primeiro; sem dado vai para o fim.
+const maior = (a, b) => (a == null ? (b == null ? 0 : 1) : b == null ? -1 : Math.abs(a - b) < FOLGA ? 0 : b - a);
+
+/** Ordem do regulamento: pontos, depois CPI, depois % de volume. Sem fórmula oficial, o CPI não desempata. */
+function comparar(a, b) {
+  return maior(a.pontos.total, b.pontos.total) || maior(a.cpi.oficial, b.cpi.oficial)
+    || (a.cpi.oficial == null ? 0 : maior(a.volume.pct, b.volume.pct));
+}
+
+/**
+ * Ordena e dá o status:
+ *   premiado  bateu os gatilhos, pontuou e está em posição premiada
+ *   fora      bateu os gatilhos e pontuou, mas está fora das posições premiadas
+ *   nao       falta um gatilho ou não pontuou
+ *   pendente  falta dado ou regra para decidir
+ * `ordem` é só a ordem na tela, igual em caso de empate. `posicao` é a oficial.
+ */
+export function classificar(unidades, premiadas) {
+  const lista = [...unidades].sort((a, b) => comparar(a, b) || a.id.localeCompare(b.id));
+  const situacao = u => {
+    const partes = [u.gatilhos.volume, u.gatilhos.cpi, u.pontos.total == null ? null : u.pontos.total > 0];
+    if (u.pontos.incompleto && partes[2] === false) partes[2] = null;    // o pilar que falta ainda pode somar
+    return partes.includes(false) ? "nao" : partes.includes(null) || u.pontos.incompleto ? "pendente" : "apto";
+  };
+  const estados = lista.map(situacao);
+  // Enquanto alguém está pendente, a posição de todos ainda pode mudar: ninguém recebe posição oficial.
+  const definido = !estados.includes("pendente");
+  let ordem = 0, posicao = 0, aptos = 0, anterior = null;
+  return lista.map((u, i) => {
+    if (i === 0 || comparar(lista[i - 1], u) !== 0) ordem = i + 1;
+    if (estados[i] !== "apto") return { ...u, ordem, posicao: null, status: estados[i] };
+    if (!definido) return { ...u, ordem, posicao: null, status: "pendente" };
+    aptos += 1;
+    if (!anterior || comparar(anterior, u) !== 0) posicao = aptos;
+    anterior = u;
+    return { ...u, ordem, posicao, status: posicao <= premiadas ? "premiado" : "fora" };
+  });
+}
+
+/** Soma os blocos da API em um só. Se falta o valor de uma unidade, o total também fica sem dado. */
+export function totalizar(id, unidades, regras) {
+  const somar = (grupo, campos) => Object.fromEntries(campos.map(c => {
+    const valores = unidades.map(u => u[grupo][c]);
+    return [c, valores.length && temDado(...valores) ? valores.reduce((a, b) => a + b, 0) : null];
+  }));
+  return apurar({
+    id,
+    instalacao: somar("instalacao", ["parque_inicial", "instalacoes", "retiradas", "liquida", "meta"]),
+    cpi: somar("cpi", ["base_instalada", "venda_zero", "perdidos"]),
+    volume_refri: somar("volume_refri", ["meta", "realizado"]),
+    lista_foco: { status: "pendente", percentual: null },
+  }, regras);
+}
+
+/** Apura todos os níveis de um arquivo de trimestre da API. */
+export function apurarTrimestre(dados, regras) {
+  const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras)), regras.posicoes_premiadas[nome]);
+  return {
+    total: apurar({ id: "BAND", ...dados.incentivo }, regras),
+    gerencias_agrupadas: nivel("gerencias_agrupadas"),
+    gm_sm: nivel("gm_sm"),
+    supervisoes_mistas: nivel("supervisoes_mistas"),
+  };
+}

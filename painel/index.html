@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Painel de acompanhamento de um incentivo trimestral de geladeiras. Mostra, por gerência e supervisão, instalação líquida, pontos, gatilhos de volume e CPI, ranking e regras. Tela escura com vermelho e azul gelo.">
+<title>Painel Missão Zero Grau</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Missão Zero Grau 2027</h1>
+  <dl>
+    <div><dt>Trimestre</dt><dd><select id="periodo" aria-label="Trimestre"></select></dd></div>
+    <div><dt>Corte dos dados</dt><dd id="corte">–</dd></div>
+    <div><dt>Filtro</dt><dd id="filtro">–</dd></div>
+    <div><dt>Situação</dt><dd id="situacao">–</dd></div>
+  </dl>
+</header>
+<main>
+  <p id="aviso" role="status" hidden></p>
+  <div class="barra">
+    <nav role="tablist" aria-label="Abas do painel">
+      <button type="button" role="tab" id="aba-gerencia" aria-controls="painel">Gerência</button>
+      <button type="button" role="tab" id="aba-supervisao" aria-controls="painel">Supervisão</button>
+      <button type="button" role="tab" id="aba-ranking" aria-controls="painel">Ranking</button>
+      <button type="button" role="tab" id="aba-regras" aria-controls="painel">Regras</button>
+    </nav>
+    <label id="campo-gerencia" hidden>Gerência <select id="gerencia"></select></label>
+  </div>
+  <section id="painel" role="tabpanel" tabindex="0"><p>Carregando dados…</p></section>
+  <div id="paginas" hidden><span id="contagem"></span><div id="botoes"></div></div>
+</main>
+<footer id="rodape"></footer>
+<script type="module" src="tela.js"></script>
+</body>
+</html>
