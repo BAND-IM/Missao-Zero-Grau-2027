@@ -70,8 +70,17 @@ export const cpiApresentacao = (c, meta) =>
 /** true, false ou null (sem dado ou regra pendente). */
 const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : null);
 
-/** Junta os gatilhos: false se algum falhou, null se falta decidir, true se todos bateram. */
+/** Junta condições: false se algum falhou, null se falta decidir, true se todos bateram. */
 const juntar = gs => (gs.includes(false) ? false : gs.includes(null) ? null : true);
+
+/**
+ * Status da unidade: só bate quem cumpre tudo, os dois pilares na meta e os dois gatilhos.
+ * Pontuar sem alcançar a meta (primeira faixa da régua) não é bater. É só o status: não muda pontos nem ranking.
+ */
+function comStatus(u) {
+  const lista = u.lista.alcancou ?? (u.pontos.lista ? true : null);      // lista "capturada" vem sem quantidade
+  return { ...u, bateu: juntar([alcance(u.instalacao.liquida, u.instalacao.meta).alcancou, lista, u.gatilhos.volume, u.gatilhos.cpi]) };
+}
 
 /** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
 export function apurar(unidade, regras) {
@@ -89,7 +98,7 @@ export function apurar(unidade, regras) {
   };
   const gVolume = gatilho(pctVol, regras.gatilhos.volume_pct), gCpi = gatilho(cpiOficial, regras.gatilhos.cpi_pct);
   const conhecidos = Object.values(pontos).filter(p => p != null);
-  return {
+  return comStatus({
     id: unidade.id,
     gerencia: unidade.gerencia ?? null,
     supervisao: unidade.supervisao ?? null,
@@ -101,7 +110,7 @@ export function apurar(unidade, regras) {
     pontos: { ...pontos, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
               incompleto: conhecidos.length < Object.keys(pontos).length },
     gatilhos: { volume: gVolume, cpi: gCpi, todos: juntar([gVolume, gCpi]) },
-  };
+  });
 }
 
 // Maior primeiro; sem dado vai para o fim.
@@ -174,7 +183,7 @@ export function totalizar(id, unidades, regras) {
     volume_refri: somar("volume_refri", ["meta", "realizado"]),
     lista_foco: { status: "pendente", percentual: null },
   }, regras);
-  return { ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) };
+  return comStatus({ ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) });
 }
 
 /** Apura todos os níveis de um arquivo de trimestre da API. */
@@ -182,7 +191,7 @@ export function apurarTrimestre(dados, regras) {
   const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras)), regras.posicoes_premiadas[nome]);
   const gerencias = nivel("gerencias_agrupadas");
   return {
-    total: { ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) },
+    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }),
     gerencias_agrupadas: gerencias,
     gm_sm: nivel("gm_sm"),
     supervisoes_mistas: nivel("supervisoes_mistas"),

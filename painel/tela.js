@@ -58,12 +58,12 @@ const blocos = () => [
   ["Gatilhos", "volume", [
     ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
     ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
-  ["Status", "status", [[null, u => seloSituacao(u.gatilhos.todos)]]],        // sem rótulo: o título ocupa as duas linhas
+  ["Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
 
 function tabela(rotulo, unidades, total, codigo = u => u.id) {
   const BLOCOS = blocos(), colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
-  const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.gatilhos.todos ? "bateu" : null) }, el("th", { scope: "row" }, nome),
+  const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.bateu ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
       extra && titulo === "Pts" ? "" : valor(u))));        // o total não disputa: não tem pontos
   return el("table", { class: "niveis", style: `--linhas:${Math.max(unidades.length, POR_PAGINA - 1) + 1}` },
@@ -143,7 +143,7 @@ const TELAS = {
         .map(([nome, valor]) => el("span", {}, nome, " ", valor))));
     const situacao = u => {
       if (u.status === "premiado") return selo("Em posição premiada", "bateu");
-      if (u.status === "fora") return selo("Bateu, fora da premiação", "f2");
+      if (u.status === "fora") return selo("Fora da premiação", "f2");
       if (u.status === "pendente") return selo("Regra ou dado pendente", "");
       const falta = [u.gatilhos.volume === false && "Volume Refri", u.gatilhos.cpi === false && "CPI"].filter(Boolean);
       return selo(falta.length ? `Falta ${falta.join(" e ")}` : "Sem pontos", "falta");
@@ -190,6 +190,8 @@ const TELAS = {
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
+        el("h2", {}, "Status"),
+        linhas([["Bateu", "cumpriu a meta dos dois pilares e os dois gatilhos"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),

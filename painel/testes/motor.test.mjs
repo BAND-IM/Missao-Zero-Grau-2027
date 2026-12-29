@@ -82,6 +82,15 @@ test("status dos gatilhos: um que falha basta; pendente só quando nada falhou",
   assert.deepEqual([g({}), g({ volume: 899 }), g({ vz: 151 }), g({}, REGRAS), g({ volume: 899 }, REGRAS)], [true, false, false, null, false]);
 });
 
+test("só bate quem cumpre os dois pilares e os dois gatilhos", () => {
+  const lista = foco => ({ status: "ok", ativacoes: 20, ativacoes_foco: foco });
+  const b = (o, r = DEFINIDA) => apurar(unidade("A", { lista: lista(10), ...o }), r).bateu;
+  assert.deepEqual([b({}), b({ liquida: 99 }), b({ lista: lista(9) }), b({ volume: 899 }), b({ vz: 151 })], [true, false, false, false, false]);
+  assert.deepEqual([b({}, REGRAS), b({ meta: null }), b({ lista: { status: "pendente" } }), b({ liquida: 99 }, REGRAS)], [null, null, null, false]);
+  const t = totalizar("T", [unidade("A", { lista: lista(20) }), unidade("B", { lista: lista(9) })], DEFINIDA);
+  assert.deepEqual([t.bateu, totalizar("T", [unidade("B", { lista: lista(9) })], DEFINIDA).bateu], [true, false]);
+});
+
 test("ranking na tela: posições oficiais primeiro, sem perder ninguém", () => {
   const r = paraExibir(classificar([unidade("A", { liquida: 130, vz: 151 }), unidade("B", { liquida: 110 }), unidade("C")].map(u => apurar(u, DEFINIDA)), 2));
   assert.deepEqual(r.map(u => [u.id, u.posicao, u.linha]), [["B", 1, 1], ["C", 2, 2], ["A", null, 3]]);
