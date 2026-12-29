@@ -24,8 +24,9 @@ select { min-height: 32px; background: var(--bloco); border: 1px solid #5b5665; 
   100% { opacity: 0; transform: translate(var(--x), 106vh) rotate(var(--r)); }
 }
 
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 10px 24px; background: linear-gradient(90deg, #8a0016, var(--vermelho) 22%, var(--vermelho) 78%, #8a0016); box-shadow: 0 6px 28px rgba(228, 0, 43, .45); }
-h1 { font: 400 28px/1.1 var(--titulo); }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 6px 24px; background: linear-gradient(90deg, #8a0016, var(--vermelho) 22%, var(--vermelho) 78%, #8a0016); box-shadow: 0 6px 28px rgba(228, 0, 43, .45); }
+h1 { line-height: 0; }
+h1 img { display: block; height: 92px; width: auto; max-width: 100%; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .45)); }
 header dl { display: flex; flex-wrap: wrap; gap: 6px 28px; }
 header dt { font-size: 13px; }
 header dd { font-weight: 700; min-height: 32px; display: flex; align-items: center; }
@@ -86,6 +87,8 @@ footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); bor
 
 @media (max-width: 760px) {
   header, main, footer { padding-inline: 14px; }
+  h1 { width: 100%; }
+  h1 img { height: auto; width: min(100%, 320px); margin-inline: auto; }
   .regras { grid-template-columns: minmax(0, 1fr); }
   .quadro { padding-inline: 8px; }
   footer button, nav button, #botoes button { min-height: 44px; }

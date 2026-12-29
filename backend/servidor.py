@@ -25,7 +25,7 @@ HOST_LOCAL = re.compile(r"^(localhost|127\.0\.0\.1)(:\d+)?$")
 TELA = {"/validacao/": "index.html", "/validacao/index.html": "index.html",
         "/validacao/estilo.css": "estilo.css", "/validacao/tela.js": "tela.js"}
 TELA = {url: f"validacao/{arq}" for url, arq in TELA.items()}
-TELA |= {f"/painel/{arq}": f"painel/{arq}" for arq in ("index.html", "estilo.css", "tela.js", "motor.js", "neve.js", "regras.json")}
+TELA |= {f"/painel/{arq}": f"painel/{arq}" for arq in ("index.html", "estilo.css", "tela.js", "motor.js", "neve.js", "logo.svg", "regras.json")}
 TELA["/painel/"] = "painel/index.html"
 EXEMPLO = re.compile(r"/exemplos/v1/[A-Za-z0-9/]+\.json")     # o painel usa enquanto não há trimestre de 2027
 _lendo = threading.Lock()
