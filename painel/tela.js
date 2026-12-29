@@ -69,7 +69,7 @@ function tabela(rotulo, unidades, total, codigo = u => u.id) {
   return el("table", { class: "niveis", style: `--linhas:${Math.max(unidades.length, POR_PAGINA - 1) + 1}` },
     el("thead", {},
       el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
-      el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.filter(([, t]) => t != null).map(([, t]) => el("th", { scope: "col" }, t)))),
+      el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.filter(([, t]) => t != null).map(([bloco, t]) => el("th", { class: bloco, scope: "col" }, t)))),
     el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(total, total.id, "total")));
 }
 

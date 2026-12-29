@@ -43,12 +43,13 @@ nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav button { min-height: 38px; padding: 0 18px; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; font-weight: 700; cursor: pointer; }
 nav button[aria-selected="true"] { background: var(--vermelho); border-color: var(--vermelho); }
 
-.quadro { padding: 12px 14px 4px; background: #0e0c10; border: 1px solid rgba(255, 255, 255, .2); border-top: 3px solid var(--vermelho); border-radius: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
+/* Translúcido: repete o fundo da página sob um véu escuro, e assim a neve não passa atrás dos números. */
+.quadro { padding: 12px 14px 4px; background: linear-gradient(rgba(14, 12, 16, .7), rgba(14, 12, 16, .7)), url(fundo.jpg) center / cover fixed; border: 1px solid rgba(255, 255, 255, .2); border-top: 3px solid var(--vermelho); border-radius: 14px; box-shadow: 0 24px 50px rgba(0, 0, 0, .5); }
 #painel { overflow-x: auto; padding-bottom: 8px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 0 6px; height: 30px; text-align: center; white-space: nowrap; }
 tr > :first-child { text-align: left; font-weight: 700; padding-left: 10px; }
-thead .blocos th { height: 28px; border-left: 3px solid #0e0c10; }
+thead .blocos th { height: 28px; border-left: 3px solid transparent; background-clip: padding-box; }
 thead .blocos th:first-child { background: none; }
 thead .colunas th { color: var(--cinza); font-weight: 600; font-size: 14px; }
 tbody tr { border-top: 1px solid var(--linha); }
@@ -63,10 +64,20 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .niveis tbody :is(th, td) { height: clamp(32px, calc((100vh - 432px) / var(--linhas)), 48px); }
 .niveis thead .blocos th { height: 34px; }
 .niveis thead .colunas th { height: 32px; font-size: .92em; }
+/* Rótulos na cor do bloco, um tom acima do título. */
+.niveis .colunas th[class] { color: #fff; }
+.niveis .colunas .instalacao { background: #c2213f; }
+.niveis .colunas .lista { background: #966312; }
+.niveis .colunas .pontos { background: #656071; }
+.niveis .colunas .volume { background: #1c6d92; }
 .niveis td.pontos { font-size: 1.1em; }
 .niveis thead .status { background: #24212b; }
-.niveis tr.bateu :is(th, td) { background-image: linear-gradient(rgba(46, 190, 105, .2), rgba(46, 190, 105, .2)); }
-.niveis tr.bateu { border-top-color: rgba(99, 214, 141, .28); }
+.niveis tr.bateu :is(th, td) { background-image: linear-gradient(rgba(96, 196, 255, .24), rgba(96, 196, 255, .24)); }
+.niveis tr.bateu td { background-color: transparent; }
+.niveis tr.bateu td.fraco { color: #d3dbe6; }
+:is(tr.bateu, tr.premiado) .selo:not(.pts) { background-image: linear-gradient(rgba(6, 12, 20, .5), rgba(6, 12, 20, .5)); }
+.niveis tr.bateu .status .selo { background-image: none; }
+.niveis tr.bateu { border-top-color: rgba(143, 220, 255, .34); }
 .vazio { padding: 28px 10px; font-size: 17px; }
 td.fraco { color: var(--cinza); }
 td.negativo { color: var(--rosa); }
@@ -106,7 +117,7 @@ td.negativo { color: var(--rosa); }
 .ranking .total-linha { font: 400 21px/1 var(--titulo); }
 .ranking .composicao { width: 30%; text-align: left; padding: 0 18px; }
 .ranking .composicao small { display: block; margin-top: 3px; line-height: 1.1; }
-.ranking tr.premiado { background: rgba(99, 214, 141, .16); }
+.ranking tr.premiado { background: rgba(96, 196, 255, .22); }
 .ranking .divisa th { height: 28px; text-align: left; padding-left: 12px; color: #d5d7dd; font-size: 14px; font-weight: 700; background: #1b1820; }
 
 .regras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px 40px; }
@@ -138,7 +149,7 @@ footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); bor
   main { padding-top: 14px; }
   h1 img { height: auto; width: min(100%, 320px); margin-inline: auto; }
   .regras { grid-template-columns: minmax(0, 1fr); }
-  .quadro { padding-inline: 8px; }
+  .quadro { padding-inline: 8px; background: rgba(14, 12, 16, .88); }
   footer button, nav button, #botoes button { min-height: 44px; }
   #botoes button { min-width: 44px; }
   #painel tr > :first-child { position: sticky; left: 0; background-color: #0e0c10; }
