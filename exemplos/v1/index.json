@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-28T13:33:16-03:00",
+ "atualizado_em": "2026-12-29T14:36:44-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes_referencia": "202702",
@@ -146,6 +146,14 @@
   {
    "id": "metas_pares",
    "descricao": "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."
+  },
+  {
+   "id": "rotas",
+   "descricao": "Dados por rota não publicados: falta a decisão (PUBLICAR_ROTAS em regras.py)."
+  },
+  {
+   "id": "metas_rota",
+   "descricao": "Metas de instalação por rota ainda não existem."
   }
  ]
 }

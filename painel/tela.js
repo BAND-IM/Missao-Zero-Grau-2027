@@ -3,13 +3,13 @@ import { apurarTrimestre, totalizar, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 15;                       // linhas que cabem na janela maximizada de um notebook
-const ABAS = ["gerencia", "supervisao", "ranking", "regras"];
+const ABAS = ["rota", "supervisao", "gerencia", "ranking", "regras"];
 const STATUS = { premiado: "Em posição premiada", fora: "Bateu os gatilhos", nao: "–", pendente: "Regra ou dado pendente" };
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, base: API, aba: "gerencia", gerencia: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, base: API, aba: "gerencia", gerencia: "", supervisao: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -65,6 +65,14 @@ function tabela(rotulo, unidades, total, codigo = u => u.id) {
     el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(total, total.id, "total")));
 }
 
+/** Páginas mostradas: todas, ou só as pontas e as vizinhas da atual quando são muitas. 0 vira reticências. */
+function numeros(n) {
+  const todas = Array.from({ length: n }, (_, i) => i + 1);
+  if (n <= 9) return todas;
+  const visiveis = todas.filter(i => i === 1 || i === n || Math.abs(i - E.pagina) <= 1);
+  return visiveis.flatMap((i, k) => (k && i - visiveis[k - 1] > 1 ? [0, i] : [i]));
+}
+
 /** Corta a lista na página atual e monta os botões. Sem botões quando tudo cabe em uma página. */
 function paginar(lista, nome) {
   const n = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
@@ -79,12 +87,21 @@ function paginar(lista, nome) {
   };
   $("botoes").replaceChildren(...(n === 1 ? [] : [
     botao("‹", E.pagina - 1, { "aria-label": "Página anterior", disabled: E.pagina === 1 }),
-    ...Array.from({ length: n }, (_, i) => botao(String(i + 1), i + 1, { "aria-current": i + 1 === E.pagina ? "page" : null })),
+    ...numeros(n).map(i => (i ? botao(String(i), i, { "aria-current": i === E.pagina ? "page" : null }) : el("span", {}, "…"))),
     botao("›", E.pagina + 1, { "aria-label": "Próxima página", disabled: E.pagina === n })]));
   return parte;
 }
 
 const TELAS = {
+  rota() {
+    if (!E.apurado.rotas.length) {
+      $("paginas").hidden = true;
+      return el("p", {}, "Os dados por rota ainda não foram publicados.");
+    }
+    const doFiltro = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao);
+    const total = totalizar("Total", E.dados.rotas.filter(doFiltro), E.regras);
+    return tabela("Rota", paginar(E.apurado.rotas.filter(doFiltro), "rotas"), total);
+  },
   gerencia() {
     const ordem = E.dados.gerencias_agrupadas.map(u => u.id);
     const lista = [...E.apurado.gerencias_agrupadas].sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
@@ -143,9 +160,23 @@ function desenhar() {
     $(`aba-${a}`).tabIndex = a === E.aba ? 0 : -1;
   }
   $("painel").setAttribute("aria-labelledby", `aba-${E.aba}`);
-  $("campo-gerencia").hidden = E.aba !== "supervisao";
-  $("filtro").textContent = E.aba === "supervisao" ? (E.gerencia || "Todas as gerências") : "Todos os GCs, sem AT";
+  $("campo-gerencia").hidden = !["rota", "supervisao"].includes(E.aba);
+  $("campo-supervisao").hidden = E.aba !== "rota";
+  $("filtro").textContent = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
+    : (E.aba === "rota" && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
   $("painel").replaceChildren(TELAS[E.aba]());
+}
+
+/** Monta os dois filtros. A supervisão só oferece as da gerência escolhida. */
+function montarFiltros() {
+  const opcoes = (id, lista, rotulo = x => x) => {
+    if (!lista.includes(E[id])) E[id] = "";
+    $(id).replaceChildren(el("option", { value: "" }, "Todas"),
+      ...lista.map(v => el("option", { value: v, selected: v === E[id] }, rotulo(v))));
+  };
+  const svs = E.dados.supervisoes_mistas;
+  opcoes("gerencia", [...new Set(svs.map(s => s.gerencia))].sort());
+  opcoes("supervisao", svs.filter(s => !E.gerencia || s.gerencia === E.gerencia).map(s => s.id), v => `SV.${v}`);
 }
 
 function abrir(aba) { E.aba = aba; E.pagina = 1; desenhar(); }
@@ -177,9 +208,7 @@ async function carregar() {
     : "Instalação e CPI ainda em conferência com o SAC. Não divulgar.";
   $("rodape").textContent = dados.simulado ? "Origem: arquivo de exemplo da API, com realizados fictícios."
     : `Origem: SAP Datasphere, pela API da Missão Zero Grau. Corte: ${corte}.`;
-  const gerencias = [...new Set(dados.supervisoes_mistas.map(s => s.gerencia))].sort();
-  if (!gerencias.includes(E.gerencia)) E.gerencia = "";
-  $("gerencia").replaceChildren(el("option", { value: "" }, "Todas"), ...gerencias.map(g => el("option", { value: g, selected: g === E.gerencia }, g)));
+  montarFiltros();
   desenhar();
 }
 
@@ -212,5 +241,7 @@ ABAS.forEach((a, i) => {
   };
 });
 $("periodo").onchange = () => carregar().catch(falhar);
-$("gerencia").onchange = e => { E.gerencia = e.target.value; E.pagina = 1; desenhar(); };
+for (const id of ["gerencia", "supervisao"]) {
+  $(id).onchange = e => { E[id] = e.target.value; E.pagina = 1; montarFiltros(); desenhar(); };
+}
 iniciar().catch(falhar);

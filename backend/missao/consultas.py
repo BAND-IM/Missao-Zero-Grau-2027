@@ -40,6 +40,10 @@ def codigo_sv(texto: object) -> str:
     return f"{m[1]}.{m[2]}" if m else ""
 
 
+def codigo_rota(texto: object) -> str:
+    return str(texto or "").strip().upper()
+
+
 def _simples(texto: object) -> str:
     t = unicodedata.normalize("NFKD", str(texto or "")).encode("ascii", "ignore").decode()
     return " ".join(t.upper().split())
@@ -55,8 +59,9 @@ class Datasphere:
 
     def comodato(self, nome: str, meses: list[str]) -> list[dict]:
         regra = R.MEDIDAS[nome]
-        select = [R.CONTRATO, R.GC, R.SV] + ([regra["mes"]] if regra["mes"] else []) + [regra["medida"]]
-        return [{"gc": codigo_gc(l[R.GC]), "sv": codigo_sv(l[R.SV]), "mes": l.get(regra["mes"]) if regra["mes"] else None,
+        select = [R.CONTRATO, R.GC, R.SV, R.ROTA] + ([regra["mes"]] if regra["mes"] else []) + [regra["medida"]]
+        return [{"gc": codigo_gc(l[R.GC]), "sv": codigo_sv(l[R.SV]), "rota": codigo_rota(l[R.ROTA]),
+                 "mes": l.get(regra["mes"]) if regra["mes"] else None,
                  "valor": float(l[regra["medida"]] or 0)}
                 for l in self._linhas("analytical", R.COMODATO, select, filtro_medida(regra, meses))]
 
@@ -78,14 +83,14 @@ class Datasphere:
         linhas = self._linhas("analytical", R.BASE_CLIENTE,
                               ["CD_ROTA", "DS_SUPERVISOR_ATUAL", "DS_SEGMENTACAO_ATUAL", "QUANTIDADE"],
                               "FL_CORRENTE eq 'S' and STATUS_CLIENTE eq 'Ativo'")
-        return [{"rota": str(l["CD_ROTA"]).strip().upper(), "sv": codigo_sv(l["DS_SUPERVISOR_ATUAL"]),
+        return [{"rota": codigo_rota(l["CD_ROTA"]), "sv": codigo_sv(l["DS_SUPERVISOR_ATUAL"]),
                  "segmentacao": l["DS_SEGMENTACAO_ATUAL"], "clientes": float(l["QUANTIDADE"] or 0)} for l in linhas]
 
     def volume_meta(self, meses: list[str]) -> list[dict]:
         mes, rota, meta = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP"
         linhas = self._linhas("analytical", R.VOLUME, [mes, rota, meta],
                               um_de(mes, meses) + " and " + igual("AGRUPADOR_PRODU_Chave_Meta_SAP", R.AGRUPADOR_REFRI))
-        return [{"rota": str(l[rota]).strip().upper(), "mes": l[mes], "valor": float(l[meta] or 0)} for l in linhas]
+        return [{"rota": codigo_rota(l[rota]), "mes": l[mes], "valor": float(l[meta] or 0)} for l in linhas]
 
     def volume_real(self, meses: list[str]) -> list[dict]:
         mes, rota, vol = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "FX_VOL_PADRAO_FAT"
@@ -96,7 +101,7 @@ class Datasphere:
         soma: dict = defaultdict(float)
         for l in linhas:
             if _simples(l["NF_STATUS_Nota_Fiscal"]) in aceitos:
-                soma[(str(l[rota]).strip().upper(), l[mes])] += float(l[vol] or 0)
+                soma[(codigo_rota(l[rota]), l[mes])] += float(l[vol] or 0)
         return [{"rota": r, "mes": m, "valor": v} for (r, m), v in soma.items()]
 
 

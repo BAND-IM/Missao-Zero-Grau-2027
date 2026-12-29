@@ -27,12 +27,16 @@
   <p id="aviso" role="status" hidden></p>
   <div class="barra">
     <nav role="tablist" aria-label="Abas do painel">
-      <button type="button" role="tab" id="aba-gerencia" aria-controls="painel">Gerência</button>
+      <button type="button" role="tab" id="aba-rota" aria-controls="painel">Rota</button>
       <button type="button" role="tab" id="aba-supervisao" aria-controls="painel">Supervisão</button>
+      <button type="button" role="tab" id="aba-gerencia" aria-controls="painel">Gerência</button>
       <button type="button" role="tab" id="aba-ranking" aria-controls="painel">Ranking</button>
       <button type="button" role="tab" id="aba-regras" aria-controls="painel">Regras</button>
     </nav>
-    <label id="campo-gerencia" hidden>Gerência <select id="gerencia"></select></label>
+    <div class="filtros">
+      <label id="campo-gerencia" hidden>Gerência <select id="gerencia"></select></label>
+      <label id="campo-supervisao" hidden>Supervisão <select id="supervisao"></select></label>
+    </div>
   </div>
   <section id="painel" role="tabpanel" tabindex="0"><p>Carregando dados…</p></section>
   <div id="paginas" hidden><span id="contagem"></span><div id="botoes"></div></div>

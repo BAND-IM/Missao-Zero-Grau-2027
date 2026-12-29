@@ -39,13 +39,21 @@ def gravar(arquivo: Path, conteudo) -> None:
     os.replace(tmp, arquivo)
 
 
+def sem_rotas(foto: dict) -> dict:
+    """Tira o nível rota da foto quando ele não pode ser publicado."""
+    if R.PUBLICAR_ROTAS:
+        return foto
+    return {medida: {k: v for k, v in niveis.items() if k != "rota"} for medida, niveis in foto.items()}
+
+
 def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
     destino = pasta / "parque.json"
     if agora.strftime("%Y%m") > R.PARQUE_MES and not forcar:
         sys.exit("O parque de 31/12/2026 não pode mais ser fotografado: o Datasphere já mostra outra data.\n"
                  "Use --forcar só se aceitar a posição de hoje como ponto de partida.")
     linhas = fonte.comodato("base_instalada", [])
-    foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})["base_instalada"]
+    foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})
+    foto = (foto if isinstance(fonte, Simulado) else sem_rotas(foto))["base_instalada"]
     if not foto["gc"]:
         sys.exit("O Datasphere não devolveu o parque. Nada foi gravado.")
     if detalhar and isinstance(fonte, Datasphere):
@@ -76,6 +84,8 @@ def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto) -> list[dict]:
         (not parque_ok, "parque", "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."),
         (True, "metas_pares", "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."),
         (not metas_ok, "metas_trimestre", "Metas de instalação incompletas no trimestre."),
+        (not R.PUBLICAR_ROTAS, "rotas", "Dados por rota não publicados: falta a decisão (PUBLICAR_ROTAS em regras.py)."),
+        (True, "metas_rota", "Metas de instalação por rota ainda não existem."),
         (not foto, "foto_mes", "Base, Venda Zero e perdidos deste mês não foram salvos na época."),
     ]
     return [{"id": i, "descricao": d} for falta, i, d in itens if falta]
@@ -114,10 +124,10 @@ def main() -> None:
         if not foto["base_instalada"]["gc"]:
             sys.exit("O Datasphere não devolveu a base instalada. Nada foi gravado.")
         if not a.simulado:
-            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **sem_rotas(foto)})
     else:
         foto = ler(arq_foto)
-    parque = {k: foto["base_instalada"][k] for k in ("gc", "sv")} if a.simulado else ler(dados_dir / "parque.json")
+    parque = {k: foto["base_instalada"][k] for k in ("gc", "sv", "rota")} if a.simulado else ler(dados_dir / "parque.json")
     parque_ok = a.simulado or bool(parque and parque["capturado_em"] >= "2026-12-31")
     if mes <= R.PARQUE_MES:
         parque = None                       # o ponto de partida só vale para 2027
@@ -129,7 +139,8 @@ def main() -> None:
     calc = Calculo(dados, foto, parque)
     cab = {"atualizado_em": agora.isoformat(timespec="seconds"), "simulado": a.simulado,
            "comodato_validado": R.COMODATO_VALIDADO}
-    mensal, tri = calc.niveis([mes], gm_sm), calc.niveis(trimestre, gm_sm)
+    rotas = R.PUBLICAR_ROTAS or a.simulado
+    mensal, tri = calc.niveis([mes], gm_sm, rotas), calc.niveis(trimestre, gm_sm, rotas)
     gravar(api / "meses" / f"{mes}.json", {**cab, "mes": mes, **mensal})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})

@@ -21,6 +21,7 @@ header select { background: #8f001b; border-color: #ffc2cc; font-weight: 700; }
 main { padding: 10px 24px 0; }
 #aviso { padding: 7px 12px; margin-bottom: 8px; border-radius: 6px; background: var(--ambar); color: #1d1500; font-weight: 700; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav button { min-height: 38px; padding: 0 18px; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; font-weight: 700; cursor: pointer; }
 nav button[aria-selected="true"] { background: #fff; color: var(--fundo); }

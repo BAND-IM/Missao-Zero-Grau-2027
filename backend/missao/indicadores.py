@@ -50,8 +50,8 @@ def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str]]:
 class Calculo:
     def __init__(self, dados: dict, foto: dict | None = None, parque: dict | None = None):
         self.d = dados
-        self.foto = foto                    # {medida: {"gc": {...}, "sv": {...}}} ou None (indisponível)
-        self.parque = parque                # {"gc": {...}, "sv": {...}} ou None
+        self.foto = foto                    # {medida: {"gc": {...}, "sv": {...}, "rota": {...}}} ou None
+        self.parque = parque                # {"gc": {...}, "sv": {...}, "rota": {...}} ou None
         self.rota_sv, self.mistas = estrutura_rotas(dados["estrutura"])
 
     def _fluxo(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
@@ -59,6 +59,8 @@ class Calculo:
 
     def _volume(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
         def dono(rota):
+            if campo == "rota":
+                return rota
             sv = self.rota_sv.get(rota, "")
             return sv if campo == "sv" else sv.split(".")[0]
         return sum(l["valor"] for l in self.d[nome] if l["mes"] in meses and dono(l["rota"]) in ids)
@@ -87,8 +89,11 @@ class Calculo:
     def bloco(self, campo: str, ids: list[str], meses: list[str]) -> dict:
         ids = set(ids)
         inst, ret = (self._fluxo(n, campo, ids, meses) for n in ("instalacoes", "retiradas"))
-        foto = {n: sum(self.foto[n][campo].get(i, 0) for i in ids) if self.foto else None for n in R.FOTO}
-        parque = sum(self.parque[campo].get(i, 0) for i in ids) if self.parque else None
+        # Fotos salvas sem o nível rota não têm a chave: o valor fica sem dado, não zero
+        def somar(foto):
+            return sum(foto[campo].get(i, 0) for i in ids) if foto and campo in foto else None
+        foto = {n: somar(self.foto[n]) if self.foto else None for n in R.FOTO}
+        parque = somar(self.parque)
         meta = self._meta(ids, meses) if campo == "gc" else None
         v_meta, v_real = (self._volume(n, campo, ids, meses) for n in ("volume_meta", "volume_real"))
         base, vz, perd = foto["base_instalada"], foto["venda_zero"], foto["perdidos"]
@@ -102,7 +107,8 @@ class Calculo:
             "lista_foco": {"status": "pendente", "ativacoes_foco": None, "percentual": None},
         }
 
-    def niveis(self, meses: list[str], gm_sm: dict[str, list[str]]) -> dict:
+    def niveis(self, meses: list[str], gm_sm: dict[str, list[str]], rotas: bool = True) -> dict:
+        mistas = set(self.mistas)
         return {
             "empresa": self.bloco("gc", list(R.GERENCIAS), meses),
             "incentivo": self.bloco("gc", [g for gs in R.AGRUPADAS.values() for g in gs], meses),
@@ -112,17 +118,20 @@ class Calculo:
             "gm_sm": [{"id": n, "nome": n, "gerencias": gs, **self.bloco("gc", gs, meses)} for n, gs in gm_sm.items()],
             "supervisoes_mistas": [{"id": s, "gerencia": s.split(".")[0], **self.bloco("sv", [s], meses)}
                                    for s in self.mistas],
+            "rotas": [{"id": r, "gerencia": s.split(".")[0], "supervisao": s, **self.bloco("rota", [r], meses)}
+                      for r, s in sorted(self.rota_sv.items(), key=lambda x: (x[1], x[0])) if s in mistas and rotas],
         }
 
 
 def resumir_foto(dados: dict) -> dict:
-    """{medida: {"gc": {id: total}, "sv": {id: total}}} das medidas de situação atual."""
+    """{medida: {"gc": {id: total}, "sv": {id: total}, "rota": {id: total}}} das medidas de situação atual."""
     saida = {}
     for nome in R.FOTO:
-        saida[nome] = {"gc": defaultdict(float), "sv": defaultdict(float)}
+        saida[nome] = {"gc": defaultdict(float), "sv": defaultdict(float), "rota": defaultdict(float)}
         for l in dados[nome]:
             saida[nome]["gc"][l["gc"]] += l["valor"]
             if l["sv"]:
                 saida[nome]["sv"][l["sv"]] += l["valor"]
+                saida[nome]["rota"][l["rota"]] += l["valor"]
         saida[nome] = {k: dict(v) for k, v in saida[nome].items()}
     return saida

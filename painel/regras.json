@@ -26,6 +26,7 @@
     { "id": "lista_foco", "titulo": "Lista Foco", "texto": "Falta a lista e a definição de geladeira ativada. O pilar aparece sem dados e não pontua." },
     { "id": "lista_foco_minimo", "titulo": "Lista Foco abaixo do mínimo de instalação", "texto": "Falta definir se quem não atingiu a primeira faixa recebe os pontos da lista." },
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua." },
+    { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },
     { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." }
   ]
 }

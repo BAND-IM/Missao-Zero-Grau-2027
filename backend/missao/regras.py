@@ -9,6 +9,10 @@ from __future__ import annotations
 # Passe para True somente quando validar_sac.py fechar com a story do SAC.
 COMODATO_VALIDADO = False
 
+# Nível rota: mostra o resultado de cada consultor. O repositório é público, então só passe para True depois da decisão
+# de publicar. Com False, nenhum arquivo gerado com dado real leva número por rota.
+PUBLICAR_ROTAS = False
+
 COMODATO = "AM_FAT_BND_COMODATO"
 VOLUME = "AM_FAT_BND_ANALISE_META"
 BASE_CLIENTE = "AM_BND_BASE_CLIENTE"

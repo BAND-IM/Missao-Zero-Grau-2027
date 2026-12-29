@@ -6,6 +6,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import gerar
 import servidor
 from missao import regras as R
 from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
@@ -56,6 +57,27 @@ class Niveis(unittest.TestCase):
             self.assertAlmostEqual(n["empresa"][bloco][campo] - n["incentivo"][bloco][campo], at[bloco][campo], places=1)
         self.assertEqual(n["gm_sm"][0]["instalacao"]["meta"], 108 + 141)
         self.assertFalse([s for s in n["supervisoes_mistas"] if s["gerencia"] == "AT"])
+
+    def test_soma_das_rotas_fecha_com_a_supervisao(self):
+        n = Calculo(self.d, self.foto, self.foto["base_instalada"]).niveis(MESES, {})
+        self.assertEqual(len({r["id"] for r in n["rotas"]}), 90)
+        for s in n["supervisoes_mistas"]:
+            rotas = [r for r in n["rotas"] if r["supervisao"] == s["id"]]
+            for bloco, campo in (("instalacao", "parque_inicial"), ("instalacao", "liquida"), ("cpi", "base_instalada"),
+                                 ("cpi", "venda_zero"), ("volume_refri", "meta"), ("volume_refri", "realizado")):
+                self.assertAlmostEqual(sum(r[bloco][campo] for r in rotas), s[bloco][campo], places=1)
+        self.assertIsNone(n["rotas"][0]["instalacao"]["meta"])
+
+    def test_rota_so_sai_quando_a_publicacao_e_decidida(self):
+        self.assertEqual(Calculo(self.d, self.foto).niveis(MESES, {}, rotas=False)["rotas"], [])
+        self.assertIn("rota", self.foto["venda_zero"])
+        self.assertFalse(R.PUBLICAR_ROTAS)
+        self.assertTrue(all("rota" not in m for m in gerar.sem_rotas(self.foto).values()))
+
+    def test_foto_antiga_sem_rota_fica_sem_dado(self):
+        b = Calculo(self.d, gerar.sem_rotas(self.foto)).bloco("rota", ["AN.1-1"], MESES)
+        self.assertIsNone(b["cpi"]["base_instalada"])
+        self.assertIsNone(b["cpi"]["cpi_sac_pct"])
 
     def test_meta_incompleta_vira_nula(self):
         meses = ["202610", "202611", "202612"]

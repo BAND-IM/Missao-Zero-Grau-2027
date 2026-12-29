@@ -33,6 +33,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
 | `gerencias_agrupadas` | Agrupamento da apresentação: `GU_PO`, `RI_UR`, `IT_MO`, `PA_DI` e as demais sozinhas. **Use este nível no ranking de GC**, pois é nele que existe a meta. A `AT` não entra: ela segue a regra Segmentada |
 | `gm_sm` | Um por GM/SM. Vem vazio até definirmos as gerências de cada um |
 | `supervisoes_mistas` | Supervisões em que a maioria dos clientes é da segmentação Mista. Os números incluem todas as rotas da supervisão |
+| `rotas` | Rotas das supervisões mistas, com `supervisao` e `gerencia`. Vem vazio nos dados reais enquanto `PUBLICAR_ROTAS` for `False` em `regras.py`. Não há meta de instalação por rota |
 
 ## Bloco de indicadores
 
@@ -60,7 +61,7 @@ Regras de leitura:
 - **AT:** aparece em `gerencias` só para conferência. Não a inclua no ranking nem no resultado da BAND.
 - **`null` é "sem dado", não zero.** A meta só aparece quando todos os meses do período estão carregados.
 - **Percentuais têm duas casas e não são arredondados para cima.** 89,999% vem como `89.99`. Compare direto com 90, 100 e 120, sem arredondar antes.
-- Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` eles vêm zerados e aparecem só na gerência.
+- Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` e `rotas` eles vêm zerados e aparecem só na gerência.
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.
 

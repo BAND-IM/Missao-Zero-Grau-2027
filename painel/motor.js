@@ -70,6 +70,7 @@ export function apurar(unidade, regras) {
   return {
     id: unidade.id,
     gerencia: unidade.gerencia ?? null,
+    supervisao: unidade.supervisao ?? null,
     instalacao: { ...ins, pct: pctInst, dif: temDado(ins.liquida, ins.meta) ? ins.liquida - ins.meta : null,
                   faixa: temDado(pctInst) ? faixa(pctInst, regras.instalacao.faixas) : null },
     lista: { ...lista },
@@ -143,5 +144,6 @@ export function apurarTrimestre(dados, regras) {
     gerencias_agrupadas: nivel("gerencias_agrupadas"),
     gm_sm: nivel("gm_sm"),
     supervisoes_mistas: nivel("supervisoes_mistas"),
+    rotas: (dados.rotas ?? []).map(u => apurar(u, regras)),      // a rota acompanha, não disputa ranking
   };
 }

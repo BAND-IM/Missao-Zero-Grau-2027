@@ -104,12 +104,19 @@ test("desempate: CPI, depois volume; empate total divide a posição", () => {
     { A: [1, "premiado"], B: [1, "premiado"], C: [3, "premiado"] });
 });
 
-test("arquivo de exemplo: 11 GCs e 30 supervisões, sem repetição e sem mudar a entrada", () => {
+test("arquivo de exemplo: 11 GCs, 30 supervisões e 90 rotas, sem repetição e sem mudar a entrada", () => {
   const texto = ler("../../exemplos/v1/trimestres/2027T1.json"), dados = JSON.parse(texto);
   const r = apurarTrimestre(dados, REGRAS);
   assert.equal(new Set(r.gerencias_agrupadas.map(u => u.id)).size, 11);
   assert.equal(new Set(r.supervisoes_mistas.map(u => u.id)).size, 30);
   assert.ok(r.supervisoes_mistas.every(u => u.pontos.total === null));
+  assert.equal(new Set(r.rotas.map(u => u.id)).size, 90);
+  for (const s of r.supervisoes_mistas) {
+    const rotas = dados.rotas.filter(x => x.supervisao === s.id), t = totalizar("T", rotas, REGRAS);
+    assert.equal(t.instalacao.liquida, s.instalacao.liquida);
+    assert.equal(t.cpi.sac, s.cpi.sac);
+    assert.equal(t.volume.pct, s.volume.pct);
+  }
   const soma = c => r.gerencias_agrupadas.reduce((t, u) => t + u.instalacao[c], 0);
   assert.equal(soma("meta"), r.total.instalacao.meta);
   assert.equal(soma("liquida"), r.total.instalacao.liquida);
