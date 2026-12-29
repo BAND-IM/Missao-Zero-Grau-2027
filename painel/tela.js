@@ -8,7 +8,7 @@ const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mis
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, base: API, aba: "gerencia", gerencia: "", supervisao: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -26,10 +26,11 @@ function el(tag, attrs = {}, ...filhos) {
 const selo = (texto, classe) => (texto === "–" ? texto : el("span", { class: `selo ${classe ?? ""}` }, texto));
 const seloGatilho = (valor, ok) => selo(percentual(valor), ok == null ? "" : ok ? "bateu" : "falta");
 
-const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "Bateu" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
+const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "✓ Bateu" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
 // Cor da faixa alcançada: a mesma no % e nos pontos. Na Lista Foco são só duas, e os pontos podem ficar
 // zerados mesmo com a meta batida, quando a regra exige o mínimo de instalação.
 const corInstalacao = u => (u.instalacao.faixa == null ? "" : `f${u.instalacao.faixa}`);
+const seloPontos = (v, cor) => selo(pontos(v), `pts ${cor}`);      // fundo cheio; o % usa a mesma cor, transparente
 const corSimNao = ok => (ok == null ? "" : ok ? "bateu" : "falta");
 
 /** Fórmulas do CPI na tela: só a oficial, ou todas enquanto a regra está pendente. */
@@ -47,28 +48,28 @@ const blocos = () => [
     ["Líquida", u => numero(u.instalacao.liquida), u => u.instalacao.liquida < 0 && "negativo"],
     ["Dif", u => numero(u.instalacao.dif), u => u.instalacao.dif < 0 && "negativo"],
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
-    ["Pts", u => selo(pontos(u.pontos.instalacao), corInstalacao(u))]]],
+    ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
   ["Lista Foco", "lista", [
     ["Meta", u => numero(u.lista.meta)],
     ["Real", u => numero(u.lista.realizado)],
     ["%", u => selo(percentual(u.lista.pct), corSimNao(u.lista.alcancou))],
-    ["Pts", u => selo(pontos(u.pontos.lista), corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
+    ["Pts", u => seloPontos(u.pontos.lista, corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
   ["Total", "pontos", [["Pts", u => pontos(u.pontos.total)]]],
   ["Gatilhos", "volume", [
     ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
-    ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)]),
-    ["Status", u => seloSituacao(u.gatilhos.todos)]]],
+    ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
+  ["Status", "status", [[null, u => seloSituacao(u.gatilhos.todos)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
 
 function tabela(rotulo, unidades, total, codigo = u => u.id) {
   const BLOCOS = blocos(), colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
-  const linha = (u, nome, extra) => el("tr", { class: extra }, el("th", { scope: "row" }, nome),
+  const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.gatilhos.todos ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
       extra && titulo === "Pts" ? "" : valor(u))));        // o total não disputa: não tem pontos
-  return el("table", {},
+  return el("table", { class: "niveis", style: `--linhas:${Math.max(unidades.length, POR_PAGINA - 1) + 1}` },
     el("thead", {},
-      el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, scope: "colgroup" }, t))),
-      el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.map(([, t]) => el("th", { scope: "col" }, t)))),
+      el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
+      el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.filter(([, t]) => t != null).map(([, t]) => el("th", { scope: "col" }, t)))),
     el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(total, total.id, "total")));
 }
 
@@ -105,7 +106,11 @@ const TELAS = {
       $("paginas").hidden = true;
       return el("p", {}, "Os dados por rota ainda não foram publicados.");
     }
-    const doFiltro = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao);
+    const doFiltro = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao) && u.id.toUpperCase().includes(E.busca);
+    if (!E.apurado.rotas.some(doFiltro)) {
+      $("paginas").hidden = true;
+      return el("p", { class: "vazio" }, `Nenhuma rota com “${E.busca}” nos filtros escolhidos.`);
+    }
     const total = totalizar("Total", E.dados.rotas.filter(doFiltro), E.regras);
     return tabela("Rota", paginar(E.apurado.rotas.filter(doFiltro), "rotas"), total);
   },
@@ -202,8 +207,10 @@ function desenhar() {
   $("painel").setAttribute("aria-labelledby", `aba-${E.aba}`);
   $("campo-gerencia").hidden = !["rota", "supervisao"].includes(E.aba);
   $("campo-supervisao").hidden = E.aba !== "rota";
-  $("filtro").textContent = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
+  $("campo-busca").hidden = E.aba !== "rota";
+  const escolhido = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
     : (E.aba === "rota" && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
+  $("filtro").textContent = E.aba === "rota" && E.busca ? `${escolhido}, rota “${E.busca}”` : escolhido;
   $("painel").replaceChildren(TELAS[E.aba]());
 }
 
@@ -284,4 +291,5 @@ $("periodo").onchange = () => carregar().catch(falhar);
 for (const id of ["gerencia", "supervisao"]) {
   $(id).onchange = e => { E[id] = e.target.value; E.pagina = 1; montarFiltros(); desenhar(); };
 }
+$("busca").oninput = e => { E.busca = e.target.value.trim().toUpperCase(); E.pagina = 1; if (E.apurado) desenhar(); };
 iniciar().catch(falhar);
