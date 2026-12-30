@@ -48,10 +48,11 @@ def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str]]:
 
 
 class Calculo:
-    def __init__(self, dados: dict, foto: dict | None = None, parque: dict | None = None):
+    def __init__(self, dados: dict, foto: dict | None = None, parque: dict | None = None, pdvs: dict | None = None):
         self.d = dados
         self.foto = foto                    # {medida: {"gc": {...}, "sv": {...}, "rota": {...}}} ou None
         self.parque = parque                # {"gc": {...}, "sv": {...}, "rota": {...}} ou None
+        self.pdvs = pdvs                    # PDVs da Lista Foco: {"gc": {...}, "sv": {...}, "rota": {...}} ou None
         self.rota_sv, self.mistas = estrutura_rotas(dados["estrutura"])
 
     def _fluxo(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
@@ -104,8 +105,17 @@ class Calculo:
                     "cpi_pct": cpi_apresentacao(None if None in (base, perd) else base + perd, meta, vz, perd), "cpi_sac_pct": cpi_sac(base, vz, perd)},
             "volume_refri": {"meta": round(v_meta, 2) or None, "realizado": round(v_real, 2),
                              "atingimento_pct": pct(v_real, v_meta)},
-            "lista_foco": {"status": "pendente", "ativacoes": None, "ativacoes_foco": None, "maximo_foco": None, "percentual": None},
+            "lista_foco": self._lista(campo, ids, meses, inst, meta),
         }
+
+    def _lista(self, campo: str, ids: set[str], meses: list[str], instalacoes: float, meta: float | None) -> dict:
+        """Lista Foco: instalação líquida nos PDVs da lista, na supervisão atual de cada um (a mesma da instalação)."""
+        if not self.pdvs or "instalacoes_lista" not in self.d:
+            return {"status": "pendente", "ativacoes": None, "ativacoes_foco": None, "maximo_foco": None, "percentual": None}
+        inst, ret = (sum(l["valor"] for l in self.d[f"{n}_lista"] if l["foco"] and l[campo] in ids and l["mes"] in meses)
+                     for n in ("instalacoes", "retiradas"))
+        return {"status": "ok", "ativacoes": instalacoes, "ativacoes_foco": inst - ret,
+                "maximo_foco": sum(self.pdvs[campo].get(i, 0) for i in ids), "percentual": pct(inst - ret, meta)}
 
     def niveis(self, meses: list[str], gm_sm: dict[str, list[str]], rotas: bool = True) -> dict:
         mistas = set(self.mistas)

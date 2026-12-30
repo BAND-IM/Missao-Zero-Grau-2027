@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T11:41:07-03:00",
+ "atualizado_em": "2026-12-30T14:37:20-03:00",
  "simulado": true,
  "comodato_validado": false,
  "trimestre": "2027T1",
@@ -31,10 +31,10 @@
    "atingimento_pct": 92.69
   },
   "lista_foco": {
-   "status": "pendente",
-   "ativacoes": null,
-   "ativacoes_foco": null,
-   "maximo_foco": null,
+   "status": "ok",
+   "ativacoes": 2344.0,
+   "ativacoes_foco": 855.0,
+   "maximo_foco": 3200,
    "percentual": null
   }
  },
@@ -60,11 +60,11 @@
    "atingimento_pct": 93.0
   },
   "lista_foco": {
-   "status": "pendente",
-   "ativacoes": null,
-   "ativacoes_foco": null,
-   "maximo_foco": null,
-   "percentual": null
+   "status": "ok",
+   "ativacoes": 2188.0,
+   "ativacoes_foco": 797.0,
+   "maximo_foco": 3000,
+   "percentual": 68.29
   }
  },
  "gerencias": [
@@ -92,11 +92,11 @@
     "atingimento_pct": 87.37
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 150.0,
+    "ativacoes_foco": 55.0,
+    "maximo_foco": 200,
+    "percentual": 50.92
    }
   },
   {
@@ -123,11 +123,11 @@
     "atingimento_pct": 87.55
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 138.0,
+    "ativacoes_foco": 49.0,
+    "maximo_foco": 200,
+    "percentual": 34.75
    }
   },
   {
@@ -154,10 +154,10 @@
     "atingimento_pct": 87.91
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 156.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -185,10 +185,10 @@
     "atingimento_pct": 87.16
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 144.0,
+    "ativacoes_foco": 49.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -216,11 +216,11 @@
     "atingimento_pct": 111.93
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 140.0,
+    "ativacoes_foco": 50.0,
+    "maximo_foco": 200,
+    "percentual": 35.46
    }
   },
   {
@@ -247,11 +247,11 @@
     "atingimento_pct": 112.02
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 162.0,
+    "ativacoes_foco": 61.0,
+    "maximo_foco": 200,
+    "percentual": 48.41
    }
   },
   {
@@ -278,11 +278,11 @@
     "atingimento_pct": 112.11
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 156.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 52.25
    }
   },
   {
@@ -309,10 +309,10 @@
     "atingimento_pct": 88.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 162.0,
+    "ativacoes_foco": 61.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -340,10 +340,10 @@
     "atingimento_pct": 88.53
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 144.0,
+    "ativacoes_foco": 55.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -371,10 +371,10 @@
     "atingimento_pct": 88.4
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 140.0,
+    "ativacoes_foco": 50.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -402,10 +402,10 @@
     "atingimento_pct": 87.38
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 132.0,
+    "ativacoes_foco": 43.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -433,10 +433,10 @@
     "atingimento_pct": 88.63
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 132.0,
+    "ativacoes_foco": 43.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -464,10 +464,10 @@
     "atingimento_pct": 88.25
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 144.0,
+    "ativacoes_foco": 55.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   },
@@ -495,11 +495,11 @@
     "atingimento_pct": 89.41
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 150.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 92.06
    }
   },
   {
@@ -526,11 +526,11 @@
     "atingimento_pct": 88.6
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 156.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 92.06
    }
   },
   {
@@ -557,10 +557,10 @@
     "atingimento_pct": 89.28
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 138.0,
+    "ativacoes_foco": 52.0,
+    "maximo_foco": 200,
     "percentual": null
    }
   }
@@ -593,11 +593,11 @@
     "atingimento_pct": 87.37
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 150.0,
+    "ativacoes_foco": 55.0,
+    "maximo_foco": 200,
+    "percentual": 50.92
    }
   },
   {
@@ -627,11 +627,11 @@
     "atingimento_pct": 87.55
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 138.0,
+    "ativacoes_foco": 49.0,
+    "maximo_foco": 200,
+    "percentual": 34.75
    }
   },
   {
@@ -661,11 +661,11 @@
     "atingimento_pct": 111.93
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 140.0,
+    "ativacoes_foco": 50.0,
+    "maximo_foco": 200,
+    "percentual": 35.46
    }
   },
   {
@@ -695,11 +695,11 @@
     "atingimento_pct": 112.02
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 162.0,
+    "ativacoes_foco": 61.0,
+    "maximo_foco": 200,
+    "percentual": 48.41
    }
   },
   {
@@ -729,11 +729,11 @@
     "atingimento_pct": 112.11
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 156.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 52.25
    }
   },
   {
@@ -763,11 +763,11 @@
     "atingimento_pct": 89.41
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 150.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 92.06
    }
   },
   {
@@ -797,11 +797,11 @@
     "atingimento_pct": 88.6
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 156.0,
+    "ativacoes_foco": 58.0,
+    "maximo_foco": 200,
+    "percentual": 92.06
    }
   },
   {
@@ -832,11 +832,11 @@
     "atingimento_pct": 88.55
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 294.0,
+    "ativacoes_foco": 104.0,
+    "maximo_foco": 400,
+    "percentual": 115.55
    }
   },
   {
@@ -867,11 +867,11 @@
     "atingimento_pct": 88.77
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 282.0,
+    "ativacoes_foco": 107.0,
+    "maximo_foco": 400,
+    "percentual": 104.9
    }
   },
   {
@@ -902,11 +902,11 @@
     "atingimento_pct": 88.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 284.0,
+    "ativacoes_foco": 105.0,
+    "maximo_foco": 400,
+    "percentual": 109.37
    }
   },
   {
@@ -937,11 +937,11 @@
     "atingimento_pct": 87.27
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 276.0,
+    "ativacoes_foco": 92.0,
+    "maximo_foco": 400,
+    "percentual": 73.01
    }
   }
  ],
@@ -974,11 +974,11 @@
     "atingimento_pct": 87.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 288.0,
+    "ativacoes_foco": 104.0,
+    "maximo_foco": 400,
+    "percentual": 41.76
    }
   },
   {
@@ -1010,11 +1010,11 @@
     "atingimento_pct": 112.02
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
-    "percentual": null
+    "status": "ok",
+    "ativacoes": 458.0,
+    "ativacoes_foco": 169.0,
+    "maximo_foco": 600,
+    "percentual": 44.7
    }
   }
  ],
@@ -1043,10 +1043,10 @@
     "atingimento_pct": 87.32
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 84.0,
+    "ativacoes_foco": 35.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1074,10 +1074,10 @@
     "atingimento_pct": 87.43
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 66.0,
+    "ativacoes_foco": 20.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1105,10 +1105,10 @@
     "atingimento_pct": 87.5
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 78.0,
+    "ativacoes_foco": 32.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1136,10 +1136,10 @@
     "atingimento_pct": 87.61
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 60.0,
+    "ativacoes_foco": 17.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1167,10 +1167,10 @@
     "atingimento_pct": 87.11
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 81.0,
+    "ativacoes_foco": 32.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1198,10 +1198,10 @@
     "atingimento_pct": 87.22
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 63.0,
+    "ativacoes_foco": 17.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1229,10 +1229,10 @@
     "atingimento_pct": 111.87
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 72.0,
+    "ativacoes_foco": 29.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1260,10 +1260,10 @@
     "atingimento_pct": 111.98
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 68.0,
+    "ativacoes_foco": 21.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1291,10 +1291,10 @@
     "atingimento_pct": 111.96
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 90.0,
+    "ativacoes_foco": 38.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1322,10 +1322,10 @@
     "atingimento_pct": 112.07
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 72.0,
+    "ativacoes_foco": 23.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1353,10 +1353,10 @@
     "atingimento_pct": 112.05
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 66.0,
+    "ativacoes_foco": 26.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1384,10 +1384,10 @@
     "atingimento_pct": 112.16
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 90.0,
+    "ativacoes_foco": 32.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1415,10 +1415,10 @@
     "atingimento_pct": 88.41
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 90.0,
+    "ativacoes_foco": 38.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1446,10 +1446,10 @@
     "atingimento_pct": 88.52
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 72.0,
+    "ativacoes_foco": 23.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1477,10 +1477,10 @@
     "atingimento_pct": 88.47
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 60.0,
+    "ativacoes_foco": 20.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1508,10 +1508,10 @@
     "atingimento_pct": 88.58
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 84.0,
+    "ativacoes_foco": 35.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1539,10 +1539,10 @@
     "atingimento_pct": 88.34
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 72.0,
+    "ativacoes_foco": 29.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1570,10 +1570,10 @@
     "atingimento_pct": 88.45
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 68.0,
+    "ativacoes_foco": 21.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1601,10 +1601,10 @@
     "atingimento_pct": 87.33
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 75.0,
+    "ativacoes_foco": 29.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1632,10 +1632,10 @@
     "atingimento_pct": 87.44
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 57.0,
+    "ativacoes_foco": 14.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1663,10 +1663,10 @@
     "atingimento_pct": 88.57
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 75.0,
+    "ativacoes_foco": 29.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1694,10 +1694,10 @@
     "atingimento_pct": 88.68
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 57.0,
+    "ativacoes_foco": 14.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1725,10 +1725,10 @@
     "atingimento_pct": 88.2
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 81.0,
+    "ativacoes_foco": 32.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1756,10 +1756,10 @@
     "atingimento_pct": 88.31
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 63.0,
+    "ativacoes_foco": 23.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1787,10 +1787,10 @@
     "atingimento_pct": 89.35
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 63.0,
+    "ativacoes_foco": 23.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1818,10 +1818,10 @@
     "atingimento_pct": 89.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 87.0,
+    "ativacoes_foco": 35.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1849,10 +1849,10 @@
     "atingimento_pct": 88.54
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 66.0,
+    "ativacoes_foco": 26.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1880,10 +1880,10 @@
     "atingimento_pct": 88.65
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 90.0,
+    "ativacoes_foco": 32.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1911,10 +1911,10 @@
     "atingimento_pct": 89.23
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 78.0,
+    "ativacoes_foco": 29.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   },
@@ -1942,10 +1942,10 @@
     "atingimento_pct": 89.34
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 60.0,
+    "ativacoes_foco": 23.0,
+    "maximo_foco": 100,
     "percentual": null
    }
   }
@@ -1976,10 +1976,10 @@
     "atingimento_pct": 87.18
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2008,10 +2008,10 @@
     "atingimento_pct": 87.32
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 28.0,
+    "ativacoes_foco": 13.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2040,10 +2040,10 @@
     "atingimento_pct": 87.45
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 12.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2072,10 +2072,10 @@
     "atingimento_pct": 87.3
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2104,10 +2104,10 @@
     "atingimento_pct": 87.43
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2136,10 +2136,10 @@
     "atingimento_pct": 87.56
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2168,10 +2168,10 @@
     "atingimento_pct": 87.36
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2200,10 +2200,10 @@
     "atingimento_pct": 87.5
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 12.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2232,10 +2232,10 @@
     "atingimento_pct": 87.63
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2264,10 +2264,10 @@
     "atingimento_pct": 87.47
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2296,10 +2296,10 @@
     "atingimento_pct": 87.61
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2328,10 +2328,10 @@
     "atingimento_pct": 87.74
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 19.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2360,10 +2360,10 @@
     "atingimento_pct": 86.97
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 28.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2392,10 +2392,10 @@
     "atingimento_pct": 87.11
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 12.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2424,10 +2424,10 @@
     "atingimento_pct": 87.24
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2456,10 +2456,10 @@
     "atingimento_pct": 87.08
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2488,10 +2488,10 @@
     "atingimento_pct": 87.22
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2520,10 +2520,10 @@
     "atingimento_pct": 87.35
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2552,10 +2552,10 @@
     "atingimento_pct": 111.74
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2584,10 +2584,10 @@
     "atingimento_pct": 111.87
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2616,10 +2616,10 @@
     "atingimento_pct": 112.01
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2648,10 +2648,10 @@
     "atingimento_pct": 111.85
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2680,10 +2680,10 @@
     "atingimento_pct": 111.98
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2712,10 +2712,10 @@
     "atingimento_pct": 112.12
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2744,10 +2744,10 @@
     "atingimento_pct": 111.83
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 31.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2776,10 +2776,10 @@
     "atingimento_pct": 111.96
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 30.0,
+    "ativacoes_foco": 14.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2808,10 +2808,10 @@
     "atingimento_pct": 112.1
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 13.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2840,10 +2840,10 @@
     "atingimento_pct": 111.94
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2872,10 +2872,10 @@
     "atingimento_pct": 112.07
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2904,10 +2904,10 @@
     "atingimento_pct": 112.21
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -2936,10 +2936,10 @@
     "atingimento_pct": 111.92
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -2968,10 +2968,10 @@
     "atingimento_pct": 112.05
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3000,10 +3000,10 @@
     "atingimento_pct": 112.18
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3032,10 +3032,10 @@
     "atingimento_pct": 112.03
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 31.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3064,10 +3064,10 @@
     "atingimento_pct": 112.16
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 30.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3096,10 +3096,10 @@
     "atingimento_pct": 112.3
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3128,10 +3128,10 @@
     "atingimento_pct": 88.27
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 31.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3160,10 +3160,10 @@
     "atingimento_pct": 88.41
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 30.0,
+    "ativacoes_foco": 14.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3192,10 +3192,10 @@
     "atingimento_pct": 88.54
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 13.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3224,10 +3224,10 @@
     "atingimento_pct": 88.38
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3256,10 +3256,10 @@
     "atingimento_pct": 88.52
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3288,10 +3288,10 @@
     "atingimento_pct": 88.65
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3320,10 +3320,10 @@
     "atingimento_pct": 88.34
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3352,10 +3352,10 @@
     "atingimento_pct": 88.47
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3384,10 +3384,10 @@
     "atingimento_pct": 88.61
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 19.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3416,10 +3416,10 @@
     "atingimento_pct": 88.45
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3448,10 +3448,10 @@
     "atingimento_pct": 88.58
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 28.0,
+    "ativacoes_foco": 13.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3480,10 +3480,10 @@
     "atingimento_pct": 88.72
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 12.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3512,10 +3512,10 @@
     "atingimento_pct": 88.21
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3544,10 +3544,10 @@
     "atingimento_pct": 88.34
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3576,10 +3576,10 @@
     "atingimento_pct": 88.47
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3608,10 +3608,10 @@
     "atingimento_pct": 88.32
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3640,10 +3640,10 @@
     "atingimento_pct": 88.45
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3672,10 +3672,10 @@
     "atingimento_pct": 88.58
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3704,10 +3704,10 @@
     "atingimento_pct": 87.2
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3736,10 +3736,10 @@
     "atingimento_pct": 87.33
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3768,10 +3768,10 @@
     "atingimento_pct": 87.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3800,10 +3800,10 @@
     "atingimento_pct": 87.31
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3832,10 +3832,10 @@
     "atingimento_pct": 87.44
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 19.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3864,10 +3864,10 @@
     "atingimento_pct": 87.57
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 18.0,
+    "ativacoes_foco": 4.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3896,10 +3896,10 @@
     "atingimento_pct": 88.44
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -3928,10 +3928,10 @@
     "atingimento_pct": 88.57
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3960,10 +3960,10 @@
     "atingimento_pct": 88.71
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 24.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -3992,10 +3992,10 @@
     "atingimento_pct": 88.55
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4024,10 +4024,10 @@
     "atingimento_pct": 88.68
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 19.0,
+    "ativacoes_foco": 5.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4056,10 +4056,10 @@
     "atingimento_pct": 88.82
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 18.0,
+    "ativacoes_foco": 4.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4088,10 +4088,10 @@
     "atingimento_pct": 88.06
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 28.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4120,10 +4120,10 @@
     "atingimento_pct": 88.2
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4152,10 +4152,10 @@
     "atingimento_pct": 88.33
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4184,10 +4184,10 @@
     "atingimento_pct": 88.17
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4216,10 +4216,10 @@
     "atingimento_pct": 88.31
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4248,10 +4248,10 @@
     "atingimento_pct": 88.44
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4280,10 +4280,10 @@
     "atingimento_pct": 89.22
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4312,10 +4312,10 @@
     "atingimento_pct": 89.35
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4344,10 +4344,10 @@
     "atingimento_pct": 89.48
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4376,10 +4376,10 @@
     "atingimento_pct": 89.33
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 30.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4408,10 +4408,10 @@
     "atingimento_pct": 89.46
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 13.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4440,10 +4440,10 @@
     "atingimento_pct": 89.6
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 28.0,
+    "ativacoes_foco": 12.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4472,10 +4472,10 @@
     "atingimento_pct": 88.41
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 23.0,
+    "ativacoes_foco": 7.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4504,10 +4504,10 @@
     "atingimento_pct": 88.54
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 22.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4536,10 +4536,10 @@
     "atingimento_pct": 88.67
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4568,10 +4568,10 @@
     "atingimento_pct": 88.52
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 31.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4600,10 +4600,10 @@
     "atingimento_pct": 88.65
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 30.0,
+    "ativacoes_foco": 11.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4632,10 +4632,10 @@
     "atingimento_pct": 88.78
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 29.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4664,10 +4664,10 @@
     "atingimento_pct": 89.1
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 27.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4696,10 +4696,10 @@
     "atingimento_pct": 89.23
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 26.0,
+    "ativacoes_foco": 10.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4728,10 +4728,10 @@
     "atingimento_pct": 89.36
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 25.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4760,10 +4760,10 @@
     "atingimento_pct": 89.21
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 21.0,
+    "ativacoes_foco": 6.0,
+    "maximo_foco": 34,
     "percentual": null
    }
   },
@@ -4792,10 +4792,10 @@
     "atingimento_pct": 89.34
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 20.0,
+    "ativacoes_foco": 9.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   },
@@ -4824,10 +4824,10 @@
     "atingimento_pct": 89.47
    },
    "lista_foco": {
-    "status": "pendente",
-    "ativacoes": null,
-    "ativacoes_foco": null,
-    "maximo_foco": null,
+    "status": "ok",
+    "ativacoes": 19.0,
+    "ativacoes_foco": 8.0,
+    "maximo_foco": 33,
     "percentual": null
    }
   }

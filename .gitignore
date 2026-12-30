@@ -4,6 +4,8 @@ backend/.env
 
 # Detalhe por contrato: tem código de cliente, nunca enviar
 dados/*.gz
+# Códigos dos clientes da Lista Foco: ficam no secret LISTA_FOCO
+dados/lista_foco.txt
 
 *.tmp
 __pycache__/

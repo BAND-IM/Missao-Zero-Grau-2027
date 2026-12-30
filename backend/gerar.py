@@ -17,7 +17,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from missao import regras as R
+from missao import lista, regras as R
 from missao.consultas import Datasphere, coletar
 from missao.indicadores import Calculo, id_trimestre, meses_do_trimestre, resumir_foto
 from missao.simulado import Simulado
@@ -79,10 +79,10 @@ def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar:
     print(f"Parque salvo em {destino}: {sum(foto['gc'].get(g, 0) for g in R.GERENCIAS):.0f} geladeiras.")
 
 
-def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto) -> list[dict]:
+def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto, lista_ok: bool) -> list[dict]:
     itens = [
         (not R.COMODATO_VALIDADO, "comodato_nao_validado", "Medidas de comodato ainda em conferência com a story do SAC."),
-        (True, "lista_foco", "Origem da Lista Foco ainda não definida."),
+        (not lista_ok, "lista_foco", "Lista Foco sem dados: falta o secret LISTA_FOCO ou a leitura por cliente não fechou com o total."),
         (True, "metas_supervisao", "Metas de instalação da Supervisão Mista ainda não existem no Datasphere."),
         (not gm_sm, "gm_sm", "Falta informar as gerências de cada GM/SM em config/gm_sm.json."),
         (not parque_ok, "parque", "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."),
@@ -120,7 +120,16 @@ def main() -> None:
     if not eh_atual and mes > atual:
         ap.error("--mes não pode ser futuro")
     trimestre = meses_do_trimestre(mes)
-    dados = coletar(fonte, trimestre, com_foto=eh_atual)
+    pdvs = Simulado.pdvs if a.simulado else ler(RAIZ / "config" / "lista_foco.json")
+    try:
+        clientes = {1} if a.simulado else lista.carregar(RAIZ / "dados" / "lista_foco.txt", pdvs and pdvs["pdvs"])
+    except ValueError as erro:
+        sys.exit(f"Nada foi gravado. {erro}")
+    dados = coletar(fonte, trimestre, com_foto=eh_atual, clientes=clientes)
+    lista_ok = bool(clientes) and all(lista.confere(dados[f"{n}_lista"], dados[n]) for n in R.FLUXO)
+    if clientes and not lista_ok:               # sem a quebra certa, melhor sem dado do que número errado
+        print("Atenção: a leitura da Lista Foco por cliente não fechou com o total. O pilar ficou sem dados.")
+        dados = {k: v for k, v in dados.items() if not k.endswith("_lista")}
 
     arq_foto = dados_dir / "fotos" / f"{mes}.json"
     if eh_atual:
@@ -140,7 +149,7 @@ def main() -> None:
     if invalidas := {g for gs in gm_sm.values() for g in gs} - set(R.GERENCIAS):
         sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
 
-    calc = Calculo(dados, foto, parque)
+    calc = Calculo(dados, foto, parque, pdvs)
     # Um contrato pode ser lançado depois da virada do mês: refaz os meses anteriores do trimestre do incentivo,
     # com a foto (base, Venda Zero e perdidos) guardada na época. Assim a soma dos meses fecha com o trimestre.
     fotos = {m: foto if a.simulado else ler(dados_dir / "fotos" / f"{m}.json")
@@ -154,7 +163,7 @@ def main() -> None:
 
     tri = niveis(calc, trimestre)
     for m, f in {**fotos, mes: foto}.items():
-        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(Calculo(dados, f, parque), [m])})
+        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(Calculo(dados, f, parque, pdvs), [m])})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
     gravar(api / "index.json", {
@@ -163,7 +172,7 @@ def main() -> None:
         "trimestres": sorted(p.stem for p in (api / "trimestres").glob("*.json")),
         "gerencias": [{"id": g, "nome": n} for g, n in R.GERENCIAS.items()],
         "notas": [{"titulo": t, "texto": x} for t, x in R.NOTAS],
-        "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto)})
+        "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto, lista_ok)})
     if fora := sum(not so_codigo(r) for r in calc.rota_sv):
         print(f"Atenção: {fora} rotas ficaram fora da API porque o código não parece um código de rota.")
     print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")

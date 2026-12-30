@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T11:41:07-03:00",
+ "atualizado_em": "2026-12-30T14:37:20-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes_referencia": "202702",
@@ -135,10 +135,6 @@
   {
    "id": "comodato_nao_validado",
    "descricao": "Medidas de comodato ainda em conferência com a story do SAC."
-  },
-  {
-   "id": "lista_foco",
-   "descricao": "Origem da Lista Foco ainda não definida."
   },
   {
    "id": "metas_supervisao",

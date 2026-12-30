@@ -13,6 +13,8 @@ def _n(*chaves) -> int:
 
 class Simulado:
     svs = [f"{g}.{i}" for g in R.GERENCIAS for i in (1, 2)]
+    pdvs = {"gc": dict.fromkeys(R.GERENCIAS, 200), "sv": {f"{g}.{i}": 100 for g in R.GERENCIAS for i in (1, 2)},
+            "rota": {f"{g}.{i}-{r}": n for g in R.GERENCIAS for i in (1, 2) for r, n in ((1, 34), (2, 33), (3, 33))}}
 
     def comodato(self, nome, meses):
         minimo, amplitude = _FAIXA[nome]
@@ -23,6 +25,14 @@ class Simulado:
                 saida += [{"gc": s.split(".")[0], "sv": s, "rota": f"{s}-{r}", "mes": m,
                            "valor": float(parte + (r <= resto))} for r in (1, 2, 3)]
         return saida
+
+    def comodato_lista(self, nome, meses, clientes):
+        """Cerca de metade de cada valor cai em PDV da lista."""
+        partes = []
+        for l in self.comodato(nome, meses):
+            foco = l["valor"] // 2 + _n(l["rota"], l["mes"]) % 2 * (l["valor"] % 2)
+            partes += [{**l, "valor": foco, "foco": True}, {**l, "valor": l["valor"] - foco, "foco": False}]
+        return partes
 
     def metas(self, meses):
         return [{"gc": g, "mes": m, "valor": 30.0} for g in R.GERENCIAS for m in meses]
