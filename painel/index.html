@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Painel de acompanhamento de um incentivo trimestral de geladeiras. Mostra, por gerência e supervisão, instalação líquida, pontos, gatilhos de volume e CPI, ranking e regras. Tela escura com vermelho, azul gelo e neve caindo ao fundo.">
+<title>Painel Missão Zero Grau</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="neve" aria-hidden="true"></div>
+<header>
+  <div class="marcas">
+    <img src="coca-bandeirantes.png" alt="Coca-Cola Bandeirantes" width="700" height="316">
+    <img src="im.png" alt="Inteligência de Mercado" width="393" height="400">
+  </div>
+  <h1><img src="logo.svg" alt="Missão Zero Grau 2027" width="989" height="414"></h1>
+  <div class="info">
+    <p id="aviso" role="status" hidden></p>
+    <p>Corte: <b id="corte">–</b> · Filtro: <b id="filtro">–</b></p>
+    <p id="situacao">–</p>
+    <label>Trimestre <select id="periodo"></select></label>
+  </div>
+</header>
+<main>
+  <div class="barra">
+    <nav role="tablist" aria-label="Abas do painel">
+      <button type="button" role="tab" id="aba-gerencia" aria-controls="painel">Gerência</button>
+      <button type="button" role="tab" id="aba-supervisao" aria-controls="painel">Supervisão</button>
+      <button type="button" role="tab" id="aba-rota" aria-controls="painel">Rota</button>
+      <button type="button" role="tab" id="aba-ranking" aria-controls="painel">Ranking</button>
+      <button type="button" role="tab" id="aba-regras" aria-controls="painel">Regras</button>
+    </nav>
+    <div class="filtros">
+      <div id="campo-visao" class="visao" role="group" aria-label="Período da tabela" hidden></div>
+      <label id="campo-gerencia" hidden>Gerência <select id="gerencia"></select></label>
+      <label id="campo-supervisao" hidden>Supervisão <select id="supervisao"></select></label>
+      <label id="campo-busca" hidden>Rota <input type="search" id="busca" placeholder="Buscar" autocomplete="off" maxlength="12"></label>
+    </div>
+  </div>
+  <div class="quadro">
+    <section id="painel" role="tabpanel" tabindex="0"><p>Carregando dados…</p></section>
+    <div id="paginas" hidden><span id="contagem"></span><div id="botoes"></div></div>
+  </div>
+</main>
+<footer><span id="rodape"></span><button type="button" id="pausar-neve">Parar a neve</button></footer>
+<script type="module" src="tela.js"></script>
+<script type="module" src="neve.js"></script>
+</body>
+</html>

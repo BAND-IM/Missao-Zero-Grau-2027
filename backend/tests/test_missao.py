@@ -4,8 +4,10 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import gerar
 import servidor
 from missao import regras as R
 from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
@@ -57,6 +59,33 @@ class Niveis(unittest.TestCase):
         self.assertEqual(n["gm_sm"][0]["instalacao"]["meta"], 108 + 141)
         self.assertFalse([s for s in n["supervisoes_mistas"] if s["gerencia"] == "AT"])
 
+    def test_soma_das_rotas_fecha_com_a_supervisao(self):
+        n = Calculo(self.d, self.foto, self.foto["base_instalada"]).niveis(MESES, {})
+        self.assertEqual(len({r["id"] for r in n["rotas"]}), 90)
+        for s in n["supervisoes_mistas"]:
+            rotas = [r for r in n["rotas"] if r["supervisao"] == s["id"]]
+            for bloco, campo in (("instalacao", "parque_inicial"), ("instalacao", "liquida"), ("cpi", "base_instalada"),
+                                 ("cpi", "venda_zero"), ("volume_refri", "meta"), ("volume_refri", "realizado")):
+                self.assertAlmostEqual(sum(r[bloco][campo] for r in rotas), s[bloco][campo], places=1)
+        self.assertIsNone(n["rotas"][0]["instalacao"]["meta"])
+
+    def test_rota_so_sai_quando_a_publicacao_e_decidida(self):
+        self.assertEqual(Calculo(self.d, self.foto).niveis(MESES, {}, rotas=False)["rotas"], [])
+        self.assertIn("rota", self.foto["venda_zero"])
+        with mock.patch.object(R, "PUBLICAR_ROTAS", False):
+            self.assertTrue(all("rota" not in m for m in gerar.publicavel(self.foto).values()))
+
+    def test_so_codigo_de_rota_e_publicado(self):
+        foto = {"base_instalada": {"gc": {}, "sv": {}, "rota": {"T35": 1.0, "APE": 2.0, "T35 - NOME FICTICIO": 3.0}}}
+        self.assertEqual(gerar.publicavel(foto)["base_instalada"]["rota"], {"T35": 1.0, "APE": 2.0})
+        self.assertEqual([gerar.so_codigo(r) for r in ("233", "AN.1-1", "NOME FICTICIO", "NOME", "")],
+                         [True, True, False, False, False])
+
+    def test_foto_antiga_sem_rota_fica_sem_dado(self):
+        b = Calculo(self.d, {m: {"gc": {}, "sv": {}} for m in self.foto}).bloco("rota", ["AN.1-1"], MESES)
+        self.assertIsNone(b["cpi"]["base_instalada"])
+        self.assertIsNone(b["cpi"]["cpi_sac_pct"])
+
     def test_meta_incompleta_vira_nula(self):
         meses = ["202610", "202611", "202612"]
         d = coletar(Simulado(), meses)
@@ -78,6 +107,13 @@ class Niveis(unittest.TestCase):
         c = Calculo(self.d, self.foto)
         self.assertEqual(c.bloco("gc", ["GU", "PO"], ["202701"])["instalacao"]["meta"], 30)
         self.assertIsNone(c.bloco("gc", ["AN"], ["202710"])["instalacao"]["meta"])
+
+    def test_cpi_soma_as_perdidas_nas_ativas(self):
+        b = Calculo(self.d, self.foto).bloco("gc", ["AN"], ["202701"])
+        c, meta = b["cpi"], b["instalacao"]["meta"]
+        self.assertGreater(c["perdidos"], 0)
+        ativas = c["base_instalada"] + c["perdidos"]
+        self.assertEqual(c["cpi_pct"], cpi_apresentacao(ativas, meta, c["venda_zero"], c["perdidos"]))
 
     def test_mes_sem_foto(self):
         b = Calculo(self.d, None).bloco("gc", ["AN"], MESES)

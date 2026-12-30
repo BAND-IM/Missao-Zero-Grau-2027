@@ -1,7 +1,8 @@
 """
-servidor.py: tela de validação e API, só nesta máquina.
+servidor.py: painel, tela de validação e API, só nesta máquina.
 
     http://localhost:8027/                  tela de validação
+    http://localhost:8027/painel/           painel do incentivo
     http://localhost:8027/v1/index.json     API
     python servidor.py --exemplos           usa os dados fictícios
 """
@@ -23,6 +24,10 @@ ORIGEM_LOCAL = re.compile(r"^http://(localhost|127\.0\.0\.1)(:\d+)?$")
 HOST_LOCAL = re.compile(r"^(localhost|127\.0\.0\.1)(:\d+)?$")
 TELA = {"/validacao/": "index.html", "/validacao/index.html": "index.html",
         "/validacao/estilo.css": "estilo.css", "/validacao/tela.js": "tela.js"}
+TELA = {url: f"validacao/{arq}" for url, arq in TELA.items()}
+TELA |= {f"/painel/{arq}": f"painel/{arq}" for arq in ("index.html", "estilo.css", "tela.js", "motor.js", "neve.js", "logo.svg", "fundo.jpg", "coca-bandeirantes.png", "im.png", "regras.json")}
+TELA["/painel/"] = "painel/index.html"
+EXEMPLO = re.compile(r"/exemplos/v1/[A-Za-z0-9/]+\.json")     # o painel usa enquanto não há trimestre de 2027
 _lendo = threading.Lock()
 
 
@@ -49,7 +54,9 @@ class Api(SimpleHTTPRequestHandler):
     def translate_path(self, path):
         caminho = path.split("?")[0]
         if caminho in TELA:
-            return str(RAIZ / "validacao" / TELA[caminho])
+            return str(RAIZ / TELA[caminho])
+        if EXEMPLO.fullmatch(caminho):
+            return str(RAIZ / caminho.lstrip("/"))
         return super().translate_path(caminho.removeprefix("/api"))
 
     def do_GET(self):
@@ -69,7 +76,8 @@ class Api(SimpleHTTPRequestHandler):
             return self.end_headers()
         if caminho == "/estado":
             return self._json(200, {"atualizavel": self.atualizavel})
-        if caminho not in TELA and not re.fullmatch(r"(/api)?/v1/[A-Za-z0-9/]+\.json", caminho):
+        if (caminho not in TELA and not EXEMPLO.fullmatch(caminho)
+                and not re.fullmatch(r"(/api)?/v1/[A-Za-z0-9/]+\.json", caminho)):
             return self.send_error(404)
         seguir()
 
@@ -113,7 +121,7 @@ def criar(pasta: Path, porta: int = PORTA, classe=Api) -> ThreadingHTTPServer:
 if __name__ == "__main__":
     exemplos = "--exemplos" in sys.argv
     Api.atualizavel = not exemplos
-    print(f"Tela de validação: http://localhost:{PORTA}/\nAPI: http://localhost:{PORTA}/v1/index.json\nCtrl+C encerra.",
+    print(f"Painel: http://localhost:{PORTA}/painel/\nTela de validação: http://localhost:{PORTA}/\nAPI: http://localhost:{PORTA}/v1/index.json\nCtrl+C encerra.",
           flush=True)
     try:
         criar(RAIZ / ("exemplos" if exemplos else "api")).serve_forever()

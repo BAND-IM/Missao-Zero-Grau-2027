@@ -39,13 +39,25 @@ def gravar(arquivo: Path, conteudo) -> None:
     os.replace(tmp, arquivo)
 
 
+def so_codigo(rota: str) -> bool:
+    """Código de rota (T35, 233, APE): curto, sem espaço e com número, ou até 3 letras. O resto pode ser nome de pessoa."""
+    return bool(re.fullmatch(r"(?=.*\d)[A-Z0-9.\-]{1,8}|[A-Z]{1,3}", rota))
+
+
+def publicavel(foto: dict) -> dict:
+    """Foto que pode ir para o repositório público: sem o nível rota, ou só com códigos de rota."""
+    return {medida: {k: {r: v for r, v in n.items() if so_codigo(r)} if k == "rota" else n
+                     for k, n in niveis.items() if k != "rota" or R.PUBLICAR_ROTAS} for medida, niveis in foto.items()}
+
+
 def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
     destino = pasta / "parque.json"
     if agora.strftime("%Y%m") > R.PARQUE_MES and not forcar:
         sys.exit("O parque de 31/12/2026 não pode mais ser fotografado: o Datasphere já mostra outra data.\n"
                  "Use --forcar só se aceitar a posição de hoje como ponto de partida.")
     linhas = fonte.comodato("base_instalada", [])
-    foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})["base_instalada"]
+    foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})
+    foto = (foto if isinstance(fonte, Simulado) else publicavel(foto))["base_instalada"]
     if not foto["gc"]:
         sys.exit("O Datasphere não devolveu o parque. Nada foi gravado.")
     if detalhar and isinstance(fonte, Datasphere):
@@ -76,6 +88,8 @@ def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto) -> list[dict]:
         (not parque_ok, "parque", "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."),
         (True, "metas_pares", "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."),
         (not metas_ok, "metas_trimestre", "Metas de instalação incompletas no trimestre."),
+        (not R.PUBLICAR_ROTAS, "rotas", "Dados por rota não publicados: falta a decisão (PUBLICAR_ROTAS em regras.py)."),
+        (True, "metas_rota", "Metas de instalação por rota ainda não existem."),
         (not foto, "foto_mes", "Base, Venda Zero e perdidos deste mês não foram salvos na época."),
     ]
     return [{"id": i, "descricao": d} for falta, i, d in itens if falta]
@@ -114,10 +128,10 @@ def main() -> None:
         if not foto["base_instalada"]["gc"]:
             sys.exit("O Datasphere não devolveu a base instalada. Nada foi gravado.")
         if not a.simulado:
-            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **publicavel(foto)})
     else:
         foto = ler(arq_foto)
-    parque = {k: foto["base_instalada"][k] for k in ("gc", "sv")} if a.simulado else ler(dados_dir / "parque.json")
+    parque = {k: foto["base_instalada"][k] for k in ("gc", "sv", "rota")} if a.simulado else ler(dados_dir / "parque.json")
     parque_ok = a.simulado or bool(parque and parque["capturado_em"] >= "2026-12-31")
     if mes <= R.PARQUE_MES:
         parque = None                       # o ponto de partida só vale para 2027
@@ -127,10 +141,20 @@ def main() -> None:
         sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
 
     calc = Calculo(dados, foto, parque)
+    # Um contrato pode ser lançado depois da virada do mês: refaz os meses anteriores do trimestre do incentivo,
+    # com a foto (base, Venda Zero e perdidos) guardada na época. Assim a soma dos meses fecha com o trimestre.
+    fotos = {m: foto if a.simulado else ler(dados_dir / "fotos" / f"{m}.json")
+             for m in trimestre if m < mes and m in R.MESES_INCENTIVO}
     cab = {"atualizado_em": agora.isoformat(timespec="seconds"), "simulado": a.simulado,
            "comodato_validado": R.COMODATO_VALIDADO}
-    mensal, tri = calc.niveis([mes], gm_sm), calc.niveis(trimestre, gm_sm)
-    gravar(api / "meses" / f"{mes}.json", {**cab, "mes": mes, **mensal})
+    rotas = R.PUBLICAR_ROTAS or a.simulado
+    def niveis(calculo, meses):
+        saida = calculo.niveis(meses, gm_sm, rotas)
+        return {**saida, "rotas": [r for r in saida["rotas"] if so_codigo(r["id"])]}
+
+    tri = niveis(calc, trimestre)
+    for m, f in {**fotos, mes: foto}.items():
+        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(Calculo(dados, f, parque), [m])})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
     gravar(api / "index.json", {
@@ -140,6 +164,8 @@ def main() -> None:
         "gerencias": [{"id": g, "nome": n} for g, n in R.GERENCIAS.items()],
         "notas": [{"titulo": t, "texto": x} for t, x in R.NOTAS],
         "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto)})
+    if fora := sum(not so_codigo(r) for r in calc.rota_sv):
+        print(f"Atenção: {fora} rotas ficaram fora da API porque o código não parece um código de rota.")
     print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")
 
 

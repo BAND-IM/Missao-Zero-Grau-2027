@@ -18,7 +18,7 @@ Endereço: `http://localhost:8027/v1/index.json`. O servidor atende somente pág
 | Arquivo | Conteúdo |
 |---|---|
 | `index.json` | Leia primeiro: data da atualização, mês e trimestre de referência, períodos disponíveis, gerências e pendências |
-| `meses/{AAAAMM}.json` | Indicadores de um mês, ex.: `meses/202702.json` |
+| `meses/{AAAAMM}.json` | Indicadores de um mês, ex.: `meses/202702.json`. Os meses anteriores do trimestre são refeitos a cada leitura |
 | `trimestres/{AAAA}T{N}.json` | Indicadores do trimestre, ex.: `trimestres/2027T1.json`. É a base da apuração |
 
 ## Níveis
@@ -33,6 +33,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
 | `gerencias_agrupadas` | Agrupamento da apresentação: `GU_PO`, `RI_UR`, `IT_MO`, `PA_DI` e as demais sozinhas. **Use este nível no ranking de GC**, pois é nele que existe a meta. A `AT` não entra: ela segue a regra Segmentada |
 | `gm_sm` | Um por GM/SM. Vem vazio até definirmos as gerências de cada um |
 | `supervisoes_mistas` | Supervisões em que a maioria dos clientes é da segmentação Mista. Os números incluem todas as rotas da supervisão |
+| `rotas` | Rotas das supervisões mistas, com `supervisao` e `gerencia`. Publicadas por decisão de 30/12/2026; para parar, `PUBLICAR_ROTAS = False` em `regras.py`. Não há meta de instalação por rota |
 
 ## Bloco de indicadores
 
@@ -41,7 +42,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
   "instalacao": { "parque_inicial": 2936, "instalacoes": 44, "retiradas": 20, "liquida": 24, "meta": 36, "atingimento_pct": 66.66 },
   "cpi": { "base_instalada": 2960, "venda_zero": 120, "perdidos": 16, "cpi_pct": 94.95, "cpi_sac_pct": 95.4 },
   "volume_refri": { "meta": 372000, "realizado": 341000, "atingimento_pct": 91.66 },
-  "lista_foco": { "status": "pendente", "ativacoes_foco": null, "percentual": null }
+  "lista_foco": { "status": "pendente", "ativacoes": null, "ativacoes_foco": null, "maximo_foco": null, "percentual": null }
 }
 ```
 
@@ -50,7 +51,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
 | `instalacao.parque_inicial` | Geladeiras no mercado em 31/12/2026 |
 | `instalacao.liquida` | `instalacoes - retiradas` no período |
 | `instalacao.atingimento_pct` | `liquida / meta`. Pode ser negativo |
-| `cpi.cpi_pct` | **Use este no gatilho.** `(ativas + meta - venda zero - perdidas) / (ativas + meta + perdidas)`, com a base instalada como "ativas" e a meta de instalação do período |
+| `cpi.cpi_pct` | **Use este no gatilho.** `(ativas + meta - venda zero - perdidas) / (ativas + meta + perdidas)`, com "ativas" = base instalada + perdidos (a base não traz os perdidos) e a meta de instalação do período |
 | `cpi.cpi_sac_pct` | Fórmula do relatório do SAC, só para conferência |
 | `volume_refri` | Refrigerantes, realizado contra a meta |
 
@@ -60,7 +61,8 @@ Regras de leitura:
 - **AT:** aparece em `gerencias` só para conferência. Não a inclua no ranking nem no resultado da BAND.
 - **`null` é "sem dado", não zero.** A meta só aparece quando todos os meses do período estão carregados.
 - **Percentuais têm duas casas e não são arredondados para cima.** 89,999% vem como `89.99`. Compare direto com 90, 100 e 120, sem arredondar antes.
-- Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` eles vêm zerados e aparecem só na gerência.
+- **Lista Foco:** a meta é um percentual da meta de instalação do período. `ativacoes` é o total de geladeiras ativadas (informativo), `ativacoes_foco`, a instalação líquida em clientes da lista e `maximo_foco`, o máximo de geladeiras que a lista permite no trimestre (quando ele não chega ao percentual da regra, os pontos são automáticos). Os três ficam `null` até a origem ser definida.
+- Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` e `rotas` eles vêm zerados e aparecem só na gerência.
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.
 
@@ -69,7 +71,7 @@ Regras de leitura:
 Da apresentação do incentivo, por trimestre:
 
 - **Pontos de instalação:** abaixo de 90% = 0; de 90% até menos de 100% = 90; a partir de 100% = 100, mais 2 por ponto percentual, com teto de 140 em 120%.
-- **Lista Foco:** +50 pontos quando 50% ou mais das geladeiras ativadas forem em clientes da lista. Máximo de 190 pontos.
+- **Lista Foco:** +50 pontos quando a instalação líquida em clientes da lista chega a 50% da meta de instalação. Se a lista não alcança esse número, os 50 pontos são automáticos. Mês a mês, o que faltou soma na meta do mês seguinte, dentro do trimestre. Máximo de 190 pontos.
 - **Gatilhos:** volume de refrigerantes de pelo menos 90% e CPI de pelo menos 85%.
 - **Desempate:** maior CPI, depois maior percentual de volume.
 

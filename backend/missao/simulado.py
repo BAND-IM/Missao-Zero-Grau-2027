@@ -16,8 +16,13 @@ class Simulado:
 
     def comodato(self, nome, meses):
         minimo, amplitude = _FAIXA[nome]
-        return [{"gc": s.split(".")[0], "sv": s, "mes": m, "valor": float(minimo + _n(nome, s, m) % amplitude)}
-                for s in self.svs for m in (meses if R.MEDIDAS[nome]["mes"] else [None])]
+        saida = []
+        for s in self.svs:
+            for m in (meses if R.MEDIDAS[nome]["mes"] else [None]):
+                parte, resto = divmod(minimo + _n(nome, s, m) % amplitude, 3)      # divide o total entre as 3 rotas
+                saida += [{"gc": s.split(".")[0], "sv": s, "rota": f"{s}-{r}", "mes": m,
+                           "valor": float(parte + (r <= resto))} for r in (1, 2, 3)]
+        return saida
 
     def metas(self, meses):
         return [{"gc": g, "mes": m, "valor": 30.0} for g in R.GERENCIAS for m in meses]

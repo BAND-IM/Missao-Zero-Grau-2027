@@ -1,10 +1,11 @@
 {
- "atualizado_em": "2026-12-28T13:33:16-03:00",
+ "atualizado_em": "2026-12-30T11:41:07-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes_referencia": "202702",
  "trimestre_referencia": "2027T1",
  "meses": [
+  "202701",
   "202702"
  ],
  "trimestres": [
@@ -146,6 +147,10 @@
   {
    "id": "metas_pares",
    "descricao": "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."
+  },
+  {
+   "id": "metas_rota",
+   "descricao": "Metas de instalação por rota ainda não existem."
   }
  ]
 }
