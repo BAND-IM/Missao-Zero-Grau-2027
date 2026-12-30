@@ -5,7 +5,7 @@ const FLOCOS = [
   svg(`<g stroke='#eaf8ff' stroke-width='4' stroke-linecap='round' fill='none'>${eixos("<path d='M0-46V46M0-30l-10-10M0-30l10-10M0 30l-10 10M0 30l10 10M0-14l-7-7M0-14l7-7M0 14l-7 7M0 14l7 7'/>")}</g><circle r='5' fill='#fff'/>`),
   svg(`<g stroke='#d6f1ff' stroke-width='5' stroke-linecap='round' fill='none'>${eixos("<path d='M0-44V44M-8-34L0-26 8-34M-8 34L0 26 8 34'/>")}</g><polygon points='0,-12 10,-6 10,6 0,12 -10,6 -10,-6' fill='#d6f1ff'/>`),
 ];
-const QUANTOS = matchMedia("(max-width: 760px)").matches ? 16 : 36;
+const QUANTOS = matchMedia("(max-width: 760px)").matches ? 34 : 90;
 const camada = document.getElementById("neve"), botao = document.getElementById("pausar-neve");
 
 camada.replaceChildren(...Array.from({ length: QUANTOS }, (_, i) => {

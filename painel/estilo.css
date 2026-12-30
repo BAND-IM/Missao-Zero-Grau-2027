@@ -1,7 +1,7 @@
 :root {
   --fundo: #0b0a0e; --bloco: #17151c; --linha: #2c2933; --texto: #fff; --cinza: #aeb1ba;
   --vermelho: #e4002b; --gelo: #8fdcff; --rosa: #ffb3c0; --verde: #63d68d; --ambar: #ffd27a;
-  --lado: clamp(24px, 5vw, 110px);
+  --lado: clamp(20px, 2.6vw, 56px);
   --titulo: Anton, Impact, sans-serif;
 }
 * { box-sizing: border-box; }
