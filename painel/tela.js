@@ -93,9 +93,8 @@ const blocosInvasao = [
 
 /** Parque: quanto cada gerência cresceu sobre as geladeiras de 31/12/2026, acumulado desde janeiro. */
 const blocosParque = [
-  ["Ponto de partida", "cpi", [["Parque em 31/12/2026", u => numero(u.parque)]]],
+  ["Referência", "cpi", [["Parque em 31/12/2026", u => numero(u.parque)], ["Meta jan–set", u => numero(u.meta)]]],
   ["Movimento acumulado", "instalacao", [
-    ["Meta", u => numero(u.meta)],
     ["Instaladas", u => numero(u.instaladas)],
     ["Retiradas", u => numero(u.retiradas)],
     ["Saldo", u => numero(u.dif), u => u.dif < 0 && "negativo"],
@@ -256,7 +255,7 @@ const TELAS = {
         ...(E.mesInvasao ? [el("h2", {}, "Combate à invasão, por rota e mês"),
           linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`]])] : []),
         el("h2", {}, "Parque"),
-        linhas([["Meta", "soma das metas de instalação líquida dos mesmos meses do Saldo"], ["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
+        linhas([["Meta jan–set", "meta total de instalação líquida do incentivo"], ["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),

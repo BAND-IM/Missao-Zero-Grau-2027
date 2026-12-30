@@ -1,5 +1,5 @@
 {
-  "versao": "0.6",
+  "versao": "0.7",
   "data": "30/12/2026",
   "primeiro_trimestre": "2027T1",
   "instalacao": {
@@ -11,6 +11,7 @@
     "fracao": "continua"
   },
   "lista_foco": { "de_pct": 50, "pontos": 50, "excedente_abate": false, "exige_faixa_instalacao": null },
+  "parque": { "meta_jan_set": { "AN": 323, "AP": 420, "G1": 419, "G2": 382, "G3": 336, "RV": 188, "SL": 186, "GU_PO": 265, "RI_UR": 313, "IT_MO": 289, "PA_DI": 379 } },
   "gatilhos": {
     "volume_pct": 90,
     "cpi_pct": 85,

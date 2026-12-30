@@ -241,7 +241,7 @@ test("combate à invasão: junta a pesquisa com a base do mês, e rota sem pesqu
 });
 
 test("parque: acumula desde janeiro, atravessa o trimestre e divide pelo parque travado", () => {
-  const mes = (id, ...us) => ({ mes: id, gerencias_agrupadas: us.map(([u, parque, i, r, meta = 36]) => ({ id: u, instalacao: { parque_inicial: parque, instalacoes: i, retiradas: r, meta }, cpi: { base_instalada: 900 } })) });
+  const mes = (id, ...us) => ({ mes: id, gerencias_agrupadas: us.map(([u, parque, i, r]) => ({ id: u, instalacao: { parque_inicial: parque, instalacoes: i, retiradas: r }, cpi: { base_instalada: 900 } })) });
   const jan = mes("202701", ["AN", 1000, 30, 10], ["AP", 500, 5, 9]), fev = mes("202702", ["AN", 1000, 12, 7], ["AP", 500, 0, 21]),
     mar = mes("202703", ["AN", 1000, 1, 0], ["AP", 500, 0, 0]), abr = mes("202704", ["AN", 1000, 4, 0], ["AP", 500, 0, 0]);
   const v = u => [u.parque, u.instaladas, u.retiradas, u.dif, u.pct];
@@ -251,11 +251,10 @@ test("parque: acumula desde janeiro, atravessa o trimestre e divide pelo parque 
   assert.deepEqual(v(apurarParque([jan, fev, mar, abr], REGRAS).unidades[0]), [1000, 47, 17, 30, 3]);
   assert.deepEqual(v(apurarParque([jan, mar], REGRAS).total), [1500, null, null, null, null]);        // falta fevereiro
   assert.deepEqual(v(apurarParque([mes("202701", ["AN", null, 3, 1])], REGRAS).total), [null, 3, 1, 2, null]);
-  assert.deepEqual([doisMeses.unidades[0].meta, doisMeses.total.meta], [72, 144]);                      // meta dos mesmos meses do saldo
-  assert.equal(apurarParque([jan, mar], REGRAS).total.meta, null);
-  assert.equal(apurarParque([mes("202701", ["AN", 1000, 3, 1], ["AP", 500, 3, 1, null])], REGRAS).total.meta, null);
+  assert.deepEqual([doisMeses.unidades[0].meta, doisMeses.total.meta], [323, 743]);                    // meta total, não a do mês
+  assert.equal(Object.values(REGRAS.parque.meta_jan_set).reduce((x, y) => x + y), 3500);              // total da apresentação
   const previa = apurarParque([mes("202612", ["AN", null, 50, 60])], REGRAS);                         // dezembro não conta
-  assert.deepEqual([previa.previa, previa.total.meta, ...v(previa.total)], [true, null, 900, null, null, null, null]);
+  assert.deepEqual([previa.previa, previa.total.meta, ...v(previa.total)], [true, 323, 900, null, null, null, null]);
 });
 
 test("a tela não tem número de regra nem cálculo próprio", () => {
