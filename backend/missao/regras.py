@@ -79,18 +79,28 @@ GERENCIAS = {"AN": "Anápolis", "AP": "Aparecida", "AT": "Atacados", "DI": "Dian
 # GCs que disputam a instalação líquida, agrupadas como na apresentação. A At fica fora: segue a regra Segmentada.
 AGRUPADAS = {"AN": ["AN"], "AP": ["AP"], "G1": ["G1"], "G2": ["G2"], "G3": ["G3"], "RV": ["RV"],
              "SL": ["SL"], "GU_PO": ["GU", "PO"], "RI_UR": ["RI", "UR"], "IT_MO": ["IT", "MO"], "PA_DI": ["PA", "DI"]}
-# Metas de instalação líquida por mês, de janeiro a setembro de 2027 (slide "Metas 2027"). Substituem as do Datasphere
-# nesse período. O trimestre é a soma dos três meses (389 x 3 = 1.167). Gu + Po, Ri + Ur, It + Mo e Pa + Di só têm meta
-# conjunta.
-METAS_INCENTIVO = {"AN": 36, "AP": 47, "G1": 47, "G2": 42, "G3": 37, "RV": 21, "SL": 21, "GU_PO": 30, "RI_UR": 34,
-                   "IT_MO": 32, "PA_DI": 42}
+# Metas de instalação líquida por trimestre, de janeiro a setembro de 2027 (apresentação de 30/12/2026, dados do slide
+# "Metas 2027"). Substituem as do Datasphere nesse período. Somam 3.500: 1.167, 1.167 e 1.166. Gu + Po, Ri + Ur, It + Mo
+# e Pa + Di só têm meta conjunta.
+METAS_INCENTIVO = {"AN": [111, 111, 108], "AP": [126, 126, 127], "G1": [87, 87, 89], "G2": [98, 96, 96],
+                   "G3": [60, 60, 60], "RV": [74, 75, 75], "SL": [66, 66, 66], "GU_PO": [108, 108, 108],
+                   "RI_UR": [152, 150, 150], "IT_MO": [135, 138, 138], "PA_DI": [150, 150, 149]}
 MESES_INCENTIVO = [f"2027{m:02d}" for m in range(1, 10)]
+
+
+def meta_do_mes(grupo: str, mes: str) -> int:
+    """Um terço da meta do trimestre, em número inteiro. Sai do acumulado, para os três meses somarem o trimestre."""
+    trimestre, no_trimestre = divmod(MESES_INCENTIVO.index(mes), 3)
+    meta = METAS_INCENTIVO[grupo][trimestre]
+    return round(meta * (no_trimestre + 1) / 3) - round(meta * no_trimestre / 3)
+
+
 SEGMENTACAO_MISTA = "Mista"
 PARQUE_MES = "202612"
 
 # Textos do rodapé da tela de validação. Ao mudar um filtro acima, atualize aqui.
 NOTAS = [
-    ("Meta de instalação", "De janeiro a setembro de 2027, a do slide Metas 2027. Nos demais meses, a do Datasphere."),
+    ("Meta de instalação", "De janeiro a setembro de 2027, a da apresentação do incentivo. Nos demais meses, a do Datasphere."),
     ("Gc. At", "Fora da visão GC do incentivo e do total dela: segue a regra Segmentada."),
     ("Equipamentos", "Agrupador Total Ko e classe Geladeira, somados por registro de comodato."),
     ("Parque", "Ponto de partida, congelado em 31/12/2026. Até lá, mostra a base da última leitura como prévia."),
