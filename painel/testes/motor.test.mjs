@@ -26,12 +26,14 @@ const status = (us, regras = DEFINIDA, n = 2) =>
 test("régua: os dois lados de cada limite", () => {
   const p = v => truncar(pontosInstalacao(v, REGRAS.instalacao));
   assert.deepEqual([-20, 0, 89.99, 90, 99.99, 100, 110, 119.99, 120, 300].map(p),
-    [0, 0, 0, 90, 90, 100, 120, 139.98, 140, 140]);
+    [0, 0, 0, 90, 90, 100, 120, 138, 140, 140]);
 });
 
-test("régua: igual à fórmula do simulador da apresentação", () => {
+test("régua: só o ponto percentual completo conta, e nos percentuais inteiros é igual ao simulador", () => {
   const simulador = v => (v < 90 ? 0 : v < 100 ? 90 : 100 + 2 * (Math.min(v, 120) - 100));
-  for (let v = 8000; v <= 13000; v++) assert.ok(Math.abs(pontosInstalacao(v / 100, REGRAS.instalacao) - simulador(v / 100)) < 1e-6, `${v / 100}%`);
+  for (let v = 8000; v <= 13000; v++) assert.equal(pontosInstalacao(v / 100, REGRAS.instalacao), simulador(Math.floor(v / 100)), `${v / 100}%`);
+  for (let meta = 1; meta <= 160; meta++) for (let k = 100; k <= 120; k++) if (meta * k % 100 === 0)       // meta × k% inteiro: o erro do ponto flutuante não tira 2 pontos
+    assert.equal(pontosInstalacao(meta * k / 100 * 100 / meta, REGRAS.instalacao), simulador(k), `${k}% de ${meta}`);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "continua" }), 111);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "inteira" }), 110);
 });

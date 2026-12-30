@@ -74,7 +74,7 @@ Regras de leitura:
 
 Da apresentação do incentivo, por trimestre:
 
-- **Pontos de instalação:** abaixo de 90% = 0; de 90% até menos de 100% = 90; a partir de 100% = 100, mais 2 por ponto percentual, com teto de 140 em 120%. A fração conta, como no simulador da apresentação: 105,5% vale 111 pontos. Vale a pontuação do trimestre; os pontos de cada mês recomeçam do zero e não se somam.
+- **Pontos de instalação:** abaixo de 90% = 0; de 90% até menos de 100% = 90; a partir de 100% = 100, mais 2 por ponto percentual **completo**, com teto de 140 em 120%. A fração não conta: 105,55% vale 110 pontos. Vale a pontuação do trimestre; os pontos de cada mês recomeçam do zero e não se somam.
 - **Lista Foco:** +50 pontos quando a instalação líquida em clientes da lista chega a 50% da meta de instalação. Se a lista não alcança esse número, os 50 pontos são automáticos. Mês a mês, o que faltou soma na meta do mês seguinte, dentro do trimestre.
 - **Combate à invasão:** +20 pontos para SV, GC e GM/SM que, no trimestre, pesquisam pelo menos 70% das geladeiras ativas da equipe e têm pelo menos 90% das pesquisadas sem invasão. Máximo de 210 pontos.
 - **Gatilhos:** volume de refrigerantes de pelo menos 90%, CPI de pelo menos 85% e no mínimo 120 pontos no trimestre.
