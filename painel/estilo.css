@@ -41,10 +41,11 @@ main { padding: 8px var(--lado) 0; }
 #aviso { color: var(--ambar); font-weight: 700; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-/* Combate à invasão é outra disputa: fica separado das abas do trimestre. */
-#aba-invasao { position: relative; margin-left: 26px; border-color: var(--gelo); color: var(--gelo); }
-#aba-invasao::before { content: ""; position: absolute; left: -17px; top: 5px; bottom: 5px; width: 1px; background: rgba(255, 255, 255, .4); }
-#aba-invasao[aria-selected="true"] { background: #1c4596; color: #fff; }
+/* Parque e Combate à invasão são acompanhamentos à parte: ficam separados das abas do trimestre. */
+#aba-parque, #aba-invasao { border-color: var(--gelo); color: var(--gelo); }
+#aba-parque { position: relative; margin-left: 26px; }
+#aba-parque::before { content: ""; position: absolute; left: -17px; top: 5px; bottom: 5px; width: 1px; background: rgba(255, 255, 255, .4); }
+#aba-parque[aria-selected="true"], #aba-invasao[aria-selected="true"] { background: #1c4596; color: #fff; }
 .visao { display: flex; }
 .visao button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-left-width: 0; font-weight: 700; cursor: pointer; }
 .visao button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
@@ -161,9 +162,9 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-radius: 6px; cursor: pointer; flex: none; }
 
 @media (min-width: 1700px) { :root { --resto: 260px; } }
-@media (max-width: 1500px) and (min-width: 761px) { nav button { padding-inline: 11px; } .filtros { column-gap: 10px; } input { width: 84px; } .visao button { padding-inline: 9px; } #aba-invasao { margin-left: 18px; } #aba-invasao::before { left: -13px; } }
+@media (max-width: 1660px) and (min-width: 761px) { nav button { padding-inline: 9px; } nav { gap: 5px; } .barra { column-gap: 12px; } .filtros { column-gap: 8px; } input { width: 76px; padding-inline: 8px; } select { padding-inline: 5px; } .visao button { padding-inline: 8px; } #aba-parque { margin-left: 18px; } #aba-parque::before { left: -13px; } }
 @media (max-width: 760px) {
-  #aba-invasao { margin-left: 0; } #aba-invasao::before { display: none; }
+  #aba-parque { margin-left: 0; } #aba-parque::before { display: none; }
   header, main, footer { padding-inline: 14px; }
   header { grid-template-columns: minmax(0, 1fr); }
   .marcas, .info { justify-self: center; }

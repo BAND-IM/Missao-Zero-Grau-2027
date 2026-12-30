@@ -1,16 +1,16 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarMes, apurarInvasao, apurarTrimestre, juntarInvasao, maximoPontos, paraExibir, pct, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
+import { apurarMes, apurarInvasao, apurarParque, apurarTrimestre, juntarInvasao, maximoPontos, paraExibir, pct, primeiroMes, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
-const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "invasao"];
+const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "parque", "invasao"];
 const NIVEIS = ["gerencia", "supervisao", "rota"];       // abas que têm visão mensal
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: null, previa: false, invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: null, previa: false, parque: null, invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -50,8 +50,9 @@ const total = (nome, lista) => totalizarApuradas("Total", visao().dados[nome], l
 const comMarca = (valor, marca) => (marca ? el("span", {}, valor, el("small", { class: "marca" }, marca)) : valor);
 
 // Cada bloco: [título, classe, colunas]. Cada coluna: [rótulo, valor(unidade), classe da célula(unidade)].
-// No mês não há pontos: a régua é aplicada no trimestre.
-const blocos = () => todosBlocos().map(([titulo, classe, colunas]) => [titulo, classe, colunas.filter(([t]) => !E.mes || t !== "Pts")])
+// Os pontos do mês recomeçam a cada mês e não se somam: valem os do trimestre, com a régua sobre o total dos três meses.
+// Antes do incentivo não há pontos.
+const blocos = () => todosBlocos().map(([titulo, classe, colunas]) => [titulo, classe, colunas.filter(([t]) => !E.previa || t !== "Pts")])
   .filter(([, , colunas]) => colunas.length);
 const todosBlocos = () => [
   ["Gatilhos", "volume", [
@@ -59,9 +60,7 @@ const todosBlocos = () => [
     ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
   ["Instalação líquida", "instalacao", [
     ["Meta", u => quantidade(u.instalacao.meta)],
-    ["Instal.", u => numero(u.instalacao.instalacoes), () => "fraco"],
-    ["Retir.", u => numero(u.instalacao.retiradas), () => "fraco"],
-    ["Líquida", u => numero(u.instalacao.liquida), u => u.instalacao.liquida < 0 && "negativo"],
+    ["Real", u => numero(u.instalacao.liquida), u => u.instalacao.liquida < 0 && "negativo"],
     ["Dif", u => quantidade(u.instalacao.dif), u => u.instalacao.dif < 0 && "negativo"],
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
     ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
@@ -90,6 +89,16 @@ const blocosInvasao = [
     ["Invadidas", u => numero(u.invadidas), u => u.invadidas > 0 && "negativo"],
     ["%", u => selo(percentual(u.pctLivre), corSimNao(u.condicoes.invasao))]]],
   ["Status do mês", "status", [[null, u => (u.gerencia ? seloInvasao(u.bateu) : "")]]],
+];
+
+/** Parque: quanto cada gerência cresceu sobre as geladeiras de 31/12/2026, acumulado desde janeiro. */
+const blocosParque = [
+  ["Ponto de partida", "cpi", [["Parque em 31/12/2026", u => numero(u.parque)]]],
+  ["Movimento acumulado", "instalacao", [
+    ["Instaladas", u => numero(u.instaladas)],
+    ["Retiradas", u => numero(u.retiradas)],
+    ["Saldo", u => numero(u.dif), u => u.dif < 0 && "negativo"],
+    ["% crescimento", u => selo(percentual(u.pct), u.dif ? corSimNao(u.dif > 0) : "")]]],
 ];
 
 function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
@@ -158,6 +167,9 @@ const TELAS = {
     const doFiltro = u => !E.gerencia || u.gerencia === E.gerencia;
     const lista = visao().apurado.supervisoes_mistas.filter(doFiltro).sort((a, b) => a.id.localeCompare(b.id));
     return tabela("Supervisão", paginar(lista, "supervisões"), total("supervisoes_mistas", lista), u => `SV.${u.id}`);
+  },
+  parque() {
+    return tabela("GC", paginar(E.parque.unidades, "gerências"), E.parque.total, undefined, blocosParque);
   },
   invasao() {
     if (!E.mesInvasao) {
@@ -229,6 +241,7 @@ const TELAS = {
       el("div", {},
         el("h2", {}, "Pontos de instalação líquida"),
         linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0", "f-1"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f), `f${i}`])]),
+        linhas([["Pontos do mês", "recomeçam a cada mês e não se somam"], ["Pontos do trimestre", "são os que valem, sobre o total dos três meses"]]),
         el("h2", {}, "Lista Foco"),
         linhas([["Meta", `${r.lista_foco.de_pct}% da meta de instalação`], ["Real", "instalação líquida em clientes da lista"],
           ["Mês a mês", "o que faltou já vem somado na meta seguinte"], ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"],
@@ -241,6 +254,8 @@ const TELAS = {
         linhas([["Bateu! (trimestre)", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Está no jogo (mês)", "mesmos critérios, com as metas do mês"], ["Premiação", "só para quem bateu"]]),
         ...(E.mesInvasao ? [el("h2", {}, "Combate à invasão, por rota e mês"),
           linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`]])] : []),
+        el("h2", {}, "Parque"),
+        linhas([["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),
@@ -276,6 +291,11 @@ function montarVisao() {
   $("situacao").textContent = E.previa ? `Mês de ${nomeMes(E.dados.ate_mes)}, antes do incentivo`
     : mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
     : `Prévia até ${nomeMes(E.dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
+  if (E.aba === "parque") {
+    const de = MESES[primeiroMes(E.regras).slice(4) - 1], aberto = E.indice.pendencias?.some(p => p.id === "parque");
+    $("situacao").textContent = E.parque.previa ? "Prévia: o parque trava na leitura de 31/12/2026"
+      : `Acumulado de ${de} a ${nomeMes(E.dados.ate_mes)}${aberto && !E.dados.simulado ? ", parque de 31/12 não travado" : ""}`;
+  }
   // O combate à invasão só tem visão mensal, com mês próprio: não muda o período escolhido nas outras abas
   const naInvasao = E.aba === "invasao" && Boolean(E.mesInvasao), campo = naInvasao ? "mesInvasao" : "mes", comDado = naInvasao ? E.invasao : E.meses;
   if (naInvasao) $("situacao").textContent = `Mês de ${nomeMes(E.mesInvasao)}, ${E.invasao[E.mesInvasao].encerrado ? "encerrado" : "em andamento"}`;
@@ -320,11 +340,15 @@ async function carregar() {
   // Índice próprio, porque a pesquisa chega por outro caminho. Só entra mês que já tem a base de geladeiras.
   const { meses: comPesquisa } = await ler(`${E.base}invasao/index.json`);
   const invasao = await Promise.all(meses.filter(m => comPesquisa.includes(m.mes)).map(async m => juntarInvasao(await ler(`${E.base}invasao/${m.mes}.json`), m)));
+  // O parque acumula desde o começo do incentivo: lê também os meses dos trimestres anteriores
+  const antes = E.indice.meses.filter(m => m >= primeiroMes(E.regras) && m < dados.meses[0]);
+  const anteriores = await Promise.all(antes.map(m => ler(`${E.base}meses/${m}.json`)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
   E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: E.previa ? apurarMes([m], { ...dados, meses: [m.mes] }, E.regras) : apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
   if (E.mes == null || (E.mes && !E.meses[E.mes])) E.mes = meses.at(-1)?.mes ?? "";      // abre no mês mais recente, com a meta dele
   E.invasao = Object.fromEntries(invasao.map(m => [m.mes, m]));
   if (!E.invasao[E.mesInvasao]) E.mesInvasao = invasao.at(-1)?.mes ?? "";
+  E.parque = apurarParque([...anteriores, ...meses], E.regras);
   $("aba-ranking").hidden = E.previa;                 // antes do incentivo não há pontos nem posição
   E.dados = dados;
   E.apurado = apurarTrimestre(dados, E.regras);

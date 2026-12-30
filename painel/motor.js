@@ -234,7 +234,7 @@ function metasDoMes(meses, nome, regra, curtas) {
   return estado;
 }
 
-/** Apura um mês, só para acompanhar: a pontuação, o ranking e a premiação são do trimestre. */
+/** Apura um mês, só para acompanhar: os pontos do mês não se somam. Valem a pontuação, o ranking e a premiação do trimestre. */
 export function apurarMes(meses, trimestre, regras) {
   const dados = meses.at(-1), seguidos = meses.length === trimestre.meses.indexOf(dados.mes) + 1;
   const nivel = nome => {
@@ -256,6 +256,32 @@ export function apurarMes(meses, trimestre, regras) {
 export function totalizarApuradas(id, dados, apuradas, regras) {
   const ids = new Set(apuradas.map(u => u.id));
   return comStatus({ ...totalizar(id, dados.filter(u => ids.has(u.id)), regras), lista: somarListas(apuradas) }, regras);
+}
+
+const proximoMes = m => (m.endsWith("12") ? `${+m.slice(0, 4) + 1}01` : String(+m + 1));
+/** Primeiro mês do incentivo: o trimestre de regras.json ("2027T1") vira "202701". */
+export const primeiroMes = regras => regras.primeiro_trimestre.slice(0, 4) + String((regras.primeiro_trimestre.slice(5) - 1) * 3 + 1).padStart(2, "0");
+
+/**
+ * Crescimento do parque por gerência, acumulado desde o começo do incentivo: (instaladas - retiradas) / parque travado.
+ * `meses` são os arquivos de mês, em ordem, do primeiro mês do incentivo até o mais recente. Se falta algum no meio, o
+ * movimento fica sem dado. Antes do incentivo só há o parque da última leitura, que ainda muda até ser travado.
+ */
+export function apurarParque(meses, regras) {
+  const ultimo = meses.at(-1), inicio = primeiroMes(regras), previa = ultimo.mes < inicio;
+  let esperado = inicio;
+  const completo = !previa && meses.every(m => { const ok = m.mes === esperado; esperado = proximoMes(m.mes); return ok; });
+  const somar = vs => (vs.length && temDado(...vs) ? vs.reduce((a, b) => a + b, 0) : null);
+  const montar = (id, parque, instaladas, retiradas) => {
+    const dif = temDado(instaladas, retiradas) ? instaladas - retiradas : null;
+    return { id, parque, instaladas, retiradas, dif, pct: pct(dif, parque) };
+  };
+  const unidades = ultimo.gerencias_agrupadas.map(u => {
+    const doMes = campo => (completo ? somar(meses.map(m => m.gerencias_agrupadas.find(x => x.id === u.id)?.instalacao[campo])) : null);
+    return montar(u.id, (previa ? u.cpi.base_instalada : u.instalacao.parque_inicial) ?? null, doMes("instalacoes"), doMes("retiradas"));
+  });
+  const soma = campo => somar(unidades.map(u => u[campo]));
+  return { previa, unidades, total: montar("BAND", soma("parque"), soma("instaladas"), soma("retiradas")) };
 }
 
 /**

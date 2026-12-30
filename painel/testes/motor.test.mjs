@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apurar, apurarMes, apurarInvasao, apurarTrimestre, classificar, juntarInvasao, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, totalizarInvasao, truncar } from "../motor.js";
+import { apurar, apurarMes, apurarInvasao, apurarParque, apurarTrimestre, classificar, juntarInvasao, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, totalizarInvasao, truncar } from "../motor.js";
 
 const ler = caminho => readFileSync(new URL(caminho, import.meta.url), "utf8");
 const REGRAS = JSON.parse(ler("../regras.json"));
@@ -29,7 +29,9 @@ test("régua: os dois lados de cada limite", () => {
     [0, 0, 0, 90, 90, 100, 120, 139.98, 140, 140]);
 });
 
-test("régua: a fração depende da regra", () => {
+test("régua: igual à fórmula do simulador da apresentação", () => {
+  const simulador = v => (v < 90 ? 0 : v < 100 ? 90 : 100 + 2 * (Math.min(v, 120) - 100));
+  for (let v = 8000; v <= 13000; v++) assert.ok(Math.abs(pontosInstalacao(v / 100, REGRAS.instalacao) - simulador(v / 100)) < 1e-6, `${v / 100}%`);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "continua" }), 111);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "inteira" }), 110);
 });
@@ -236,6 +238,21 @@ test("combate à invasão: junta a pesquisa com a base do mês, e rota sem pesqu
   const [a, b] = apurarInvasao(juntarInvasao({ mes: "202701", rotas: { A: [80, 72], Z: [5, 5] } }, mes), REGRAS);
   assert.deepEqual([a.ativas, a.pesquisadas, a.bateu], [100, 80, true]);
   assert.deepEqual([b.ativas, b.pesquisadas, b.pctPesquisa, b.bateu], [100, 0, 0, false]);
+});
+
+test("parque: acumula desde janeiro, atravessa o trimestre e divide pelo parque travado", () => {
+  const mes = (id, ...us) => ({ mes: id, gerencias_agrupadas: us.map(([u, parque, i, r]) => ({ id: u, instalacao: { parque_inicial: parque, instalacoes: i, retiradas: r }, cpi: { base_instalada: 900 } })) });
+  const jan = mes("202701", ["AN", 1000, 30, 10], ["AP", 500, 5, 9]), fev = mes("202702", ["AN", 1000, 12, 7], ["AP", 500, 0, 21]),
+    mar = mes("202703", ["AN", 1000, 1, 0], ["AP", 500, 0, 0]), abr = mes("202704", ["AN", 1000, 4, 0], ["AP", 500, 0, 0]);
+  const v = u => [u.parque, u.instaladas, u.retiradas, u.dif, u.pct];
+  const doisMeses = apurarParque([jan, fev], REGRAS);
+  assert.deepEqual(doisMeses.unidades.map(v), [[1000, 42, 17, 25, 2.5], [500, 5, 30, -25, -5]]);
+  assert.deepEqual(v(doisMeses.total), [1500, 47, 47, 0, 0]);
+  assert.deepEqual(v(apurarParque([jan, fev, mar, abr], REGRAS).unidades[0]), [1000, 47, 17, 30, 3]);
+  assert.deepEqual(v(apurarParque([jan, mar], REGRAS).total), [1500, null, null, null, null]);        // falta fevereiro
+  assert.deepEqual(v(apurarParque([mes("202701", ["AN", null, 3, 1])], REGRAS).total), [null, 3, 1, 2, null]);
+  const previa = apurarParque([mes("202612", ["AN", null, 50, 60])], REGRAS);                         // dezembro não conta
+  assert.deepEqual([previa.previa, ...v(previa.total)], [true, 900, null, null, null, null]);
 });
 
 test("a tela não tem número de regra nem cálculo próprio", () => {
