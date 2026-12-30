@@ -2,7 +2,7 @@
   --fundo: #0b0a0e; --bloco: #17151c; --linha: #2c2933; --texto: #fff; --cinza: #aeb1ba;
   --vermelho: #e4002b; --gelo: #8fdcff; --rosa: #ffb3c0; --verde: #63d68d; --ambar: #ffd27a;
   --lado: clamp(20px, 2.6vw, 56px);
-  --resto: 294px; --logo: clamp(188px, 11.6vw, 226px);
+  --resto: 294px; --logo: clamp(172px, 10vw, 192px);
   --titulo: Anton, Impact, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -141,7 +141,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-radius: 6px; cursor: pointer; flex: none; }
 
 /* Em tela larga a logo desce entre as abas e os filtros, sem tomar altura da tabela. */
-@media (min-width: 1700px) { :root { --resto: 240px; } h1 { margin-bottom: -34px; } .barra { position: relative; } }
+@media (min-width: 1700px) { :root { --resto: 240px; } h1 { margin-bottom: -20px; } .barra { position: relative; } }
 @media (max-width: 760px) {
   header, main, footer { padding-inline: 14px; }
   header { grid-template-columns: minmax(0, 1fr); }
@@ -151,7 +151,7 @@ footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); bor
   .podio { grid-template-columns: minmax(0, 1fr); }
   .ranking .composicao { min-width: 220px; }
   main { padding-top: 14px; }
-  h1 img { height: auto; width: min(100%, 362px); margin-inline: auto; }
+  h1 img { height: auto; width: min(100%, 335px); margin-inline: auto; }
   .regras { grid-template-columns: minmax(0, 1fr); }
   .quadro { padding-inline: 8px; background: rgba(14, 12, 16, .88); }
   footer button, nav button, #botoes button { min-height: 44px; }

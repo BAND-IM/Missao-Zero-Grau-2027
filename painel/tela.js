@@ -26,7 +26,7 @@ function el(tag, attrs = {}, ...filhos) {
 const selo = (texto, classe) => (texto === "–" ? texto : el("span", { class: `selo ${classe ?? ""}` }, texto));
 const seloGatilho = (valor, ok) => selo(percentual(valor), ok == null ? "" : ok ? "bateu" : "falta");
 
-const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "✓ Bateu" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
+const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "✓ Bateu!" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
 // Cor da faixa alcançada: a mesma no % e nos pontos. Na Lista Foco são só duas, e os pontos podem ficar
 // zerados mesmo com a meta batida, quando a regra exige o mínimo de instalação.
 const corInstalacao = u => (u.instalacao.faixa == null ? "" : `f${u.instalacao.faixa}`);
@@ -191,7 +191,7 @@ const TELAS = {
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
         el("h2", {}, "Status"),
-        linhas([["Bateu", "cumpriu a meta dos dois pilares e os dois gatilhos"]]),
+        linhas([["Bateu!", "pontuou nos dois pilares e cumpriu os dois gatilhos"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),

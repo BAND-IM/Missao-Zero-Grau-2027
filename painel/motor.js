@@ -74,12 +74,13 @@ const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : nul
 const juntar = gs => (gs.includes(false) ? false : gs.includes(null) ? null : true);
 
 /**
- * Status da unidade: só bate quem cumpre tudo, os dois pilares na meta e os dois gatilhos.
- * Pontuar sem alcançar a meta (primeira faixa da régua) não é bater. É só o status: não muda pontos nem ranking.
+ * Status da unidade: bate quem cumpre os dois gatilhos e chega ao mínimo que pontua nos dois pilares
+ * (primeira faixa da régua na instalação, meta da Lista Foco). É só o status: não muda pontos nem ranking.
  */
 function comStatus(u) {
   const lista = u.lista.alcancou ?? (u.pontos.lista ? true : null);      // lista "capturada" vem sem quantidade
-  return { ...u, bateu: juntar([alcance(u.instalacao.liquida, u.instalacao.meta).alcancou, lista, u.gatilhos.volume, u.gatilhos.cpi]) };
+  const instalacao = u.instalacao.faixa == null ? null : u.instalacao.faixa >= 0;
+  return { ...u, bateu: juntar([instalacao, lista, u.gatilhos.volume, u.gatilhos.cpi]) };
 }
 
 /** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
