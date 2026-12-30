@@ -71,6 +71,7 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .lista { background: #7a4d00; } td.lista { background: rgba(255, 178, 46, .06); }
 .pontos { background: #4b4755; } td.pontos { background: rgba(255, 255, 255, .06); font-weight: 700; }
 .volume { background: #0b5475; } td.volume { background: rgba(143, 220, 255, .06); }
+.meta-total { background: #14748f; } td.meta-total { background: rgba(143, 220, 255, .13); color: #d9f3ff; font-weight: 700; }
 .cpi { background: #1c4596; } td.cpi { background: rgba(92, 140, 255, .08); }
 /* A linha cresce com a altura da janela até ocupar a tela, e a letra com a largura. */
 .niveis { font-size: clamp(14.5px, .84vw, 17px); }
