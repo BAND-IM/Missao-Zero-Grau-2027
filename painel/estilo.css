@@ -80,6 +80,7 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 :is(tr.bateu, tr.premiado) .selo:not(.pts) { background-image: linear-gradient(rgba(6, 12, 20, .5), rgba(6, 12, 20, .5)); }
 .niveis tr.bateu .status .selo { background-image: none; }
 .niveis tr.bateu { border-top-color: rgba(143, 220, 255, .34); }
+.curta { margin-left: 4px; color: var(--ambar); font-size: .8em; font-weight: 700; }
 .vazio { padding: 28px 10px; font-size: 17px; }
 td.fraco { color: var(--cinza); }
 td.negativo { color: var(--rosa); }

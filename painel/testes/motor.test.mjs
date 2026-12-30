@@ -17,7 +17,7 @@ const unidade = (id, o = {}) => ({
   instalacao: { parque_inicial: 1000, instalacoes: 0, retiradas: 0, liquida: o.liquida ?? 100, meta: "meta" in o ? o.meta : 100 },
   cpi: { base_instalada: 1000, venda_zero: o.vz ?? 50, perdidos: o.perdidos ?? 0 },
   volume_refri: { meta: 1000, realizado: o.volume ?? 1000 },
-  lista_foco: o.lista ?? { status: "ok", percentual: 0 },
+  lista_foco: o.lista ?? { status: "ok", percentual: 60 },
 });
 const status = (us, regras = DEFINIDA, n = 2) =>
   Object.fromEntries(classificar(us.map(u => apurar(u, regras)), n).map(u => [u.id, [u.posicao, u.status]]));
@@ -53,7 +53,6 @@ test("Lista Foco: limite, lista curta, pendência e mínimo de instalação", ()
   const p = (lista, inst = 100, r = DEFINIDA) => pontosLista(lista, inst, r);
   assert.equal(p({ status: "ok", percentual: 49.99 }), 0);
   assert.equal(p({ status: "ok", percentual: 50 }), 50);
-  assert.equal(p({ status: "capturada", percentual: null }), 50);
   assert.equal(p({ status: "pendente", percentual: null }), null);
   assert.equal(p({ status: "ok", percentual: 60 }, 80, REGRAS), null);
   assert.equal(p({ status: "ok", percentual: 60 }, 80), 0);
@@ -61,20 +60,26 @@ test("Lista Foco: limite, lista curta, pendência e mínimo de instalação", ()
 });
 
 test("Lista Foco: bater a meta em quantidade é o mesmo que cumprir o percentual da regra", () => {
-  for (let ativacoes = 1; ativacoes <= 60; ativacoes++) for (let foco = 0; foco <= ativacoes; foco++) {
-    const l = medirLista({ status: "ok", ativacoes, ativacoes_foco: foco }, REGRAS.lista_foco);
-    assert.equal(l.pct >= 100, pontosLista(l, 100, REGRAS) > 0, `${foco} de ${ativacoes}`);
+  for (let metaInst = 1; metaInst <= 60; metaInst++) for (let foco = 0; foco <= metaInst; foco++) {
+    const l = medirLista({ status: "ok", ativacoes_foco: foco }, REGRAS.lista_foco, metaInst);
+    assert.equal(l.pct >= 100, foco / metaInst >= 0.5, `${foco} de ${metaInst}`);
+    assert.equal(l.pct >= 100, pontosLista(l, 100, REGRAS) > 0, `${foco} de ${metaInst}`);
   }
-  const l = medirLista({ status: "ok", ativacoes: 15, ativacoes_foco: 8 }, REGRAS.lista_foco);
-  assert.deepEqual([l.meta, l.realizado, l.pct], [8, 8, 100]);
-  assert.equal(medirLista({ status: "pendente", ativacoes: null, ativacoes_foco: null }, REGRAS.lista_foco).meta, null);
+  assert.equal(medirLista({ status: "pendente", ativacoes_foco: null }, REGRAS.lista_foco, null).meta, null);
+});
+
+test("Lista Foco: metade da meta de instalação confere com a planilha oficial", () => {
+  const meta = m => medirLista({ status: "ok", ativacoes_foco: 0 }, REGRAS.lista_foco, m).meta;
+  // jan a set, coluna "50% da meta", na ordem AN, AP, G1, G2, G3, RV, SL, GU_PO, RI_UR, IT_MO, PA_DI
+  assert.deepEqual([323, 420, 419, 382, 336, 188, 186, 265, 313, 289, 379].map(meta), [162, 210, 210, 191, 168, 94, 93, 133, 157, 145, 190]);
 });
 
 test("total da Lista Foco é a soma das linhas, e falta de dado não vira zero", () => {
-  const u = (id, ativacoes, ativacoes_foco) => unidade(id, { lista: { status: "ok", ativacoes, ativacoes_foco } });
+  const u = (id, meta, ativacoes_foco) => unidade(id, { meta, lista: { status: "ok", ativacoes_foco } });
   const t = totalizar("T", [u("A", 15, 8), u("B", 15, 4)], DEFINIDA);
   assert.deepEqual([t.lista.meta, t.lista.realizado, t.lista.alcancou], [16, 12, false]);
-  assert.equal(totalizar("T", [u("A", 15, 8), unidade("B", { lista: { status: "pendente" } })], DEFINIDA).lista.meta, null);
+  const p = totalizar("T", [u("A", 15, 8), unidade("B", { meta: 15, lista: { status: "pendente" } })], DEFINIDA);
+  assert.deepEqual([p.lista.meta, p.lista.realizado, p.lista.alcancou, p.bateu], [16, null, null, null]);      // a meta é conhecida; o real, não
 });
 
 test("status dos gatilhos: um que falha basta; pendente só quando nada falhou", () => {
@@ -83,12 +88,12 @@ test("status dos gatilhos: um que falha basta; pendente só quando nada falhou",
 });
 
 test("só bate quem pontua nos dois pilares e cumpre os dois gatilhos", () => {
-  const lista = foco => ({ status: "ok", ativacoes: 20, ativacoes_foco: foco });
-  const b = (o, r = DEFINIDA) => apurar(unidade("A", { lista: lista(10), ...o }), r).bateu;
-  assert.deepEqual([b({}), b({ liquida: 90 }), b({ liquida: 89 }), b({ lista: lista(9) }), b({ volume: 899 }), b({ vz: 151 })], [true, true, false, false, false, false]);
+  const lista = foco => ({ status: "ok", ativacoes_foco: foco });
+  const b = (o, r = DEFINIDA) => apurar(unidade("A", { lista: lista(50), ...o }), r).bateu;
+  assert.deepEqual([b({}), b({ liquida: 90 }), b({ liquida: 89 }), b({ lista: lista(49) }), b({ volume: 899 }), b({ vz: 151 })], [true, true, false, false, false, false]);
   assert.deepEqual([b({}, REGRAS), b({ meta: null }), b({ lista: { status: "pendente" } }), b({ liquida: 89 }, REGRAS)], [null, null, null, false]);
-  const t = totalizar("T", [unidade("A", { lista: lista(20) }), unidade("B", { lista: lista(9) })], DEFINIDA);
-  assert.deepEqual([t.bateu, totalizar("T", [unidade("B", { lista: lista(9) })], DEFINIDA).bateu], [true, false]);
+  const t = totalizar("T", [unidade("A", { lista: lista(60) }), unidade("B", { lista: lista(49) })], DEFINIDA);
+  assert.deepEqual([t.bateu, totalizar("T", [unidade("B", { lista: lista(49) })], DEFINIDA).bateu], [true, false]);
 });
 
 test("ranking na tela: posições oficiais primeiro, sem perder ninguém", () => {
@@ -114,13 +119,29 @@ test("CPI: as duas fórmulas e a escolha da oficial", () => {
 
 test("sem a fórmula do CPI ninguém tem posição oficial, mas os pontos aparecem", () => {
   const r = classificar([unidade("A", { liquida: 120 }), unidade("B", { volume: 100 })].map(u => apurar(u, REGRAS)), 6);
-  assert.deepEqual(r.map(u => [u.id, u.pontos.total, u.posicao, u.status]), [["A", 140, null, "pendente"], ["B", 100, null, "nao"]]);
+  assert.deepEqual(r.map(u => [u.id, u.pontos.total, u.posicao, u.status]), [["A", 190, null, "pendente"], ["B", 150, null, "nao"]]);
 });
 
 test("Lista Foco sem dados segura a posição oficial e marca os pontos como incompletos", () => {
   const u = apurar(unidade("A", { lista: { status: "pendente" } }), DEFINIDA);
   assert.equal(u.pontos.incompleto, true);
   assert.deepEqual(status([unidade("A", { lista: { status: "pendente" } })]), { A: [null, "pendente"] });
+});
+
+test("lista curta: a meta vira o máximo que a lista permite, e é preciso cumpri-lo", () => {
+  const u = (foco, maximo) => apurar(unidade("A", { lista: { status: "ok", ativacoes_foco: foco, maximo_foco: maximo } }), DEFINIDA);
+  const v = x => [x.lista.meta, x.lista.curta, x.pontos.lista, x.bateu];
+  assert.deepEqual(v(u(30, 30)), [30, true, 50, true]);
+  assert.deepEqual(v(u(29, 30)), [30, true, 0, false]);
+  assert.deepEqual(v(u(49, 50)), [50, false, 0, false]);
+  assert.deepEqual(v(u(50, 80)), [50, false, 50, true]);
+  assert.deepEqual(v(u(0, 0)), [0, true, null, null]);      // lista vazia: regra a definir
+});
+
+test("só é premiado quem bateu: gatilhos sem um dos pilares não bastam", () => {
+  const semLista = { lista: { status: "ok", percentual: 49 } };
+  assert.deepEqual(status([unidade("A", { liquida: 130, ...semLista }), unidade("B", { liquida: 90 }), unidade("C", { liquida: 89 })]),
+    { A: [null, "nao"], B: [1, "premiado"], C: [null, "nao"] });
 });
 
 test("status: premiado, fora e não bateu", () => {

@@ -5,6 +5,7 @@ const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
 const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras"];
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
+const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
@@ -50,7 +51,7 @@ const blocos = () => [
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
     ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
   ["Lista Foco", "lista", [
-    ["Meta", u => numero(u.lista.meta)],
+    ["Meta", u => (u.lista.curta ? el("span", {}, numero(u.lista.meta), el("small", { class: "curta" }, "máx.")) : numero(u.lista.meta))],
     ["Real", u => numero(u.lista.realizado)],
     ["%", u => selo(percentual(u.lista.pct), corSimNao(u.lista.alcancou))],
     ["Pts", u => seloPontos(u.pontos.lista, corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
@@ -145,8 +146,8 @@ const TELAS = {
       if (u.status === "premiado") return selo("Em posição premiada", "bateu");
       if (u.status === "fora") return selo("Fora da premiação", "f2");
       if (u.status === "pendente") return selo("Regra ou dado pendente", "");
-      const falta = [u.gatilhos.volume === false && "Volume Refri", u.gatilhos.cpi === false && "CPI"].filter(Boolean);
-      return selo(falta.length ? `Falta ${falta.join(" e ")}` : "Sem pontos", "falta");
+      const falta = Object.keys(CONDICOES).filter(c => u.condicoes[c] === false).map(c => CONDICOES[c]);
+      return selo(`Falta ${falta.join(", ").replace(/, ([^,]*)$/, " e $1")}`, "falta");
     };
     const colunas = ["Posição", "GC", "Pontos", "Instalação e Lista Foco", "Volume Refri", ...formulas().map(([nome]) => nome), "Status"];
     const linha = u => el("tr", { class: u.status },
@@ -163,7 +164,7 @@ const TELAS = {
     const dentro = pagina.filter(u => u.status === "premiado"), fora = pagina.filter(u => u.status !== "premiado");
     return el("div", { class: "ranking" },
       el("p", { class: "legenda" },
-        el("span", {}, oficial ? `Os ${premiadas} primeiros que batem os gatilhos ficam em posição premiada.`
+        el("span", {}, oficial ? `Os ${premiadas} primeiros entre os que bateram ficam em posição premiada.`
           : "Ainda sem posição oficial: há regra ou dado pendente. A ordem abaixo é só pelos pontos."),
         el("span", {}, el("i", { class: "b-instalacao" }), "Instalação líquida"),
         el("span", {}, el("i", { class: "b-lista" }), "Lista Foco")),
@@ -184,14 +185,14 @@ const TELAS = {
         el("h2", {}, "Pontos de instalação líquida"),
         linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0", "f-1"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f), `f${i}`])]),
         el("h2", {}, "Lista Foco"),
-        linhas([["Meta", `${r.lista_foco.de_pct}% das geladeiras ativadas`], ["Real", "ativadas em clientes da lista"],
+        linhas([["Meta", `${r.lista_foco.de_pct}% da meta de instalação`], ["Lista curta (máx.)", "a meta é o máximo que a lista permite"], ["Real", "ativadas em clientes da lista"],
           ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"]]),
         el("h2", {}, "Gatilhos"),
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
         el("h2", {}, "Status"),
-        linhas([["Bateu!", "pontuou nos dois pilares e cumpriu os dois gatilhos"]]),
+        linhas([["Bateu!", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Premiação", "só para quem bateu"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),

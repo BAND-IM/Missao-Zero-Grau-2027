@@ -42,7 +42,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
   "instalacao": { "parque_inicial": 2936, "instalacoes": 44, "retiradas": 20, "liquida": 24, "meta": 36, "atingimento_pct": 66.66 },
   "cpi": { "base_instalada": 2960, "venda_zero": 120, "perdidos": 16, "cpi_pct": 94.95, "cpi_sac_pct": 95.4 },
   "volume_refri": { "meta": 372000, "realizado": 341000, "atingimento_pct": 91.66 },
-  "lista_foco": { "status": "pendente", "ativacoes": null, "ativacoes_foco": null, "percentual": null }
+  "lista_foco": { "status": "pendente", "ativacoes": null, "ativacoes_foco": null, "maximo_foco": null, "percentual": null }
 }
 ```
 
@@ -61,7 +61,7 @@ Regras de leitura:
 - **AT:** aparece em `gerencias` só para conferência. Não a inclua no ranking nem no resultado da BAND.
 - **`null` é "sem dado", não zero.** A meta só aparece quando todos os meses do período estão carregados.
 - **Percentuais têm duas casas e não são arredondados para cima.** 89,999% vem como `89.99`. Compare direto com 90, 100 e 120, sem arredondar antes.
-- **Lista Foco:** `ativacoes` é o total de geladeiras ativadas e `ativacoes_foco`, as ativadas em clientes da lista. As duas ficam `null` até a origem ser definida.
+- **Lista Foco:** a meta é um percentual da meta de instalação do período. `ativacoes` é o total de geladeiras ativadas (informativo), `ativacoes_foco`, as ativadas em clientes da lista e `maximo_foco`, o máximo de geladeiras que a lista permite ativar (quando ele não chega ao percentual da regra, vira a meta). Os três ficam `null` até a origem ser definida.
 - Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` e `rotas` eles vêm zerados e aparecem só na gerência.
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.

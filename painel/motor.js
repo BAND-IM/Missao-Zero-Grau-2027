@@ -31,11 +31,17 @@ export function pontosInstalacao(percentual, regra) {
   return f.pontos + f.pontos_por_pp * (regra.fracao === "inteira" ? Math.floor(acima + FOLGA) : acima);
 }
 
-export function pontosLista(lista, pctInstalacao, regras) {
+/** true, false ou null (sem dado). Com quantidades vale a meta; só com o percentual, o mínimo da regra. */
+function listaCumprida(lista, regra) {
   if (!lista || lista.status === "pendente") return null;
-  if (lista.status !== "capturada" && !temDado(lista.percentual)) return null;
-  const bateu = lista.status === "capturada" || atinge(lista.percentual, regras.lista_foco.de_pct);
-  if (!bateu) return 0;
+  if (lista.curta) return lista.alcancou;                 // lista vazia: sem meta e sem decisão
+  return lista.alcancou ?? (temDado(lista.percentual) ? atinge(lista.percentual, regra.de_pct) : null);
+}
+
+export function pontosLista(lista, pctInstalacao, regras) {
+  const cumpriu = listaCumprida(lista, regras.lista_foco);
+  if (cumpriu == null) return null;
+  if (!cumpriu) return 0;
   if (!temDado(pctInstalacao)) return null;
   if (faixa(pctInstalacao, regras.instalacao.faixas) >= 0) return regras.lista_foco.pontos;
   const exige = regras.lista_foco.exige_faixa_instalacao;
@@ -50,13 +56,16 @@ function alcance(realizado, meta) {
 
 /**
  * Meta, real e % da Lista Foco em quantidade de geladeiras.
- * Meta: menor número inteiro de ativações na lista que alcança o percentual da regra. Assim, real >= meta
+ * Meta: menor número inteiro que alcança o percentual da regra sobre a meta de instalação do período. Assim, real >= meta
  * equivale a cumprir a regra, e o % é real / meta, como nos outros blocos.
+ * Lista curta: quando nem ativando tudo o que a lista permite (maximo_foco) se chega a essa quantidade,
+ * a meta passa a ser esse máximo. Lista sem nenhum cliente (máximo zero) fica sem meta.
  */
-export function medirLista(lista, regra) {
-  const { ativacoes = null, ativacoes_foco: realizado = null } = lista ?? {};
-  const meta = temDado(ativacoes) ? Math.ceil(ativacoes * regra.de_pct / 100 - FOLGA) : null;
-  return { ...lista, meta, realizado, percentual: pct(realizado, ativacoes) ?? lista?.percentual ?? null, ...alcance(realizado, meta) };
+export function medirLista(lista, regra, metaInstalacao) {
+  const { ativacoes_foco: realizado = null, maximo_foco: maximo = null } = lista ?? {};
+  const normal = temDado(metaInstalacao) ? Math.ceil(metaInstalacao * regra.de_pct / 100 - FOLGA) : null;
+  const curta = temDado(normal, maximo) && maximo < normal, meta = curta ? maximo : normal;
+  return { ...lista, meta, curta, realizado, percentual: pct(realizado, metaInstalacao) ?? lista?.percentual ?? null, ...alcance(realizado, meta) };
 }
 
 export const cpiSac = c =>
@@ -75,18 +84,18 @@ const juntar = gs => (gs.includes(false) ? false : gs.includes(null) ? null : tr
 
 /**
  * Status da unidade: bate quem cumpre os dois gatilhos e chega ao mínimo que pontua nos dois pilares
- * (primeira faixa da régua na instalação, meta da Lista Foco). É só o status: não muda pontos nem ranking.
+ * (primeira faixa da régua na instalação, meta da Lista Foco). Só quem bate pode ser premiado.
  */
-function comStatus(u) {
-  const lista = u.lista.alcancou ?? (u.pontos.lista ? true : null);      // lista "capturada" vem sem quantidade
+function comStatus(u, regras) {
   const instalacao = u.instalacao.faixa == null ? null : u.instalacao.faixa >= 0;
-  return { ...u, bateu: juntar([instalacao, lista, u.gatilhos.volume, u.gatilhos.cpi]) };
+  const condicoes = { instalacao, lista: listaCumprida(u.lista, regras.lista_foco), volume: u.gatilhos.volume, cpi: u.gatilhos.cpi };
+  return { ...u, condicoes, bateu: juntar(Object.values(condicoes)) };
 }
 
 /** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
 export function apurar(unidade, regras) {
   const { instalacao: ins, cpi, volume_refri: vol } = unidade;
-  const lista = medirLista(unidade.lista_foco, regras.lista_foco);
+  const lista = medirLista(unidade.lista_foco, regras.lista_foco, ins.meta);
   const pctInst = pct(ins.liquida, ins.meta);
   const pctVol = pct(vol.realizado, vol.meta);
   const cpis = { sac: cpiSac(cpi), apresentacao: cpiApresentacao(cpi, ins.meta) };
@@ -111,7 +120,7 @@ export function apurar(unidade, regras) {
     pontos: { ...pontos, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
               incompleto: conhecidos.length < Object.keys(pontos).length },
     gatilhos: { volume: gVolume, cpi: gCpi, todos: juntar([gVolume, gCpi]) },
-  });
+  }, regras);
 }
 
 // Maior primeiro; sem dado vai para o fim.
@@ -125,19 +134,15 @@ function comparar(a, b) {
 
 /**
  * Ordena e dá o status:
- *   premiado  bateu os gatilhos, pontuou e está em posição premiada
- *   fora      bateu os gatilhos e pontuou, mas está fora das posições premiadas
- *   nao       falta um gatilho ou não pontuou
+ *   premiado  bateu (dois pilares e dois gatilhos) e está em posição premiada
+ *   fora      bateu, mas está fora das posições premiadas
+ *   nao       não bateu
  *   pendente  falta dado ou regra para decidir
  * `ordem` é só a ordem na tela, igual em caso de empate. `posicao` é a oficial.
  */
 export function classificar(unidades, premiadas) {
   const lista = [...unidades].sort((a, b) => comparar(a, b) || a.id.localeCompare(b.id));
-  const situacao = u => {
-    const partes = [u.gatilhos.volume, u.gatilhos.cpi, u.pontos.total == null ? null : u.pontos.total > 0];
-    if (u.pontos.incompleto && partes[2] === false) partes[2] = null;    // o pilar que falta ainda pode somar
-    return partes.includes(false) ? "nao" : partes.includes(null) || u.pontos.incompleto ? "pendente" : "apto";
-  };
+  const situacao = u => (u.bateu === false ? "nao" : u.bateu ? "apto" : "pendente");
   const estados = lista.map(situacao);
   // Enquanto alguém está pendente, a posição de todos ainda pode mudar: ninguém recebe posição oficial.
   const definido = !estados.includes("pendente");
@@ -184,7 +189,7 @@ export function totalizar(id, unidades, regras) {
     volume_refri: somar("volume_refri", ["meta", "realizado"]),
     lista_foco: { status: "pendente", percentual: null },
   }, regras);
-  return comStatus({ ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) });
+  return comStatus({ ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) }, regras);
 }
 
 /** Apura todos os níveis de um arquivo de trimestre da API. */
@@ -192,7 +197,7 @@ export function apurarTrimestre(dados, regras) {
   const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras)), regras.posicoes_premiadas[nome]);
   const gerencias = nivel("gerencias_agrupadas");
   return {
-    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }),
+    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }, regras),
     gerencias_agrupadas: gerencias,
     gm_sm: nivel("gm_sm"),
     supervisoes_mistas: nivel("supervisoes_mistas"),
