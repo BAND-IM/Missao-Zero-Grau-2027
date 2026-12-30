@@ -160,8 +160,7 @@ footer { display: flex; justify-content: space-between; align-items: center; gap
 #rodape { padding: 5px 14px; border-radius: 8px; background: rgba(12, 10, 16, .85); }
 footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-radius: 6px; cursor: pointer; flex: none; }
 
-/* Em tela larga a logo desce entre as abas e os filtros, sem tomar altura da tabela. */
-@media (min-width: 1700px) { :root { --resto: 240px; } h1 { margin-bottom: -20px; } .barra { position: relative; } }
+@media (min-width: 1700px) { :root { --resto: 260px; } }
 @media (max-width: 1500px) and (min-width: 761px) { nav button { padding-inline: 11px; } .filtros { column-gap: 10px; } input { width: 84px; } .visao button { padding-inline: 9px; } #aba-invasao { margin-left: 18px; } #aba-invasao::before { left: -13px; } }
 @media (max-width: 760px) {
   #aba-invasao { margin-left: 0; } #aba-invasao::before { display: none; }
