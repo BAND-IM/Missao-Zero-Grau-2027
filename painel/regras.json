@@ -16,6 +16,7 @@
     "cpi_pct": 85,
     "cpi_formula": "apresentacao"
   },
+  "invasao": { "pesquisada_pct": 80, "sem_invasao_pct": 90 },
   "posicoes_premiadas": { "gerencias_agrupadas": 6, "gm_sm": 6, "supervisoes_mistas": 12 },
   "pendencias": [
     { "id": "perdidas_12_meses", "titulo": "Perdidas", "texto": "Contar todas, como hoje, ou só as dos últimos 12 meses." },
@@ -25,6 +26,7 @@
     { "id": "lista_foco_minimo", "titulo": "Lista Foco abaixo do mínimo de instalação", "texto": "Falta definir se quem não atingiu a primeira faixa recebe os pontos da lista." },
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua." },
     { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },
-    { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." }
+    { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." },
+    { "id": "invasao", "titulo": "Combate à invasão", "texto": "A pesquisa precisa trazer uma pergunta só de invasão, por geladeira. Os percentuais são sobre geladeiras; falta confirmar." }
   ]
 }

@@ -1,16 +1,16 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarMes, apurarTrimestre, maximoPontos, paraExibir, pct, totalizarApuradas, truncar } from "./motor.js";
+import { apurarMes, apurarInvasao, apurarTrimestre, maximoPontos, paraExibir, pct, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
-const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras"];
+const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "invasao"];
 const NIVEIS = ["gerencia", "supervisao", "rota"];       // abas que têm visão mensal
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: "", invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -73,8 +73,25 @@ const todosBlocos = () => [
   [E.mes ? "Status do mês" : "Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
 
-function tabela(rotulo, unidades, soma, codigo = u => u.id) {
-  const BLOCOS = blocos(), colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
+/** Combate à invasão: "Bateu" ou "Não bateu" também com o mês aberto; o topo diz se o mês está em andamento. */
+const seloInvasao = ok => selo(ok == null ? "Sem dado" : ok ? "✓ Bateu!" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
+// Vale por rota: a linha de total não tem status.
+const blocosInvasao = [
+  ["Geladeiras pesquisadas", "cpi", [
+    ["Ativas", u => numero(u.ativas)],
+    ["Meta", u => numero(u.meta)],
+    ["Real", u => numero(u.pesquisadas)],
+    ["Dif", u => numero(u.dif), u => u.dif < 0 && "negativo"],
+    ["%", u => selo(percentual(u.pctPesquisa), corSimNao(u.condicoes.pesquisa))]]],
+  ["Sem invasão", "instalacao", [
+    ["Sem invasão", u => numero(u.sem_invasao)],
+    ["Invadidas", u => numero(u.invadidas), u => u.invadidas > 0 && "negativo"],
+    ["%", u => selo(percentual(u.pctLivre), corSimNao(u.condicoes.invasao))]]],
+  ["Status do mês", "status", [[null, u => (u.gerencia ? seloInvasao(u.bateu) : "")]]],
+];
+
+function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
+  const colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
   const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.bateu ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
       extra && titulo === "Pts" ? "" : valor(u))));        // o total não disputa: não tem pontos
@@ -112,6 +129,8 @@ function paginar(lista, nome) {
   return parte;
 }
 
+const naRota = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao) && u.id.toUpperCase().includes(E.busca);
+
 const TELAS = {
   rota() {
     const rotas = visao().apurado.rotas;
@@ -119,7 +138,7 @@ const TELAS = {
       $("paginas").hidden = true;
       return el("p", {}, "Os dados por rota ainda não foram publicados.");
     }
-    const doFiltro = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao) && u.id.toUpperCase().includes(E.busca);
+    const doFiltro = naRota;
     const lista = rotas.filter(doFiltro);
     if (!lista.length) {
       $("paginas").hidden = true;
@@ -137,6 +156,14 @@ const TELAS = {
     const doFiltro = u => !E.gerencia || u.gerencia === E.gerencia;
     const lista = visao().apurado.supervisoes_mistas.filter(doFiltro).sort((a, b) => a.id.localeCompare(b.id));
     return tabela("Supervisão", paginar(lista, "supervisões"), total("supervisoes_mistas", lista), u => `SV.${u.id}`);
+  },
+  invasao() {
+    const lista = apurarInvasao(E.invasao[E.mesInvasao], E.regras).filter(naRota);
+    if (!lista.length) {
+      $("paginas").hidden = true;
+      return el("p", { class: "vazio" }, "Nenhuma rota nos filtros escolhidos.");
+    }
+    return tabela("Rota", paginar(lista, "rotas"), totalizarInvasao("Total", lista, E.regras), undefined, blocosInvasao);
   },
   ranking() {
     const premiadas = E.regras.posicoes_premiadas.gerencias_agrupadas, maximo = maximoPontos(E.regras);
@@ -206,6 +233,8 @@ const TELAS = {
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
         el("h2", {}, "Status"),
         linhas([["Bateu! (trimestre)", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Está no jogo (mês)", "mesmos critérios, com as metas do mês"], ["Premiação", "só para quem bateu"]]),
+        ...(E.mesInvasao ? [el("h2", {}, "Combate à invasão, por rota e mês"),
+          linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`]])] : []),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),
@@ -221,14 +250,15 @@ function desenhar() {
     $(`aba-${a}`).tabIndex = a === E.aba ? 0 : -1;
   }
   $("painel").setAttribute("aria-labelledby", `aba-${E.aba}`);
-  $("campo-gerencia").hidden = !["rota", "supervisao"].includes(E.aba);
-  $("campo-supervisao").hidden = E.aba !== "rota";
-  $("campo-busca").hidden = E.aba !== "rota";
+  const porRota = ["rota", "invasao"].includes(E.aba);
+  $("campo-gerencia").hidden = !porRota && E.aba !== "supervisao";
+  $("campo-supervisao").hidden = !porRota;
+  $("campo-busca").hidden = !porRota;
   const escolhido = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
-    : (E.aba === "rota" && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
-  $("campo-visao").hidden = !NIVEIS.includes(E.aba);
+    : (porRota && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
+  $("campo-visao").hidden = ![...NIVEIS, "invasao"].includes(E.aba);
   montarVisao();
-  $("filtro").textContent = E.aba === "rota" && E.busca ? `${escolhido}, rota “${E.busca}”` : escolhido;
+  $("filtro").textContent = porRota && E.busca ? `${escolhido}, rota “${E.busca}”` : escolhido;
   $("painel").replaceChildren(TELAS[E.aba]());
 }
 
@@ -237,10 +267,13 @@ function montarVisao() {
   const mensal = E.mes && NIVEIS.includes(E.aba), parcial = E.dados.ate_mes !== E.dados.meses.at(-1);
   $("situacao").textContent = mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
     : `Prévia até ${nomeMes(E.dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
-  $("campo-visao").replaceChildren(...["", ...E.dados.meses].map(m => {
-    const b = el("button", { type: "button", "aria-pressed": String(m === E.mes), disabled: Boolean(m) && !E.meses[m] },
-      m ? nomeMes(m).split("/")[0] : "Trimestre");
-    b.onclick = () => { E.mes = m; desenhar(); [...$("campo-visao").children].find(x => x.getAttribute("aria-pressed") === "true").focus(); };
+  // O combate à invasão só tem visão mensal, com mês próprio: não muda o período escolhido nas outras abas
+  const naInvasao = E.aba === "invasao", campo = naInvasao ? "mesInvasao" : "mes", comDado = naInvasao ? E.invasao : E.meses;
+  if (naInvasao) $("situacao").textContent = `Mês de ${nomeMes(E.mesInvasao)}, ${E.invasao[E.mesInvasao].encerrado ? "encerrado" : "em andamento"}`;
+  const opcoes = [...(naInvasao ? [] : [["", "Trimestre"]]), ...E.dados.meses.map(m => [m, nomeMes(m).split("/")[0]])];
+  $("campo-visao").replaceChildren(...opcoes.map(([m, rotulo]) => {
+    const b = el("button", { type: "button", "aria-pressed": String(m === E[campo]), disabled: Boolean(m) && !comDado[m] }, rotulo);
+    b.onclick = () => { E[campo] = m; desenhar(); [...$("campo-visao").children].find(x => x.getAttribute("aria-pressed") === "true").focus(); };
     return b;
   }));
 }
@@ -275,9 +308,14 @@ async function carregar() {
   const dados = await ler(`${E.base}trimestres/${$("periodo").value}.json`);
   const publicados = dados.meses.filter(m => m <= dados.ate_mes && E.indice.meses.includes(m));
   const meses = await Promise.all(publicados.map(m => ler(`${E.base}meses/${m}.json`)));
+  const invasao = await Promise.all((E.indice.invasao ?? []).filter(m => dados.meses.includes(m)).map(m => ler(`${E.base}invasao/${m}.json`)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
   E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
   if (!E.meses[E.mes]) E.mes = "";
+  E.invasao = Object.fromEntries(invasao.map(m => [m.mes, m]));
+  if (!E.invasao[E.mesInvasao]) E.mesInvasao = invasao.at(-1)?.mes ?? "";
+  $("aba-invasao").hidden = !invasao.length;          // sem pesquisa publicada, a aba não aparece
+  if (!invasao.length && E.aba === "invasao") E.aba = "gerencia";
   E.dados = dados;
   E.apurado = apurarTrimestre(dados, E.regras);
   E.pagina = 1;
@@ -313,12 +351,13 @@ async function iniciar() {
   await carregar();
 }
 
-ABAS.forEach((a, i) => {
+ABAS.forEach(a => {
   $(`aba-${a}`).onclick = () => E.apurado && abrir(a);
   $(`aba-${a}`).onkeydown = e => {
     const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
     if (!passo || !E.apurado) return;
-    const destino = ABAS[(i + passo + ABAS.length) % ABAS.length];
+    const visiveis = ABAS.filter(x => !$(`aba-${x}`).hidden);
+    const destino = visiveis[(visiveis.indexOf(a) + passo + visiveis.length) % visiveis.length];
     abrir(destino);
     $(`aba-${destino}`).focus();
   };

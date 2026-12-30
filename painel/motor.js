@@ -257,3 +257,29 @@ export function totalizarApuradas(id, dados, apuradas, regras) {
   const ids = new Set(apuradas.map(u => u.id));
   return comStatus({ ...totalizar(id, dados.filter(u => ids.has(u.id)), regras), lista: somarListas(apuradas) }, regras);
 }
+
+/**
+ * Combate à invasão de uma rota no mês: pesquisar o mínimo das geladeiras ativas (KO e Monster) e, das pesquisadas,
+ * ter o mínimo sem invasão. Não dá pontos e não entra no ranking do trimestre.
+ */
+function apurarRotaInvasao(u, regra) {
+  const { ativas = null, pesquisadas = null, sem_invasao: livres = null } = u;
+  const meta = temDado(ativas) ? Math.ceil(ativas * regra.pesquisada_pct / 100 - FOLGA) : null;
+  const pctPesquisa = pct(pesquisadas, ativas), pctLivre = pct(livres, pesquisadas);
+  const condicoes = {
+    pesquisa: temDado(pctPesquisa) ? atinge(pctPesquisa, regra.pesquisada_pct) : null,
+    invasao: temDado(pctLivre) ? atinge(pctLivre, regra.sem_invasao_pct) : null,
+  };
+  return { id: u.id, gerencia: u.gerencia ?? null, supervisao: u.supervisao ?? null, ativas, pesquisadas, sem_invasao: livres, meta,
+           dif: temDado(pesquisadas, meta) ? pesquisadas - meta : null,
+           invadidas: temDado(pesquisadas, livres) ? pesquisadas - livres : null,
+           pctPesquisa, pctLivre, condicoes, bateu: juntar(Object.values(condicoes)) };
+}
+
+export const apurarInvasao = (mes, regras) => mes.rotas.map(u => apurarRotaInvasao(u, regras.invasao));
+
+/** Total de um recorte do combate à invasão. Se falta o valor de uma rota, o total também fica sem dado. */
+export function totalizarInvasao(id, rotas, regras) {
+  const somar = c => (rotas.length && temDado(...rotas.map(u => u[c])) ? rotas.reduce((t, u) => t + u[c], 0) : null);
+  return apurarRotaInvasao({ id, ativas: somar("ativas"), pesquisadas: somar("pesquisadas"), sem_invasao: somar("sem_invasao") }, regras.invasao);
+}
