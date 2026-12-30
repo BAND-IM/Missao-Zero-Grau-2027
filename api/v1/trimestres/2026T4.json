@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-29T20:44:08-03:00",
+ "atualizado_em": "2026-12-30T04:54:32-03:00",
  "simulado": false,
  "comodato_validado": false,
  "trimestre": "2026T4",
@@ -12,23 +12,23 @@
  "empresa": {
   "instalacao": {
    "parque_inicial": null,
-   "instalacoes": 1975.0,
-   "retiradas": 2546.0,
-   "liquida": -571.0,
+   "instalacoes": 1978.0,
+   "retiradas": 2541.0,
+   "liquida": -563.0,
    "meta": null,
    "atingimento_pct": null
   },
   "cpi": {
-   "base_instalada": 32642.0,
-   "venda_zero": 2164.0,
+   "base_instalada": 32644.0,
+   "venda_zero": 2163.0,
    "perdidos": 744.0,
    "cpi_pct": null,
    "cpi_sac_pct": 91.09
   },
   "volume_refri": {
    "meta": 20205000.1,
-   "realizado": 18225686.44,
-   "atingimento_pct": 90.2
+   "realizado": 19416914.12,
+   "atingimento_pct": 96.09
   },
   "lista_foco": {
    "status": "pendente",
@@ -39,23 +39,23 @@
  "incentivo": {
   "instalacao": {
    "parque_inicial": null,
-   "instalacoes": 1938.0,
-   "retiradas": 2507.0,
-   "liquida": -569.0,
+   "instalacoes": 1941.0,
+   "retiradas": 2502.0,
+   "liquida": -561.0,
    "meta": null,
    "atingimento_pct": null
   },
   "cpi": {
-   "base_instalada": 32482.0,
-   "venda_zero": 2164.0,
+   "base_instalada": 32484.0,
+   "venda_zero": 2163.0,
    "perdidos": 744.0,
    "cpi_pct": null,
-   "cpi_sac_pct": 91.04
+   "cpi_sac_pct": 91.05
   },
   "volume_refri": {
    "meta": 12552000.1,
-   "realizado": 11492575.39,
-   "atingimento_pct": 91.55
+   "realizado": 11963217.33,
+   "atingimento_pct": 95.3
   },
   "lista_foco": {
    "status": "pendente",
@@ -84,8 +84,8 @@
    },
    "volume_refri": {
     "meta": 1078799.98,
-    "realizado": 900496.46,
-    "atingimento_pct": 83.47
+    "realizado": 922343.29,
+    "atingimento_pct": 85.49
    },
    "lista_foco": {
     "status": "pendente",
@@ -113,8 +113,8 @@
    },
    "volume_refri": {
     "meta": 1050999.98,
-    "realizado": 964769.46,
-    "atingimento_pct": 91.79
+    "realizado": 985539.86,
+    "atingimento_pct": 93.77
    },
    "lista_foco": {
     "status": "pendente",
@@ -142,8 +142,8 @@
    },
    "volume_refri": {
     "meta": 7653000.0,
-    "realizado": 6733111.05,
-    "atingimento_pct": 87.98
+    "realizado": 7453696.79,
+    "atingimento_pct": 97.39
    },
    "lista_foco": {
     "status": "pendente",
@@ -156,23 +156,23 @@
    "nome": "Dianópolis",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 47.0,
-    "retiradas": 74.0,
+    "instalacoes": 46.0,
+    "retiradas": 73.0,
     "liquida": -27.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 634.0,
+    "base_instalada": 633.0,
     "venda_zero": 25.0,
     "perdidos": 2.0,
     "cpi_pct": null,
-    "cpi_sac_pct": 95.74
+    "cpi_sac_pct": 95.73
    },
    "volume_refri": {
     "meta": 170999.98,
-    "realizado": 150201.59,
-    "atingimento_pct": 87.83
+    "realizado": 154790.53,
+    "atingimento_pct": 90.52
    },
    "lista_foco": {
     "status": "pendente",
@@ -200,8 +200,8 @@
    },
    "volume_refri": {
     "meta": 1585002.79,
-    "realizado": 1352510.92,
-    "atingimento_pct": 85.33
+    "realizado": 1397313.25,
+    "atingimento_pct": 88.15
    },
    "lista_foco": {
     "status": "pendente",
@@ -229,8 +229,8 @@
    },
    "volume_refri": {
     "meta": 1512999.99,
-    "realizado": 1408291.24,
-    "atingimento_pct": 93.07
+    "realizado": 1431536.74,
+    "atingimento_pct": 94.61
    },
    "lista_foco": {
     "status": "pendente",
@@ -258,8 +258,8 @@
    },
    "volume_refri": {
     "meta": 620997.43,
-    "realizado": 578763.34,
-    "atingimento_pct": 93.19
+    "realizado": 595622.49,
+    "atingimento_pct": 95.91
    },
    "lista_foco": {
     "status": "pendente",
@@ -287,8 +287,8 @@
    },
    "volume_refri": {
     "meta": 544999.98,
-    "realizado": 507986.16,
-    "atingimento_pct": 93.2
+    "realizado": 512782.85,
+    "atingimento_pct": 94.08
    },
    "lista_foco": {
     "status": "pendente",
@@ -316,8 +316,8 @@
    },
    "volume_refri": {
     "meta": 576619.0,
-    "realizado": 517871.09,
-    "atingimento_pct": 89.81
+    "realizado": 567658.5,
+    "atingimento_pct": 98.44
    },
    "lista_foco": {
     "status": "pendente",
@@ -345,8 +345,8 @@
    },
    "volume_refri": {
     "meta": 549580.99,
-    "realizado": 497341.22,
-    "atingimento_pct": 90.49
+    "realizado": 512346.13,
+    "atingimento_pct": 93.22
    },
    "lista_foco": {
     "status": "pendente",
@@ -374,8 +374,8 @@
    },
    "volume_refri": {
     "meta": 1647000.03,
-    "realizado": 1676575.0,
-    "atingimento_pct": 101.79
+    "realizado": 1713868.1,
+    "atingimento_pct": 104.06
    },
    "lista_foco": {
     "status": "pendente",
@@ -403,8 +403,8 @@
    },
    "volume_refri": {
     "meta": 402000.01,
-    "realizado": 375674.69,
-    "atingimento_pct": 93.45
+    "realizado": 381171.16,
+    "atingimento_pct": 94.81
    },
    "lista_foco": {
     "status": "pendente",
@@ -417,14 +417,14 @@
    "nome": "Rialma",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 88.0,
-    "retiradas": 130.0,
-    "liquida": -42.0,
+    "instalacoes": 90.0,
+    "retiradas": 128.0,
+    "liquida": -38.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1519.0,
+    "base_instalada": 1521.0,
     "venda_zero": 30.0,
     "perdidos": 4.0,
     "cpi_pct": null,
@@ -432,8 +432,8 @@
    },
    "volume_refri": {
     "meta": 775999.99,
-    "realizado": 755605.27,
-    "atingimento_pct": 97.37
+    "realizado": 762725.84,
+    "atingimento_pct": 98.28
    },
    "lista_foco": {
     "status": "pendente",
@@ -461,8 +461,8 @@
    },
    "volume_refri": {
     "meta": 1124999.94,
-    "realizado": 979514.97,
-    "atingimento_pct": 87.06
+    "realizado": 1185980.49,
+    "atingimento_pct": 105.42
    },
    "lista_foco": {
     "status": "pendente",
@@ -490,8 +490,8 @@
    },
    "volume_refri": {
     "meta": 496000.01,
-    "realizado": 421453.48,
-    "atingimento_pct": 84.97
+    "realizado": 433265.85,
+    "atingimento_pct": 87.35
    },
    "lista_foco": {
     "status": "pendente",
@@ -504,23 +504,23 @@
    "nome": "Uruaçu",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 97.0,
-    "retiradas": 131.0,
-    "liquida": -34.0,
+    "instalacoes": 99.0,
+    "retiradas": 129.0,
+    "liquida": -30.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1389.0,
-    "venda_zero": 36.0,
+    "base_instalada": 1390.0,
+    "venda_zero": 35.0,
     "perdidos": 7.0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.9
+    "cpi_sac_pct": 96.97
    },
    "volume_refri": {
     "meta": 415000.0,
-    "realizado": 405520.51,
-    "atingimento_pct": 97.71
+    "realizado": 406272.25,
+    "atingimento_pct": 97.89
    },
    "lista_foco": {
     "status": "pendente",
@@ -553,8 +553,8 @@
    },
    "volume_refri": {
     "meta": 1078799.98,
-    "realizado": 900496.46,
-    "atingimento_pct": 83.47
+    "realizado": 922343.29,
+    "atingimento_pct": 85.49
    },
    "lista_foco": {
     "status": "pendente",
@@ -585,8 +585,8 @@
    },
    "volume_refri": {
     "meta": 1050999.98,
-    "realizado": 964769.46,
-    "atingimento_pct": 91.79
+    "realizado": 985539.86,
+    "atingimento_pct": 93.77
    },
    "lista_foco": {
     "status": "pendente",
@@ -617,8 +617,8 @@
    },
    "volume_refri": {
     "meta": 1585002.79,
-    "realizado": 1352510.92,
-    "atingimento_pct": 85.33
+    "realizado": 1397313.25,
+    "atingimento_pct": 88.15
    },
    "lista_foco": {
     "status": "pendente",
@@ -649,8 +649,8 @@
    },
    "volume_refri": {
     "meta": 1512999.99,
-    "realizado": 1408291.24,
-    "atingimento_pct": 93.07
+    "realizado": 1431536.74,
+    "atingimento_pct": 94.61
    },
    "lista_foco": {
     "status": "pendente",
@@ -681,8 +681,8 @@
    },
    "volume_refri": {
     "meta": 620997.43,
-    "realizado": 578763.34,
-    "atingimento_pct": 93.19
+    "realizado": 595622.49,
+    "atingimento_pct": 95.91
    },
    "lista_foco": {
     "status": "pendente",
@@ -713,8 +713,8 @@
    },
    "volume_refri": {
     "meta": 1124999.94,
-    "realizado": 979514.97,
-    "atingimento_pct": 87.06
+    "realizado": 1185980.49,
+    "atingimento_pct": 105.42
    },
    "lista_foco": {
     "status": "pendente",
@@ -745,8 +745,8 @@
    },
    "volume_refri": {
     "meta": 496000.01,
-    "realizado": 421453.48,
-    "atingimento_pct": 84.97
+    "realizado": 433265.85,
+    "atingimento_pct": 87.35
    },
    "lista_foco": {
     "status": "pendente",
@@ -778,8 +778,8 @@
    },
    "volume_refri": {
     "meta": 946999.99,
-    "realizado": 883660.84,
-    "atingimento_pct": 93.31
+    "realizado": 893954.01,
+    "atingimento_pct": 94.39
    },
    "lista_foco": {
     "status": "pendente",
@@ -796,23 +796,23 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 185.0,
-    "retiradas": 261.0,
-    "liquida": -76.0,
+    "instalacoes": 189.0,
+    "retiradas": 257.0,
+    "liquida": -68.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 2908.0,
-    "venda_zero": 66.0,
+    "base_instalada": 2911.0,
+    "venda_zero": 65.0,
     "perdidos": 11.0,
     "cpi_pct": null,
-    "cpi_sac_pct": 97.35
+    "cpi_sac_pct": 97.38
    },
    "volume_refri": {
     "meta": 1190999.99,
-    "realizado": 1161125.78,
-    "atingimento_pct": 97.49
+    "realizado": 1168998.09,
+    "atingimento_pct": 98.15
    },
    "lista_foco": {
     "status": "pendente",
@@ -844,8 +844,8 @@
    },
    "volume_refri": {
     "meta": 1126199.99,
-    "realizado": 1015212.31,
-    "atingimento_pct": 90.14
+    "realizado": 1080004.63,
+    "atingimento_pct": 95.89
    },
    "lista_foco": {
     "status": "pendente",
@@ -862,14 +862,14 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 178.0,
-    "retiradas": 183.0,
+    "instalacoes": 177.0,
+    "retiradas": 182.0,
     "liquida": -5.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 3530.0,
+    "base_instalada": 3529.0,
     "venda_zero": 89.0,
     "perdidos": 72.0,
     "cpi_pct": null,
@@ -877,8 +877,8 @@
    },
    "volume_refri": {
     "meta": 1818000.01,
-    "realizado": 1826776.59,
-    "atingimento_pct": 100.48
+    "realizado": 1868658.64,
+    "atingimento_pct": 102.78
    },
    "lista_foco": {
     "status": "pendente",
@@ -909,8 +909,8 @@
    },
    "volume_refri": {
     "meta": 470423.9,
-    "realizado": 402979.16,
-    "atingimento_pct": 85.66
+    "realizado": 408557.03,
+    "atingimento_pct": 86.84
    },
    "lista_foco": {
     "status": "pendente",
@@ -938,8 +938,8 @@
    },
    "volume_refri": {
     "meta": 223717.92,
-    "realizado": 192897.11,
-    "atingimento_pct": 86.22
+    "realizado": 196935.07,
+    "atingimento_pct": 88.02
    },
    "lista_foco": {
     "status": "pendente",
@@ -967,8 +967,8 @@
    },
    "volume_refri": {
     "meta": 267856.05,
-    "realizado": 228225.33,
-    "atingimento_pct": 85.2
+    "realizado": 237150.95,
+    "atingimento_pct": 88.53
    },
    "lista_foco": {
     "status": "pendente",
@@ -996,8 +996,8 @@
    },
    "volume_refri": {
     "meta": 282799.26,
-    "realizado": 269768.11,
-    "atingimento_pct": 95.39
+    "realizado": 276170.11,
+    "atingimento_pct": 97.65
    },
    "lista_foco": {
     "status": "pendente",
@@ -1025,8 +1025,8 @@
    },
    "volume_refri": {
     "meta": 191686.82,
-    "realizado": 169891.34,
-    "atingimento_pct": 88.62
+    "realizado": 172712.34,
+    "atingimento_pct": 90.1
    },
    "lista_foco": {
     "status": "pendente",
@@ -1039,14 +1039,14 @@
    "gerencia": "DI",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 47.0,
-    "retiradas": 74.0,
+    "instalacoes": 46.0,
+    "retiradas": 73.0,
     "liquida": -27.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 634.0,
+    "base_instalada": 633.0,
     "venda_zero": 25.0,
     "perdidos": 0,
     "cpi_pct": null,
@@ -1054,8 +1054,8 @@
    },
    "volume_refri": {
     "meta": 170999.98,
-    "realizado": 150201.59,
-    "atingimento_pct": 87.83
+    "realizado": 154790.53,
+    "atingimento_pct": 90.52
    },
    "lista_foco": {
     "status": "pendente",
@@ -1083,8 +1083,8 @@
    },
    "volume_refri": {
     "meta": 492934.44,
-    "realizado": 420728.5,
-    "atingimento_pct": 85.35
+    "realizado": 442711.19,
+    "atingimento_pct": 89.81
    },
    "lista_foco": {
     "status": "pendente",
@@ -1112,8 +1112,8 @@
    },
    "volume_refri": {
     "meta": 276299.26,
-    "realizado": 229161.12,
-    "atingimento_pct": 82.93
+    "realizado": 236297.63,
+    "atingimento_pct": 85.52
    },
    "lista_foco": {
     "status": "pendente",
@@ -1141,8 +1141,8 @@
    },
    "volume_refri": {
     "meta": 185492.09,
-    "realizado": 172844.13,
-    "atingimento_pct": 93.18
+    "realizado": 176441.18,
+    "atingimento_pct": 95.12
    },
    "lista_foco": {
     "status": "pendente",
@@ -1170,8 +1170,8 @@
    },
    "volume_refri": {
     "meta": 291969.24,
-    "realizado": 273025.81,
-    "atingimento_pct": 93.51
+    "realizado": 277894.85,
+    "atingimento_pct": 95.17
    },
    "lista_foco": {
     "status": "pendente",
@@ -1199,8 +1199,8 @@
    },
    "volume_refri": {
     "meta": 148846.85,
-    "realizado": 130922.01,
-    "atingimento_pct": 87.95
+    "realizado": 134481.53,
+    "atingimento_pct": 90.34
    },
    "lista_foco": {
     "status": "pendente",
@@ -1228,8 +1228,8 @@
    },
    "volume_refri": {
     "meta": 223723.7,
-    "realizado": 211643.14,
-    "atingimento_pct": 94.6
+    "realizado": 217636.82,
+    "atingimento_pct": 97.27
    },
    "lista_foco": {
     "status": "pendente",
@@ -1257,8 +1257,8 @@
    },
    "volume_refri": {
     "meta": 329201.48,
-    "realizado": 316356.47,
-    "atingimento_pct": 96.09
+    "realizado": 320393.44,
+    "atingimento_pct": 97.32
    },
    "lista_foco": {
     "status": "pendente",
@@ -1286,8 +1286,8 @@
    },
    "volume_refri": {
     "meta": 215798.5,
-    "realizado": 191629.68,
-    "atingimento_pct": 88.8
+    "realizado": 192389.41,
+    "atingimento_pct": 89.15
    },
    "lista_foco": {
     "status": "pendente",
@@ -1315,8 +1315,8 @@
    },
    "volume_refri": {
     "meta": 275331.78,
-    "realizado": 243344.98,
-    "atingimento_pct": 88.38
+    "realizado": 247438.23,
+    "atingimento_pct": 89.86
    },
    "lista_foco": {
     "status": "pendente",
@@ -1344,8 +1344,8 @@
    },
    "volume_refri": {
     "meta": 206780.33,
-    "realizado": 176335.55,
-    "atingimento_pct": 85.27
+    "realizado": 187111.34,
+    "atingimento_pct": 90.48
    },
    "lista_foco": {
     "status": "pendente",
@@ -1373,8 +1373,8 @@
    },
    "volume_refri": {
     "meta": 196653.49,
-    "realizado": 155611.88,
-    "atingimento_pct": 79.13
+    "realizado": 161638.35,
+    "atingimento_pct": 82.19
    },
    "lista_foco": {
     "status": "pendente",
@@ -1402,8 +1402,8 @@
    },
    "volume_refri": {
     "meta": 345589.5,
-    "realizado": 341729.34,
-    "atingimento_pct": 98.88
+    "realizado": 347326.34,
+    "atingimento_pct": 100.5
    },
    "lista_foco": {
     "status": "pendente",
@@ -1431,8 +1431,8 @@
    },
    "volume_refri": {
     "meta": 500761.57,
-    "realizado": 459781.37,
-    "atingimento_pct": 91.81
+    "realizado": 481386.55,
+    "atingimento_pct": 96.13
    },
    "lista_foco": {
     "status": "pendente",
@@ -1460,8 +1460,8 @@
    },
    "volume_refri": {
     "meta": 381847.28,
-    "realizado": 368683.9,
-    "atingimento_pct": 96.55
+    "realizado": 376769.81,
+    "atingimento_pct": 98.67
    },
    "lista_foco": {
     "status": "pendente",
@@ -1489,8 +1489,8 @@
    },
    "volume_refri": {
     "meta": 332067.37,
-    "realizado": 329286.42,
-    "atingimento_pct": 99.16
+    "realizado": 329014.38,
+    "atingimento_pct": 99.08
    },
    "lista_foco": {
     "status": "pendente",
@@ -1518,8 +1518,8 @@
    },
    "volume_refri": {
     "meta": 402000.01,
-    "realizado": 375674.69,
-    "atingimento_pct": 93.45
+    "realizado": 381171.16,
+    "atingimento_pct": 94.81
    },
    "lista_foco": {
     "status": "pendente",
@@ -1547,8 +1547,8 @@
    },
    "volume_refri": {
     "meta": 235967.01,
-    "realizado": 212105.78,
-    "atingimento_pct": 89.88
+    "realizado": 214863.01,
+    "atingimento_pct": 91.05
    },
    "lista_foco": {
     "status": "pendente",
@@ -1561,14 +1561,14 @@
    "gerencia": "RI",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 51.0,
-    "retiradas": 52.0,
-    "liquida": -1.0,
+    "instalacoes": 53.0,
+    "retiradas": 50.0,
+    "liquida": 3.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 818.0,
+    "base_instalada": 820.0,
     "venda_zero": 6.0,
     "perdidos": 0,
     "cpi_pct": null,
@@ -1576,8 +1576,8 @@
    },
    "volume_refri": {
     "meta": 377656.66,
-    "realizado": 347435.01,
-    "atingimento_pct": 91.99
+    "realizado": 347495.45,
+    "atingimento_pct": 92.01
    },
    "lista_foco": {
     "status": "pendente",
@@ -1605,8 +1605,8 @@
    },
    "volume_refri": {
     "meta": 417910.32,
-    "realizado": 370119.52,
-    "atingimento_pct": 88.56
+    "realizado": 375127.83,
+    "atingimento_pct": 89.76
    },
    "lista_foco": {
     "status": "pendente",
@@ -1634,8 +1634,8 @@
    },
    "volume_refri": {
     "meta": 247642.92,
-    "realizado": 208574.73,
-    "atingimento_pct": 84.22
+    "realizado": 213091.06,
+    "atingimento_pct": 86.04
    },
    "lista_foco": {
     "status": "pendente",
@@ -1663,8 +1663,8 @@
    },
    "volume_refri": {
     "meta": 267380.96,
-    "realizado": 228715.67,
-    "atingimento_pct": 85.53
+    "realizado": 236223.8,
+    "atingimento_pct": 88.34
    },
    "lista_foco": {
     "status": "pendente",
@@ -1692,8 +1692,8 @@
    },
    "volume_refri": {
     "meta": 228619.05,
-    "realizado": 192737.82,
-    "atingimento_pct": 84.3
+    "realizado": 197042.05,
+    "atingimento_pct": 86.18
    },
    "lista_foco": {
     "status": "pendente",
@@ -1721,8 +1721,8 @@
    },
    "volume_refri": {
     "meta": 222904.21,
-    "realizado": 219644.49,
-    "atingimento_pct": 98.53
+    "realizado": 220353.7,
+    "atingimento_pct": 98.85
    },
    "lista_foco": {
     "status": "pendente",
@@ -1735,23 +1735,23 @@
    "gerencia": "UR",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 52.0,
-    "retiradas": 37.0,
-    "liquida": 15.0,
+    "instalacoes": 54.0,
+    "retiradas": 35.0,
+    "liquida": 19.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 713.0,
-    "venda_zero": 24.0,
+    "base_instalada": 714.0,
+    "venda_zero": 23.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.63
+    "cpi_sac_pct": 96.77
    },
    "volume_refri": {
     "meta": 192095.79,
-    "realizado": 185876.02,
-    "atingimento_pct": 96.76
+    "realizado": 185918.55,
+    "atingimento_pct": 96.78
    },
    "lista_foco": {
     "status": "pendente",
