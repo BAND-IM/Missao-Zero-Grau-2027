@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<title>Enviar pesquisa · Combate à invasão</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="envio.css">
+</head>
+<body class="envio">
+<header>
+  <div>
+    <h1>Enviar pesquisa: Combate à invasão</h1>
+    <p>A planilha é lida neste computador. Só os totais por rota são enviados.</p>
+  </div>
+  <a href="index.html">Voltar ao painel</a>
+</header>
+<main>
+  <section class="quadro">
+    <h2>1. Planilha do mês</h2>
+    <p>Envie sempre o mês inteiro até hoje, porque cada envio substitui o anterior. <a href="modelo-pesquisa-invasao.xlsx" download>Baixar o modelo</a></p>
+    <label class="arquivo">Arquivo .xlsx <input type="file" id="arquivo" accept=".xlsx"></label>
+    <p id="mensagem" role="status"></p>
+  </section>
+  <section class="quadro" id="previa" hidden>
+    <div class="titulo"><h2>2. Conferência</h2><label>Mês <select id="mes"></select></label></div>
+    <dl id="totais"></dl>
+    <ul id="avisos"></ul>
+    <div id="tabela"></div>
+    <div id="paginas"><span id="contagem"></span><div id="botoes"></div></div>
+  </section>
+  <section class="quadro" id="publicar" hidden>
+    <h2>3. Publicar no painel</h2>
+    <form id="formulario">
+      <label class="marcar"><input type="checkbox" id="encerrar"> Encerrar o mês: este é o resultado final</label>
+      <label>Chave de envio <input type="password" id="chave" autocomplete="current-password" required></label>
+      <button type="submit" id="enviar">Publicar totais</button>
+    </form>
+    <p id="resultado" role="status"></p>
+  </section>
+</main>
+<script type="module" src="envio.js"></script>
+</body>
+</html>

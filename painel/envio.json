@@ -1,0 +1,15 @@
+{
+  "tipos_contados": ["KO"],
+  "colunas": {
+    "data": ["Data da pesquisa", "data_pesquisa"],
+    "rota": ["Rota", "rota_vendedor"],
+    "geladeira": ["Geladeira", "Código da geladeira", "Equipamento"],
+    "tipo": ["Tipo"],
+    "invadida": ["Invadida"]
+  },
+  "valores": {
+    "tipo": { "KO": ["KO", "Coca-Cola", "KO Refri", "KO Still"], "Monster": ["Monster"] },
+    "invadida": { "sim": ["Sim", "S"], "nao": ["Não", "N"] }
+  },
+  "destino": { "repositorio": "BAND-IM/Missao-Zero-Grau-2027", "fluxo": "enviar-invasao.yml", "ramo": "main" }
+}

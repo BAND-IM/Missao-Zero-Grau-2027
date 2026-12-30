@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apurar, apurarMes, apurarInvasao, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, totalizarInvasao, truncar } from "../motor.js";
+import { apurar, apurarMes, apurarInvasao, apurarTrimestre, classificar, juntarInvasao, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, totalizarInvasao, truncar } from "../motor.js";
 
 const ler = caminho => readFileSync(new URL(caminho, import.meta.url), "utf8");
 const REGRAS = JSON.parse(ler("../regras.json"));
@@ -231,9 +231,16 @@ test("combate à invasão: os dois mínimos, nos dois lados do limite", () => {
   assert.equal(totalizarInvasao("T", [o(100, 80, 72), o(null, 1, 1)], REGRAS).ativas, null);
 });
 
+test("combate à invasão: junta a pesquisa com a base do mês, e rota sem pesquisa tem zero", () => {
+  const mes = { rotas: ["A", "B"].map(id => ({ id, gerencia: "AN", supervisao: "AN.1", cpi: { base_instalada: 100 } })) };
+  const [a, b] = apurarInvasao(juntarInvasao({ mes: "202701", rotas: { A: [80, 72], Z: [5, 5] } }, mes), REGRAS);
+  assert.deepEqual([a.ativas, a.pesquisadas, a.bateu], [100, 80, true]);
+  assert.deepEqual([b.ativas, b.pesquisadas, b.pctPesquisa, b.bateu], [100, 0, 0, false]);
+});
+
 test("a tela não tem número de regra nem cálculo próprio", () => {
   const numeros = [...REGRAS.instalacao.faixas.flatMap(f => [f.de_pct, f.pontos]), REGRAS.gatilhos.volume_pct, REGRAS.gatilhos.cpi_pct, REGRAS.invasao.pesquisada_pct, REGRAS.invasao.sem_invasao_pct, 190];
-  const tela = ler("../tela.js"), html = ler("../index.html").replace(/<head>[\s\S]*?<\/head>/, "");
+  const tela = ler("../tela.js") + ler("../envio.js"), html = ler("../index.html").replace(/<head>[\s\S]*?<\/head>/, "");
   for (const n of new Set(numeros)) {
     assert.doesNotMatch(tela, new RegExp(`(?<![\\w.#-])${n}(?![\\w])`), `${n} escrito em tela.js`);
     assert.doesNotMatch(html, new RegExp(`(?<![\\w.#-])${n}(?![\\w])`), `${n} escrito em index.html`);

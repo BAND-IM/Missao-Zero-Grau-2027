@@ -66,6 +66,10 @@ Regras de leitura:
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.
 
+## Combate à invasão
+
+`invasao/index.json` lista os meses com pesquisa: `{"meses": ["202701"]}`. Cada `invasao/{AAAAMM}.json` tem `ate` (data da última pesquisa), `encerrado` e `rotas`, no formato `{"A11": [50, 47]}`: geladeiras pesquisadas e, dessas, as sem invasão. Rota ausente tem zero pesquisadas. As ativas vêm de `cpi.base_instalada` da rota em `meses/{AAAAMM}.json`.
+
 ## Regras para calcular no front
 
 Da apresentação do incentivo, por trimestre:

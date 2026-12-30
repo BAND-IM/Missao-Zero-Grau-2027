@@ -276,6 +276,15 @@ function apurarRotaInvasao(u, regra) {
            pctPesquisa, pctLivre, condicoes, bateu: juntar(Object.values(condicoes)) };
 }
 
+/**
+ * Junta os totais da pesquisa com a base do mês. A planilha traz o mês inteiro: rota ausente tem zero pesquisadas.
+ * As ativas são a base instalada da API, a mesma do CPI.
+ */
+export const juntarInvasao = (envio, mes) => ({ ...envio, rotas: mes.rotas.map(r => {
+  const [pesquisadas, sem_invasao] = envio.rotas[r.id] ?? [0, 0];
+  return { id: r.id, gerencia: r.gerencia, supervisao: r.supervisao, ativas: r.cpi.base_instalada, pesquisadas, sem_invasao };
+}) });
+
 export const apurarInvasao = (mes, regras) => mes.rotas.map(u => apurarRotaInvasao(u, regras.invasao));
 
 /** Total de um recorte do combate à invasão. Se falta o valor de uma rota, o total também fica sem dado. */

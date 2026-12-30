@@ -3,11 +3,13 @@ import threading
 import unittest
 import urllib.error
 import urllib.request
+from datetime import date
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gerar
+import receber_invasao
 import servidor
 from missao import regras as R
 from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
@@ -168,6 +170,33 @@ class Servidor(unittest.TestCase):
             (raiz / "v1" / "index.json").unlink()
             (raiz / "v1").rmdir()
             raiz.rmdir()
+
+
+class EnvioDaInvasao(unittest.TestCase):
+    BASE = {"rotas": [{"id": "A11"}, {"id": "233"}]}
+
+    def conferir(self, mes="202701", anterior=None, hoje=date(2027, 1, 20), base=BASE, **mudancas):
+        dados = {"ate": "2027-01-15", "encerrado": False, "rotas": {"A11": [50, 47]}, **mudancas}
+        return receber_invasao.conferir(mes, dados, base, anterior, hoje)
+
+    def test_envio_correto(self):
+        self.assertEqual(self.conferir(), {"mes": "202701", "ate": "2027-01-15", "encerrado": False, "rotas": {"A11": [50, 47]}})
+
+    def test_recusa_o_que_nao_confere(self):
+        for caso in ({"mes": "202612"}, {"mes": "../index"}, {"base": None}, {"ate": "2027-02-01"}, {"ate": "2027-01-21"}, {"ate": None},
+                     {"rotas": {}}, {"rotas": {"Z99": [1, 1]}}, {"rotas": {"A11": [5, 6]}}, {"rotas": {"A11": [5, -1]}},
+                     {"rotas": {"A11": [5.5, 1]}}, {"rotas": {"A11": [True, True]}}, {"rotas": {"A11": [5]}}, {"encerrado": "sim"}, {"cliente": 1}):
+            with self.subTest(caso), self.assertRaises(receber_invasao.EnvioInvalido):
+                self.conferir(**caso)
+
+    def test_encerramento(self):
+        with self.assertRaises(receber_invasao.EnvioInvalido):
+            self.conferir(encerrado=True)                                       # o mês ainda não terminou
+        depois = date(2027, 2, 2)
+        self.assertTrue(self.conferir(encerrado=True, hoje=depois)["encerrado"])
+        with self.assertRaises(receber_invasao.EnvioInvalido):
+            self.conferir(anterior={"encerrado": True}, hoje=depois)            # não reabre sem querer
+        self.assertTrue(self.conferir(anterior={"encerrado": True}, encerrado=True, hoje=depois)["encerrado"])
 
 
 if __name__ == "__main__":

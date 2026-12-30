@@ -37,6 +37,25 @@ A fórmula do CPI é a da apresentação (`"cpi_formula": "apresentacao"`), com 
 
 Testes do motor: `node --test painel/testes/*.test.mjs` (Node 22).
 
+## Combate à invasão
+
+A pesquisa entra por `painel/envio.html` (no painel: Regras > Administração). O modelo da planilha está na mesma tela.
+
+1. O navegador lê o `.xlsx`, conta cada geladeira uma vez no mês (vale a pesquisa mais recente) e mostra a conferência. A planilha não sai do computador.
+2. **Publicar totais** envia só `rota: [pesquisadas, sem invasão]` ao fluxo **Receber pesquisa de invasão** (`.github/workflows/enviar-invasao.yml`).
+3. O fluxo confere tudo de novo (`backend/receber_invasao.py`), grava em `api/v1/invasao/` e republica o painel.
+
+Cada envio traz o mês inteiro e substitui o anterior. Mês encerrado só muda com outro envio também marcado como encerrado.
+
+**Chave de envio:** token *fine-grained* do GitHub, só deste repositório, com a permissão **Actions: Read and write** e validade definida. Não grave a chave no repositório.
+
+| Mudou | Arquivo |
+|---|---|
+| Nome das colunas, valores aceitos, tipos de geladeira que contam | `painel/envio.json` |
+| Percentuais mínimos | `painel/regras.json` |
+
+As ativas são a base instalada da API, que hoje só tem geladeiras KO.
+
 ## Atualização automática
 
 O GitHub Actions (`.github/workflows/atualizar-dados.yml`) lê o Datasphere todos os dias, das 7h às 19h de 2 em 2 horas e às 22h, e grava `api/` e `dados/`. Para rodar na hora: aba **Actions > Atualizar dados > Run workflow**.

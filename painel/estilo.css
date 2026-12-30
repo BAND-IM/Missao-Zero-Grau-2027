@@ -144,6 +144,7 @@ td.negativo { color: var(--rosa); }
 .regras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px 40px; }
 .regras h2 { font: 400 20px/1.2 var(--titulo); margin: 6px 0; }
 .regras h2 small { font: 500 14px Barlow, Arial, sans-serif; color: var(--cinza); margin-left: 8px; }
+.regras a { color: var(--gelo); font-weight: 700; }
 .regras td { white-space: normal; height: 28px; }
 .regras ul { list-style: none; }
 .regras li { padding: 5px 0; border-top: 1px solid var(--linha); }

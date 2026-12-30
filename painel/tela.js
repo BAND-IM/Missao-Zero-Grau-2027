@@ -1,5 +1,5 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarMes, apurarInvasao, apurarTrimestre, maximoPontos, paraExibir, pct, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
+import { apurarMes, apurarInvasao, apurarTrimestre, juntarInvasao, maximoPontos, paraExibir, pct, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
@@ -240,7 +240,9 @@ const TELAS = {
         linhas([["Desempate", "CPI, depois % de volume"]])),
       el("div", {},
         el("h2", {}, "Regras e dados pendentes", el("small", {}, `versão ${r.versao}, ${r.data}`)),
-        el("ul", {}, ...r.pendencias.map(p => el("li", {}, el("b", {}, p.titulo + ": "), el("span", {}, p.texto))))));
+        el("ul", {}, ...r.pendencias.map(p => el("li", {}, el("b", {}, p.titulo + ": "), el("span", {}, p.texto)))),
+        el("h2", {}, "Administração"),
+        el("p", {}, el("a", { href: "envio.html" }, "Enviar pesquisa do Combate à invasão"))));
   },
 };
 
@@ -308,7 +310,9 @@ async function carregar() {
   const dados = await ler(`${E.base}trimestres/${$("periodo").value}.json`);
   const publicados = dados.meses.filter(m => m <= dados.ate_mes && E.indice.meses.includes(m));
   const meses = await Promise.all(publicados.map(m => ler(`${E.base}meses/${m}.json`)));
-  const invasao = await Promise.all((E.indice.invasao ?? []).filter(m => dados.meses.includes(m)).map(m => ler(`${E.base}invasao/${m}.json`)));
+  // Índice próprio, porque a pesquisa chega por outro caminho. Só entra mês que já tem a base de geladeiras.
+  const { meses: comPesquisa } = await ler(`${E.base}invasao/index.json`);
+  const invasao = await Promise.all(meses.filter(m => comPesquisa.includes(m.mes)).map(async m => juntarInvasao(await ler(`${E.base}invasao/${m.mes}.json`), m)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
   E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
   if (!E.meses[E.mes]) E.mes = "";
