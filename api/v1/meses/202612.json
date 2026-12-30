@@ -1,59 +1,63 @@
 {
- "atualizado_em": "2026-12-30T04:54:32-03:00",
+ "atualizado_em": "2026-12-30T11:53:36-03:00",
  "simulado": false,
  "comodato_validado": false,
  "mes": "202612",
  "empresa": {
   "instalacao": {
    "parque_inicial": null,
-   "instalacoes": 608.0,
-   "retiradas": 647.0,
-   "liquida": -39.0,
+   "instalacoes": 627.0,
+   "retiradas": 680.0,
+   "liquida": -53.0,
    "meta": 315.64,
-   "atingimento_pct": -12.35
+   "atingimento_pct": -16.79
   },
   "cpi": {
-   "base_instalada": 32644.0,
-   "venda_zero": 2163.0,
+   "base_instalada": 32631.0,
+   "venda_zero": 1931.0,
    "perdidos": 744.0,
-   "cpi_pct": 89.16,
-   "cpi_sac_pct": 91.09
+   "cpi_pct": 90.07,
+   "cpi_sac_pct": 91.8
   },
   "volume_refri": {
    "meta": 7189999.97,
-   "realizado": 6339753.41,
+   "realizado": 6339880.22,
    "atingimento_pct": 88.17
   },
   "lista_foco": {
    "status": "pendente",
+   "ativacoes": null,
    "ativacoes_foco": null,
+   "maximo_foco": null,
    "percentual": null
   }
  },
  "incentivo": {
   "instalacao": {
    "parque_inicial": null,
-   "instalacoes": 594.0,
-   "retiradas": 640.0,
-   "liquida": -46.0,
+   "instalacoes": 614.0,
+   "retiradas": 671.0,
+   "liquida": -57.0,
    "meta": 313.64,
-   "atingimento_pct": -14.66
+   "atingimento_pct": -18.17
   },
   "cpi": {
-   "base_instalada": 32484.0,
-   "venda_zero": 2163.0,
+   "base_instalada": 32473.0,
+   "venda_zero": 1931.0,
    "perdidos": 744.0,
-   "cpi_pct": 89.11,
-   "cpi_sac_pct": 91.05
+   "cpi_pct": 90.02,
+   "cpi_sac_pct": 91.76
   },
   "volume_refri": {
    "meta": 4479999.97,
-   "realizado": 3946018.43,
+   "realizado": 3946145.23,
    "atingimento_pct": 88.08
   },
   "lista_foco": {
    "status": "pendente",
+   "ativacoes": null,
    "ativacoes_foco": null,
+   "maximo_foco": null,
    "percentual": null
   }
  },
@@ -63,18 +67,18 @@
    "nome": "Anápolis",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 54.0,
-    "retiradas": 56.0,
-    "liquida": -2.0,
+    "instalacoes": 56.0,
+    "retiradas": 60.0,
+    "liquida": -4.0,
     "meta": 27.98,
-    "atingimento_pct": -7.14
+    "atingimento_pct": -14.29
    },
    "cpi": {
-    "base_instalada": 3053.0,
-    "venda_zero": 124.0,
+    "base_instalada": 3051.0,
+    "venda_zero": 92.0,
     "perdidos": 16.0,
-    "cpi_pct": 94.96,
-    "cpi_sac_pct": 95.41
+    "cpi_pct": 96.01,
+    "cpi_sac_pct": 96.46
    },
    "volume_refri": {
     "meta": 371999.97,
@@ -83,7 +87,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -93,17 +99,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 61.0,
-    "retiradas": 87.0,
-    "liquida": -26.0,
+    "retiradas": 95.0,
+    "liquida": -34.0,
     "meta": 41.21,
-    "atingimento_pct": -63.09
+    "atingimento_pct": -82.5
    },
    "cpi": {
-    "base_instalada": 3779.0,
-    "venda_zero": 274.0,
+    "base_instalada": 3770.0,
+    "venda_zero": 239.0,
     "perdidos": 173.0,
-    "cpi_pct": 84.47,
-    "cpi_sac_pct": 88.17
+    "cpi_pct": 85.92,
+    "cpi_sac_pct": 89.07
    },
    "volume_refri": {
     "meta": 365000.01,
@@ -112,7 +118,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -121,14 +129,14 @@
    "nome": "Atacados",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 14.0,
-    "retiradas": 7.0,
-    "liquida": 7.0,
+    "instalacoes": 13.0,
+    "retiradas": 9.0,
+    "liquida": 4.0,
     "meta": 2.0,
-    "atingimento_pct": 350.0
+    "atingimento_pct": 200.0
    },
    "cpi": {
-    "base_instalada": 160.0,
+    "base_instalada": 158.0,
     "venda_zero": 0,
     "perdidos": 0,
     "cpi_pct": 100.0,
@@ -141,7 +149,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -158,10 +168,10 @@
    },
    "cpi": {
     "base_instalada": 633.0,
-    "venda_zero": 25.0,
+    "venda_zero": 17.0,
     "perdidos": 2.0,
-    "cpi_pct": 95.49,
-    "cpi_sac_pct": 95.73
+    "cpi_pct": 96.74,
+    "cpi_sac_pct": 96.99
    },
    "volume_refri": {
     "meta": 59999.99,
@@ -170,7 +180,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -179,18 +191,18 @@
    "nome": "Goiânia 01",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 110.0,
-    "retiradas": 103.0,
-    "liquida": 7.0,
+    "instalacoes": 113.0,
+    "retiradas": 112.0,
+    "liquida": 1.0,
     "meta": 22.58,
-    "atingimento_pct": 30.99
+    "atingimento_pct": 4.42
    },
    "cpi": {
-    "base_instalada": 3884.0,
-    "venda_zero": 349.0,
+    "base_instalada": 3879.0,
+    "venda_zero": 330.0,
     "perdidos": 122.0,
-    "cpi_pct": 85.28,
-    "cpi_sac_pct": 87.87
+    "cpi_pct": 86.15,
+    "cpi_sac_pct": 88.34
    },
    "volume_refri": {
     "meta": 600000.0,
@@ -199,7 +211,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -208,18 +222,18 @@
    "nome": "Goiânia 02",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 37.0,
+    "instalacoes": 43.0,
     "retiradas": 87.0,
-    "liquida": -50.0,
+    "liquida": -44.0,
     "meta": 24.25,
-    "atingimento_pct": -206.14
+    "atingimento_pct": -181.4
    },
    "cpi": {
-    "base_instalada": 3465.0,
-    "venda_zero": 455.0,
+    "base_instalada": 3471.0,
+    "venda_zero": 428.0,
     "perdidos": 141.0,
-    "cpi_pct": 79.69,
-    "cpi_sac_pct": 82.79
+    "cpi_pct": 81.2,
+    "cpi_sac_pct": 83.6
    },
    "volume_refri": {
     "meta": 559999.98,
@@ -228,7 +242,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -237,18 +253,18 @@
    "nome": "Goiânia 03",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 37.0,
-    "retiradas": 70.0,
-    "liquida": -33.0,
+    "instalacoes": 41.0,
+    "retiradas": 78.0,
+    "liquida": -37.0,
     "meta": 24.03,
-    "atingimento_pct": -137.34
+    "atingimento_pct": -153.99
    },
    "cpi": {
-    "base_instalada": 3097.0,
-    "venda_zero": 303.0,
+    "base_instalada": 3093.0,
+    "venda_zero": 251.0,
     "perdidos": 96.0,
-    "cpi_pct": 84.61,
-    "cpi_sac_pct": 87.11
+    "cpi_pct": 86.61,
+    "cpi_sac_pct": 88.78
    },
    "volume_refri": {
     "meta": 215000.0,
@@ -257,7 +273,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -267,17 +285,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 27.0,
-    "retiradas": 26.0,
-    "liquida": 1.0,
+    "retiradas": 28.0,
+    "liquida": -1.0,
     "meta": 20.45,
-    "atingimento_pct": 4.88
+    "atingimento_pct": -4.88
    },
    "cpi": {
-    "base_instalada": 1529.0,
-    "venda_zero": 88.0,
+    "base_instalada": 1527.0,
+    "venda_zero": 82.0,
     "perdidos": 15.0,
-    "cpi_pct": 92.45,
-    "cpi_sac_pct": 93.26
+    "cpi_pct": 92.89,
+    "cpi_sac_pct": 93.64
    },
    "volume_refri": {
     "meta": 185000.0,
@@ -286,7 +304,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -303,10 +323,10 @@
    },
    "cpi": {
     "base_instalada": 1302.0,
-    "venda_zero": 49.0,
+    "venda_zero": 40.0,
     "perdidos": 30.0,
-    "cpi_pct": 91.89,
-    "cpi_sac_pct": 93.93
+    "cpi_pct": 92.72,
+    "cpi_sac_pct": 94.62
    },
    "volume_refri": {
     "meta": 216000.01,
@@ -315,7 +335,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -332,10 +354,10 @@
    },
    "cpi": {
     "base_instalada": 1422.0,
-    "venda_zero": 99.0,
+    "venda_zero": 80.0,
     "perdidos": 13.0,
-    "cpi_pct": 91.39,
-    "cpi_sac_pct": 92.12
+    "cpi_pct": 92.76,
+    "cpi_sac_pct": 93.45
    },
    "volume_refri": {
     "meta": 214000.0,
@@ -344,7 +366,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -361,10 +385,10 @@
    },
    "cpi": {
     "base_instalada": 2896.0,
-    "venda_zero": 64.0,
+    "venda_zero": 53.0,
     "perdidos": 70.0,
-    "cpi_pct": 93.2,
-    "cpi_sac_pct": 95.37
+    "cpi_pct": 93.71,
+    "cpi_sac_pct": 95.75
    },
    "volume_refri": {
     "meta": 560000.02,
@@ -373,7 +397,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -390,10 +416,10 @@
    },
    "cpi": {
     "base_instalada": 989.0,
-    "venda_zero": 44.0,
+    "venda_zero": 43.0,
     "perdidos": 3.0,
-    "cpi_pct": 95.01,
-    "cpi_sac_pct": 95.24
+    "cpi_pct": 95.13,
+    "cpi_sac_pct": 95.34
    },
    "volume_refri": {
     "meta": 146000.0,
@@ -402,7 +428,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -419,10 +447,10 @@
    },
    "cpi": {
     "base_instalada": 1521.0,
-    "venda_zero": 30.0,
+    "venda_zero": 31.0,
     "perdidos": 4.0,
-    "cpi_pct": 97.53,
-    "cpi_sac_pct": 97.76
+    "cpi_pct": 97.48,
+    "cpi_sac_pct": 97.69
    },
    "volume_refri": {
     "meta": 280000.0,
@@ -431,7 +459,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -440,18 +470,18 @@
    "nome": "Rio Verde",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 30.0,
+    "instalacoes": 34.0,
     "retiradas": 33.0,
-    "liquida": -3.0,
+    "liquida": 1.0,
     "meta": 20.99,
-    "atingimento_pct": -14.29
+    "atingimento_pct": 4.76
    },
    "cpi": {
-    "base_instalada": 1769.0,
-    "venda_zero": 163.0,
+    "base_instalada": 1773.0,
+    "venda_zero": 161.0,
     "perdidos": 32.0,
-    "cpi_pct": 87.54,
-    "cpi_sac_pct": 88.97
+    "cpi_pct": 87.89,
+    "cpi_sac_pct": 89.11
    },
    "volume_refri": {
     "meta": 399999.97,
@@ -460,7 +490,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -477,10 +509,10 @@
    },
    "cpi": {
     "base_instalada": 1755.0,
-    "venda_zero": 61.0,
+    "venda_zero": 49.0,
     "perdidos": 20.0,
-    "cpi_pct": 94.35,
-    "cpi_sac_pct": 95.38
+    "cpi_pct": 95.07,
+    "cpi_sac_pct": 96.06
    },
    "volume_refri": {
     "meta": 170000.01,
@@ -489,7 +521,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -498,27 +532,29 @@
    "nome": "Uruaçu",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 46.0,
+    "instalacoes": 47.0,
     "retiradas": 20.0,
-    "liquida": 26.0,
+    "liquida": 27.0,
     "meta": 13.61,
-    "atingimento_pct": 191.03
+    "atingimento_pct": 198.38
    },
    "cpi": {
-    "base_instalada": 1390.0,
+    "base_instalada": 1391.0,
     "venda_zero": 35.0,
     "perdidos": 7.0,
-    "cpi_pct": 96.52,
-    "cpi_sac_pct": 96.97
+    "cpi_pct": 96.54,
+    "cpi_sac_pct": 96.98
    },
    "volume_refri": {
     "meta": 137000.01,
-    "realizado": 129819.71,
-    "atingimento_pct": 94.75
+    "realizado": 129946.52,
+    "atingimento_pct": 94.85
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   }
@@ -532,18 +568,18 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 54.0,
-    "retiradas": 56.0,
-    "liquida": -2.0,
+    "instalacoes": 56.0,
+    "retiradas": 60.0,
+    "liquida": -4.0,
     "meta": 27.98,
-    "atingimento_pct": -7.14
+    "atingimento_pct": -14.29
    },
    "cpi": {
-    "base_instalada": 3053.0,
-    "venda_zero": 124.0,
+    "base_instalada": 3051.0,
+    "venda_zero": 92.0,
     "perdidos": 16.0,
-    "cpi_pct": 94.96,
-    "cpi_sac_pct": 95.41
+    "cpi_pct": 96.01,
+    "cpi_sac_pct": 96.46
    },
    "volume_refri": {
     "meta": 371999.97,
@@ -552,7 +588,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -565,17 +603,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 61.0,
-    "retiradas": 87.0,
-    "liquida": -26.0,
+    "retiradas": 95.0,
+    "liquida": -34.0,
     "meta": 41.21,
-    "atingimento_pct": -63.09
+    "atingimento_pct": -82.5
    },
    "cpi": {
-    "base_instalada": 3779.0,
-    "venda_zero": 274.0,
+    "base_instalada": 3770.0,
+    "venda_zero": 239.0,
     "perdidos": 173.0,
-    "cpi_pct": 84.47,
-    "cpi_sac_pct": 88.17
+    "cpi_pct": 85.92,
+    "cpi_sac_pct": 89.07
    },
    "volume_refri": {
     "meta": 365000.01,
@@ -584,7 +622,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -596,18 +636,18 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 110.0,
-    "retiradas": 103.0,
-    "liquida": 7.0,
+    "instalacoes": 113.0,
+    "retiradas": 112.0,
+    "liquida": 1.0,
     "meta": 22.58,
-    "atingimento_pct": 30.99
+    "atingimento_pct": 4.42
    },
    "cpi": {
-    "base_instalada": 3884.0,
-    "venda_zero": 349.0,
+    "base_instalada": 3879.0,
+    "venda_zero": 330.0,
     "perdidos": 122.0,
-    "cpi_pct": 85.28,
-    "cpi_sac_pct": 87.87
+    "cpi_pct": 86.15,
+    "cpi_sac_pct": 88.34
    },
    "volume_refri": {
     "meta": 600000.0,
@@ -616,7 +656,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -628,18 +670,18 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 37.0,
+    "instalacoes": 43.0,
     "retiradas": 87.0,
-    "liquida": -50.0,
+    "liquida": -44.0,
     "meta": 24.25,
-    "atingimento_pct": -206.14
+    "atingimento_pct": -181.4
    },
    "cpi": {
-    "base_instalada": 3465.0,
-    "venda_zero": 455.0,
+    "base_instalada": 3471.0,
+    "venda_zero": 428.0,
     "perdidos": 141.0,
-    "cpi_pct": 79.69,
-    "cpi_sac_pct": 82.79
+    "cpi_pct": 81.2,
+    "cpi_sac_pct": 83.6
    },
    "volume_refri": {
     "meta": 559999.98,
@@ -648,7 +690,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -660,18 +704,18 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 37.0,
-    "retiradas": 70.0,
-    "liquida": -33.0,
+    "instalacoes": 41.0,
+    "retiradas": 78.0,
+    "liquida": -37.0,
     "meta": 24.03,
-    "atingimento_pct": -137.34
+    "atingimento_pct": -153.99
    },
    "cpi": {
-    "base_instalada": 3097.0,
-    "venda_zero": 303.0,
+    "base_instalada": 3093.0,
+    "venda_zero": 251.0,
     "perdidos": 96.0,
-    "cpi_pct": 84.61,
-    "cpi_sac_pct": 87.11
+    "cpi_pct": 86.61,
+    "cpi_sac_pct": 88.78
    },
    "volume_refri": {
     "meta": 215000.0,
@@ -680,7 +724,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -692,18 +738,18 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 30.0,
+    "instalacoes": 34.0,
     "retiradas": 33.0,
-    "liquida": -3.0,
+    "liquida": 1.0,
     "meta": 20.99,
-    "atingimento_pct": -14.29
+    "atingimento_pct": 4.76
    },
    "cpi": {
-    "base_instalada": 1769.0,
-    "venda_zero": 163.0,
+    "base_instalada": 1773.0,
+    "venda_zero": 161.0,
     "perdidos": 32.0,
-    "cpi_pct": 87.54,
-    "cpi_sac_pct": 88.97
+    "cpi_pct": 87.89,
+    "cpi_sac_pct": 89.11
    },
    "volume_refri": {
     "meta": 399999.97,
@@ -712,7 +758,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -732,10 +780,10 @@
    },
    "cpi": {
     "base_instalada": 1755.0,
-    "venda_zero": 61.0,
+    "venda_zero": 49.0,
     "perdidos": 20.0,
-    "cpi_pct": 94.35,
-    "cpi_sac_pct": 95.38
+    "cpi_pct": 95.07,
+    "cpi_sac_pct": 96.06
    },
    "volume_refri": {
     "meta": 170000.01,
@@ -744,7 +792,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -758,17 +808,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 48.0,
-    "retiradas": 56.0,
-    "liquida": -8.0,
+    "retiradas": 58.0,
+    "liquida": -10.0,
     "meta": 32.01,
-    "atingimento_pct": -24.99
+    "atingimento_pct": -31.24
    },
    "cpi": {
-    "base_instalada": 2518.0,
-    "venda_zero": 132.0,
+    "base_instalada": 2516.0,
+    "venda_zero": 125.0,
     "perdidos": 18.0,
-    "cpi_pct": 93.45,
-    "cpi_sac_pct": 94.04
+    "cpi_pct": 93.76,
+    "cpi_sac_pct": 94.31
    },
    "volume_refri": {
     "meta": 331000.0,
@@ -777,7 +827,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -790,27 +842,29 @@
    ],
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 65.0,
+    "instalacoes": 66.0,
     "retiradas": 48.0,
-    "liquida": 17.0,
+    "liquida": 18.0,
     "meta": 33.23,
-    "atingimento_pct": 51.16
+    "atingimento_pct": 54.17
    },
    "cpi": {
-    "base_instalada": 2911.0,
-    "venda_zero": 65.0,
+    "base_instalada": 2912.0,
+    "venda_zero": 66.0,
     "perdidos": 11.0,
-    "cpi_pct": 97.05,
-    "cpi_sac_pct": 97.38
+    "cpi_pct": 97.03,
+    "cpi_sac_pct": 97.35
    },
    "volume_refri": {
     "meta": 417000.01,
-    "realizado": 383984.93,
-    "atingimento_pct": 92.08
+    "realizado": 384111.74,
+    "atingimento_pct": 92.11
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -831,10 +885,10 @@
    },
    "cpi": {
     "base_instalada": 2724.0,
-    "venda_zero": 148.0,
+    "venda_zero": 120.0,
     "perdidos": 43.0,
-    "cpi_pct": 91.63,
-    "cpi_sac_pct": 92.98
+    "cpi_pct": 92.74,
+    "cpi_sac_pct": 94.01
    },
    "volume_refri": {
     "meta": 430000.01,
@@ -843,7 +897,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -864,10 +920,10 @@
    },
    "cpi": {
     "base_instalada": 3529.0,
-    "venda_zero": 89.0,
+    "venda_zero": 70.0,
     "perdidos": 72.0,
-    "cpi_pct": 93.6,
-    "cpi_sac_pct": 95.43
+    "cpi_pct": 94.24,
+    "cpi_sac_pct": 95.97
    },
    "volume_refri": {
     "meta": 620000.01,
@@ -876,7 +932,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   }
@@ -888,18 +946,18 @@
    "gerencia": "AN",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 20.0,
-    "retiradas": 2.0,
+    "instalacoes": 22.0,
+    "retiradas": 4.0,
     "liquida": 18.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
     "base_instalada": 808.0,
-    "venda_zero": 42.0,
+    "venda_zero": 38.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 94.8
+    "cpi_sac_pct": 95.29
    },
    "volume_refri": {
     "meta": 166038.12,
@@ -908,7 +966,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -918,17 +978,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 18.0,
-    "retiradas": 26.0,
-    "liquida": -8.0,
+    "retiradas": 28.0,
+    "liquida": -10.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1079.0,
-    "venda_zero": 40.0,
+    "base_instalada": 1077.0,
+    "venda_zero": 35.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.29
+    "cpi_sac_pct": 96.75
    },
    "volume_refri": {
     "meta": 78534.76,
@@ -937,7 +997,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -954,10 +1016,10 @@
    },
    "cpi": {
     "base_instalada": 1145.0,
-    "venda_zero": 42.0,
+    "venda_zero": 19.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.33
+    "cpi_sac_pct": 98.34
    },
    "volume_refri": {
     "meta": 95894.83,
@@ -966,7 +1028,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -976,17 +1040,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 34.0,
-    "retiradas": 48.0,
-    "liquida": -14.0,
+    "retiradas": 50.0,
+    "liquida": -16.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1833.0,
-    "venda_zero": 135.0,
+    "base_instalada": 1831.0,
+    "venda_zero": 121.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 92.63
+    "cpi_sac_pct": 93.39
    },
    "volume_refri": {
     "meta": 99973.53,
@@ -995,7 +1059,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1005,17 +1071,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 21.0,
-    "retiradas": 24.0,
-    "liquida": -3.0,
+    "retiradas": 30.0,
+    "liquida": -9.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1445.0,
-    "venda_zero": 132.0,
+    "base_instalada": 1438.0,
+    "venda_zero": 111.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 90.86
+    "cpi_sac_pct": 92.28
    },
    "volume_refri": {
     "meta": 65796.31,
@@ -1024,7 +1090,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1041,10 +1109,10 @@
    },
    "cpi": {
     "base_instalada": 633.0,
-    "venda_zero": 25.0,
+    "venda_zero": 17.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.05
+    "cpi_sac_pct": 97.31
    },
    "volume_refri": {
     "meta": 59999.99,
@@ -1053,7 +1121,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1062,18 +1132,18 @@
    "gerencia": "G1",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 42.0,
-    "retiradas": 35.0,
-    "liquida": 7.0,
+    "instalacoes": 43.0,
+    "retiradas": 37.0,
+    "liquida": 6.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1806.0,
-    "venda_zero": 133.0,
+    "base_instalada": 1805.0,
+    "venda_zero": 121.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 92.63
+    "cpi_sac_pct": 93.29
    },
    "volume_refri": {
     "meta": 148288.59,
@@ -1082,7 +1152,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1091,18 +1163,18 @@
    "gerencia": "G1",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 59.0,
-    "retiradas": 48.0,
-    "liquida": 11.0,
+    "instalacoes": 61.0,
+    "retiradas": 53.0,
+    "liquida": 8.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1806.0,
-    "venda_zero": 216.0,
+    "base_instalada": 1804.0,
+    "venda_zero": 209.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 88.03
+    "cpi_sac_pct": 88.41
    },
    "volume_refri": {
     "meta": 87562.06,
@@ -1111,7 +1183,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1120,18 +1194,18 @@
    "gerencia": "G2",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 15.0,
+    "instalacoes": 18.0,
     "retiradas": 33.0,
-    "liquida": -18.0,
+    "liquida": -15.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1338.0,
-    "venda_zero": 158.0,
+    "base_instalada": 1341.0,
+    "venda_zero": 145.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 88.19
+    "cpi_sac_pct": 89.18
    },
    "volume_refri": {
     "meta": 62116.45,
@@ -1140,7 +1214,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1149,18 +1225,18 @@
    "gerencia": "G2",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 17.0,
+    "instalacoes": 20.0,
     "retiradas": 47.0,
-    "liquida": -30.0,
+    "liquida": -27.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1765.0,
-    "venda_zero": 295.0,
+    "base_instalada": 1768.0,
+    "venda_zero": 281.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 83.28
+    "cpi_sac_pct": 84.1
    },
    "volume_refri": {
     "meta": 98229.94,
@@ -1169,7 +1245,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1178,18 +1256,18 @@
    "gerencia": "G3",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 22.0,
-    "retiradas": 29.0,
-    "liquida": -7.0,
+    "instalacoes": 23.0,
+    "retiradas": 35.0,
+    "liquida": -12.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 1393.0,
-    "venda_zero": 169.0,
+    "base_instalada": 1388.0,
+    "venda_zero": 162.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 87.86
+    "cpi_sac_pct": 88.32
    },
    "volume_refri": {
     "meta": 52471.87,
@@ -1198,7 +1276,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1207,18 +1287,18 @@
    "gerencia": "G3",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 11.0,
-    "retiradas": 34.0,
+    "instalacoes": 12.0,
+    "retiradas": 35.0,
     "liquida": -23.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
     "base_instalada": 1337.0,
-    "venda_zero": 122.0,
+    "venda_zero": 80.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 90.87
+    "cpi_sac_pct": 94.01
    },
    "volume_refri": {
     "meta": 78786.64,
@@ -1227,7 +1307,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1237,17 +1319,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 13.0,
-    "retiradas": 13.0,
-    "liquida": 0.0,
+    "retiradas": 14.0,
+    "liquida": -1.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 785.0,
-    "venda_zero": 39.0,
+    "base_instalada": 784.0,
+    "venda_zero": 34.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 95.03
+    "cpi_sac_pct": 95.66
    },
    "volume_refri": {
     "meta": 111962.27,
@@ -1256,7 +1338,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1266,17 +1350,17 @@
    "instalacao": {
     "parque_inicial": null,
     "instalacoes": 14.0,
-    "retiradas": 13.0,
-    "liquida": 1.0,
+    "retiradas": 14.0,
+    "liquida": 0.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 744.0,
-    "venda_zero": 49.0,
+    "base_instalada": 743.0,
+    "venda_zero": 48.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 93.41
+    "cpi_sac_pct": 93.53
    },
    "volume_refri": {
     "meta": 73037.73,
@@ -1285,7 +1369,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1314,7 +1400,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1331,10 +1419,10 @@
    },
    "cpi": {
     "base_instalada": 715.0,
-    "venda_zero": 40.0,
+    "venda_zero": 31.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 94.4
+    "cpi_sac_pct": 95.66
    },
    "volume_refri": {
     "meta": 76809.87,
@@ -1343,7 +1431,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1360,10 +1450,10 @@
    },
    "cpi": {
     "base_instalada": 599.0,
-    "venda_zero": 22.0,
+    "venda_zero": 21.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.32
+    "cpi_sac_pct": 96.49
    },
    "volume_refri": {
     "meta": 75455.28,
@@ -1372,7 +1462,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1389,10 +1481,10 @@
    },
    "cpi": {
     "base_instalada": 823.0,
-    "venda_zero": 77.0,
+    "venda_zero": 59.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 90.64
+    "cpi_sac_pct": 92.83
    },
    "volume_refri": {
     "meta": 134539.64,
@@ -1401,7 +1493,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1418,10 +1512,10 @@
    },
    "cpi": {
     "base_instalada": 775.0,
-    "venda_zero": 13.0,
+    "venda_zero": 11.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 98.32
+    "cpi_sac_pct": 98.58
    },
    "volume_refri": {
     "meta": 172542.74,
@@ -1430,7 +1524,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1447,10 +1543,10 @@
    },
    "cpi": {
     "base_instalada": 1025.0,
-    "venda_zero": 28.0,
+    "venda_zero": 19.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 97.26
+    "cpi_sac_pct": 98.14
    },
    "volume_refri": {
     "meta": 128778.99,
@@ -1459,7 +1555,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1488,7 +1586,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1505,10 +1605,10 @@
    },
    "cpi": {
     "base_instalada": 989.0,
-    "venda_zero": 44.0,
+    "venda_zero": 43.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 95.55
+    "cpi_sac_pct": 95.65
    },
    "volume_refri": {
     "meta": 146000.0,
@@ -1517,7 +1617,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1546,7 +1648,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1563,10 +1667,10 @@
    },
    "cpi": {
     "base_instalada": 820.0,
-    "venda_zero": 6.0,
+    "venda_zero": 7.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 99.26
+    "cpi_sac_pct": 99.14
    },
    "volume_refri": {
     "meta": 130031.97,
@@ -1575,7 +1679,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1592,10 +1698,10 @@
    },
    "cpi": {
     "base_instalada": 919.0,
-    "venda_zero": 83.0,
+    "venda_zero": 85.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 90.96
+    "cpi_sac_pct": 90.75
    },
    "volume_refri": {
     "meta": 146426.05,
@@ -1604,7 +1710,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1613,18 +1721,18 @@
    "gerencia": "RV",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 10.0,
+    "instalacoes": 11.0,
     "retiradas": 10.0,
-    "liquida": 0.0,
+    "liquida": 1.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 832.0,
-    "venda_zero": 80.0,
+    "base_instalada": 833.0,
+    "venda_zero": 76.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 90.38
+    "cpi_sac_pct": 90.87
    },
    "volume_refri": {
     "meta": 88280.7,
@@ -1633,7 +1741,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1650,10 +1760,10 @@
    },
    "cpi": {
     "base_instalada": 995.0,
-    "venda_zero": 24.0,
+    "venda_zero": 19.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 97.58
+    "cpi_sac_pct": 98.09
    },
    "volume_refri": {
     "meta": 90673.44,
@@ -1662,7 +1772,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1679,10 +1791,10 @@
    },
    "cpi": {
     "base_instalada": 760.0,
-    "venda_zero": 37.0,
+    "venda_zero": 30.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 95.13
+    "cpi_sac_pct": 96.05
    },
    "volume_refri": {
     "meta": 79326.57,
@@ -1691,7 +1803,9 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1715,12 +1829,14 @@
    },
    "volume_refri": {
     "meta": 73543.88,
-    "realizado": 68719.26,
-    "atingimento_pct": 93.43
+    "realizado": 68846.06,
+    "atingimento_pct": 93.61
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   },
@@ -1729,18 +1845,18 @@
    "gerencia": "UR",
    "instalacao": {
     "parque_inicial": null,
-    "instalacoes": 23.0,
+    "instalacoes": 24.0,
     "retiradas": 4.0,
-    "liquida": 19.0,
+    "liquida": 20.0,
     "meta": null,
     "atingimento_pct": null
    },
    "cpi": {
-    "base_instalada": 714.0,
+    "base_instalada": 715.0,
     "venda_zero": 23.0,
     "perdidos": 0,
     "cpi_pct": null,
-    "cpi_sac_pct": 96.77
+    "cpi_sac_pct": 96.78
    },
    "volume_refri": {
     "meta": 63456.13,
@@ -1749,7 +1865,6347 @@
    },
    "lista_foco": {
     "status": "pendente",
+    "ativacoes": null,
     "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  }
+ ],
+ "rotas": [
+  {
+   "id": "A11",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 9.0,
+    "retiradas": 0,
+    "liquida": 9.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 61.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 35051.35,
+    "realizado": 21183.14,
+    "atingimento_pct": 60.43
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A12",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 59.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 53146.32,
+    "realizado": 51242.73,
+    "atingimento_pct": 96.41
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A13",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 163.0,
+    "venda_zero": 12.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.63
+   },
+   "volume_refri": {
+    "meta": 8932.0,
+    "realizado": 8207.01,
+    "atingimento_pct": 91.88
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A14",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 160.0,
+    "venda_zero": 11.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.12
+   },
+   "volume_refri": {
+    "meta": 8852.75,
+    "realizado": 9180.54,
+    "atingimento_pct": 103.7
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A15",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 173.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.68
+   },
+   "volume_refri": {
+    "meta": 8795.89,
+    "realizado": 8153.69,
+    "atingimento_pct": 92.69
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A16",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 174.0,
+    "venda_zero": 11.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.67
+   },
+   "volume_refri": {
+    "meta": 9734.73,
+    "realizado": 12192.04,
+    "atingimento_pct": 125.24
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T29",
+   "gerencia": "AN",
+   "supervisao": "AN.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 18.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 41525.08,
+    "realizado": 9080.84,
+    "atingimento_pct": 21.86
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A21",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 7.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 175.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.42
+   },
+   "volume_refri": {
+    "meta": 8358.5,
+    "realizado": 8353.07,
+    "atingimento_pct": 99.93
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A22",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 166.0,
+    "venda_zero": 10.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.97
+   },
+   "volume_refri": {
+    "meta": 6672.16,
+    "realizado": 5505.5,
+    "atingimento_pct": 82.51
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A23",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 160.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.62
+   },
+   "volume_refri": {
+    "meta": 6230.85,
+    "realizado": 5710.76,
+    "atingimento_pct": 91.65
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A24",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 1.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 115.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.52
+   },
+   "volume_refri": {
+    "meta": 7372.68,
+    "realizado": 9862.25,
+    "atingimento_pct": 133.76
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A25",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 10.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 143.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.6
+   },
+   "volume_refri": {
+    "meta": 7531.05,
+    "realizado": 6230.22,
+    "atingimento_pct": 82.72
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A26",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 3.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 171.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.66
+   },
+   "volume_refri": {
+    "meta": 31409.8,
+    "realizado": 17297.47,
+    "atingimento_pct": 55.07
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A27",
+   "gerencia": "AN",
+   "supervisao": "AN.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 6.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 147.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.23
+   },
+   "volume_refri": {
+    "meta": 10959.72,
+    "realizado": 9959.77,
+    "atingimento_pct": 90.87
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A31",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 192.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.91
+   },
+   "volume_refri": {
+    "meta": 8625.21,
+    "realizado": 6962.1,
+    "atingimento_pct": 80.71
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A32",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 6.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 223.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.86
+   },
+   "volume_refri": {
+    "meta": 19667.38,
+    "realizado": 12016.12,
+    "atingimento_pct": 61.09
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A33",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 162.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.76
+   },
+   "volume_refri": {
+    "meta": 16268.0,
+    "realizado": 12367.61,
+    "atingimento_pct": 76.02
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A34",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 7.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 157.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.72
+   },
+   "volume_refri": {
+    "meta": 16050.07,
+    "realizado": 15058.55,
+    "atingimento_pct": 93.82
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A35",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 123.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.18
+   },
+   "volume_refri": {
+    "meta": 17183.29,
+    "realizado": 14212.7,
+    "atingimento_pct": 82.71
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A36",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 8.0,
+    "retiradas": 13.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 157.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.08
+   },
+   "volume_refri": {
+    "meta": 9852.25,
+    "realizado": 9065.75,
+    "atingimento_pct": 92.01
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "A37",
+   "gerencia": "AN",
+   "supervisao": "AN.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 131.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 8248.63,
+    "realizado": 5948.19,
+    "atingimento_pct": 72.11
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "521",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 5.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 239.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.9
+   },
+   "volume_refri": {
+    "meta": 18733.02,
+    "realizado": 13498.78,
+    "atingimento_pct": 72.05
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "522",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 7.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 252.0,
+    "venda_zero": 24.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.47
+   },
+   "volume_refri": {
+    "meta": 8717.84,
+    "realizado": 6467.13,
+    "atingimento_pct": 74.18
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "523",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 7.0,
+    "liquida": -7.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 224.0,
+    "venda_zero": 18.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.96
+   },
+   "volume_refri": {
+    "meta": 15938.71,
+    "realizado": 25959.7,
+    "atingimento_pct": 162.87
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "524",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 233.0,
+    "venda_zero": 11.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.27
+   },
+   "volume_refri": {
+    "meta": 10809.25,
+    "realizado": 15993.16,
+    "atingimento_pct": 147.95
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "525",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 10.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 193.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.85
+   },
+   "volume_refri": {
+    "meta": 15922.68,
+    "realizado": 7457.53,
+    "atingimento_pct": 46.83
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "526",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 6.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 212.0,
+    "venda_zero": 20.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.56
+   },
+   "volume_refri": {
+    "meta": 9589.81,
+    "realizado": 9759.93,
+    "atingimento_pct": 101.77
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "527",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 10.0,
+    "retiradas": 9.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 245.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.28
+   },
+   "volume_refri": {
+    "meta": 11415.31,
+    "realizado": 12948.53,
+    "atingimento_pct": 113.43
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "528",
+   "gerencia": "AP",
+   "supervisao": "AP.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 4.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 233.0,
+    "venda_zero": 21.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.98
+   },
+   "volume_refri": {
+    "meta": 8846.91,
+    "realizado": 8161.66,
+    "atingimento_pct": 92.25
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "531",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 2.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 206.0,
+    "venda_zero": 11.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.66
+   },
+   "volume_refri": {
+    "meta": 11237.63,
+    "realizado": 12015.37,
+    "atingimento_pct": 106.92
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "532",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 5.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 219.0,
+    "venda_zero": 26.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.12
+   },
+   "volume_refri": {
+    "meta": 8312.56,
+    "realizado": 6709.95,
+    "atingimento_pct": 80.72
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "533",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 7.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 226.0,
+    "venda_zero": 22.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.26
+   },
+   "volume_refri": {
+    "meta": 8170.58,
+    "realizado": 6773.37,
+    "atingimento_pct": 82.89
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "534",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 6.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 225.0,
+    "venda_zero": 20.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.11
+   },
+   "volume_refri": {
+    "meta": 8094.74,
+    "realizado": 6993.54,
+    "atingimento_pct": 86.39
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "535",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 172.0,
+    "venda_zero": 19.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.95
+   },
+   "volume_refri": {
+    "meta": 13940.12,
+    "realizado": 16542.7,
+    "atingimento_pct": 118.66
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "536",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 5.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 216.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.68
+   },
+   "volume_refri": {
+    "meta": 6237.25,
+    "realizado": 4894.7,
+    "atingimento_pct": 78.47
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "537",
+   "gerencia": "AP",
+   "supervisao": "AP.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 4.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 174.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.4
+   },
+   "volume_refri": {
+    "meta": 9803.43,
+    "realizado": 9221.83,
+    "atingimento_pct": 94.06
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "D11",
+   "gerencia": "DI",
+   "supervisao": "DI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 4.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 120.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.33
+   },
+   "volume_refri": {
+    "meta": 15809.98,
+    "realizado": 14566.64,
+    "atingimento_pct": 92.13
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "D12",
+   "gerencia": "DI",
+   "supervisao": "DI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 0,
+    "liquida": 4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 132.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.96
+   },
+   "volume_refri": {
+    "meta": 11113.77,
+    "realizado": 10902.24,
+    "atingimento_pct": 98.09
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "D13",
+   "gerencia": "DI",
+   "supervisao": "DI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 2.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 122.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.36
+   },
+   "volume_refri": {
+    "meta": 12502.67,
+    "realizado": 9229.88,
+    "atingimento_pct": 73.82
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "D14",
+   "gerencia": "DI",
+   "supervisao": "DI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 121.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.86
+   },
+   "volume_refri": {
+    "meta": 8769.84,
+    "realizado": 6419.88,
+    "atingimento_pct": 73.2
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "D15",
+   "gerencia": "DI",
+   "supervisao": "DI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 138.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.1
+   },
+   "volume_refri": {
+    "meta": 11803.73,
+    "realizado": 10412.52,
+    "atingimento_pct": 88.21
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "111",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 8.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 271.0,
+    "venda_zero": 15.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.46
+   },
+   "volume_refri": {
+    "meta": 10003.27,
+    "realizado": 11938.73,
+    "atingimento_pct": 119.34
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "112",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 257.0,
+    "venda_zero": 15.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.16
+   },
+   "volume_refri": {
+    "meta": 9676.88,
+    "realizado": 11547.76,
+    "atingimento_pct": 119.33
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "113",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 7.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 263.0,
+    "venda_zero": 30.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.59
+   },
+   "volume_refri": {
+    "meta": 89377.98,
+    "realizado": 53576.49,
+    "atingimento_pct": 59.94
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "114",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 2.0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 273.0,
+    "venda_zero": 22.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.94
+   },
+   "volume_refri": {
+    "meta": 6922.44,
+    "realizado": 7093.19,
+    "atingimento_pct": 102.46
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "115",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 1.0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 238.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.11
+   },
+   "volume_refri": {
+    "meta": 8975.38,
+    "realizado": 10412.28,
+    "atingimento_pct": 116.0
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "116",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 7.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 276.0,
+    "venda_zero": 18.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.47
+   },
+   "volume_refri": {
+    "meta": 16347.49,
+    "realizado": 16669.49,
+    "atingimento_pct": 101.96
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "117",
+   "gerencia": "G1",
+   "supervisao": "G1.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 14.0,
+    "retiradas": 7.0,
+    "liquida": 7.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 227.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.91
+   },
+   "volume_refri": {
+    "meta": 6985.15,
+    "realizado": 7056.78,
+    "atingimento_pct": 101.02
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "121",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 9.0,
+    "retiradas": 11.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 265.0,
+    "venda_zero": 35.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 86.79
+   },
+   "volume_refri": {
+    "meta": 12111.51,
+    "realizado": 10520.05,
+    "atingimento_pct": 86.86
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "122",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 14.0,
+    "retiradas": 9.0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 256.0,
+    "venda_zero": 30.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.28
+   },
+   "volume_refri": {
+    "meta": 8212.71,
+    "realizado": 6642.18,
+    "atingimento_pct": 80.87
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "123",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 9.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 265.0,
+    "venda_zero": 27.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 89.81
+   },
+   "volume_refri": {
+    "meta": 9909.27,
+    "realizado": 7935.01,
+    "atingimento_pct": 80.07
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "124",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 1.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 266.0,
+    "venda_zero": 33.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 87.59
+   },
+   "volume_refri": {
+    "meta": 9383.92,
+    "realizado": 7922.95,
+    "atingimento_pct": 84.43
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "125",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 11.0,
+    "retiradas": 1.0,
+    "liquida": 10.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 286.0,
+    "venda_zero": 38.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 86.71
+   },
+   "volume_refri": {
+    "meta": 13643.1,
+    "realizado": 14351.69,
+    "atingimento_pct": 105.19
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "126",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 15.0,
+    "retiradas": 14.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 227.0,
+    "venda_zero": 11.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.15
+   },
+   "volume_refri": {
+    "meta": 7560.69,
+    "realizado": 7327.72,
+    "atingimento_pct": 96.91
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "127",
+   "gerencia": "G1",
+   "supervisao": "G1.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 8.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 239.0,
+    "venda_zero": 35.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 85.35
+   },
+   "volume_refri": {
+    "meta": 26740.86,
+    "realizado": 17425.95,
+    "atingimento_pct": 65.16
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "211",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 7.0,
+    "liquida": -6.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 213.0,
+    "venda_zero": 21.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.14
+   },
+   "volume_refri": {
+    "meta": 9407.97,
+    "realizado": 8941.57,
+    "atingimento_pct": 95.04
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "212",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 153.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.84
+   },
+   "volume_refri": {
+    "meta": 8580.37,
+    "realizado": 8416.78,
+    "atingimento_pct": 98.09
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "213",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 5.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 196.0,
+    "venda_zero": 27.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 86.22
+   },
+   "volume_refri": {
+    "meta": 7166.37,
+    "realizado": 5220.44,
+    "atingimento_pct": 72.84
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "214",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 7.0,
+    "liquida": -6.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 183.0,
+    "venda_zero": 10.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.53
+   },
+   "volume_refri": {
+    "meta": 9573.82,
+    "realizado": 8267.1,
+    "atingimento_pct": 86.35
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "215",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 4.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 189.0,
+    "venda_zero": 13.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.12
+   },
+   "volume_refri": {
+    "meta": 10067.61,
+    "realizado": 10522.19,
+    "atingimento_pct": 104.51
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "216",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 2.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 201.0,
+    "venda_zero": 34.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 83.08
+   },
+   "volume_refri": {
+    "meta": 9885.33,
+    "realizado": 9849.11,
+    "atingimento_pct": 99.63
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "217",
+   "gerencia": "G2",
+   "supervisao": "G2.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 6.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 206.0,
+    "venda_zero": 26.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 87.37
+   },
+   "volume_refri": {
+    "meta": 7434.98,
+    "realizado": 6929.71,
+    "atingimento_pct": 93.2
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "221",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 233.0,
+    "venda_zero": 16.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.13
+   },
+   "volume_refri": {
+    "meta": 19877.93,
+    "realizado": 25152.72,
+    "atingimento_pct": 126.53
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "222",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 26.0,
+    "liquida": -26.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 281.0,
+    "venda_zero": 68.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 75.8
+   },
+   "volume_refri": {
+    "meta": 17750.82,
+    "realizado": 13846.76,
+    "atingimento_pct": 78.0
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "223",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 202.0,
+    "venda_zero": 28.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 86.13
+   },
+   "volume_refri": {
+    "meta": 6668.16,
+    "realizado": 6312.93,
+    "atingimento_pct": 94.67
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "224",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 10.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 260.0,
+    "venda_zero": 46.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 82.3
+   },
+   "volume_refri": {
+    "meta": 21902.84,
+    "realizado": 20324.81,
+    "atingimento_pct": 92.79
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "225",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 267.0,
+    "venda_zero": 32.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.01
+   },
+   "volume_refri": {
+    "meta": 11922.03,
+    "realizado": 11500.38,
+    "atingimento_pct": 96.46
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "226",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 4.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 272.0,
+    "venda_zero": 50.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 81.61
+   },
+   "volume_refri": {
+    "meta": 10691.25,
+    "realizado": 7337.01,
+    "atingimento_pct": 68.62
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "227",
+   "gerencia": "G2",
+   "supervisao": "G2.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 1.0,
+    "liquida": 4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 253.0,
+    "venda_zero": 41.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 83.79
+   },
+   "volume_refri": {
+    "meta": 9416.91,
+    "realizado": 9338.81,
+    "atingimento_pct": 99.17
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "311",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 7.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 196.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.85
+   },
+   "volume_refri": {
+    "meta": 11348.57,
+    "realizado": 9144.18,
+    "atingimento_pct": 80.57
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "312",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 5.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 218.0,
+    "venda_zero": 17.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.2
+   },
+   "volume_refri": {
+    "meta": 7340.91,
+    "realizado": 6281.01,
+    "atingimento_pct": 85.56
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "313",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 4.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 210.0,
+    "venda_zero": 41.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 80.47
+   },
+   "volume_refri": {
+    "meta": 6070.53,
+    "realizado": 5307.0,
+    "atingimento_pct": 87.42
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "314",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 3.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 180.0,
+    "venda_zero": 43.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 76.11
+   },
+   "volume_refri": {
+    "meta": 5234.6,
+    "realizado": 4318.52,
+    "atingimento_pct": 82.49
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "315",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 192.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.83
+   },
+   "volume_refri": {
+    "meta": 8573.64,
+    "realizado": 8470.97,
+    "atingimento_pct": 98.8
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "316",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 9.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 192.0,
+    "venda_zero": 19.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.1
+   },
+   "volume_refri": {
+    "meta": 7936.76,
+    "realizado": 7309.14,
+    "atingimento_pct": 92.09
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "317",
+   "gerencia": "G3",
+   "supervisao": "G3.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 2.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 200.0,
+    "venda_zero": 20.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.0
+   },
+   "volume_refri": {
+    "meta": 5966.86,
+    "realizado": 5255.13,
+    "atingimento_pct": 88.07
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "321",
+   "gerencia": "G3",
+   "supervisao": "G3.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 182.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.7
+   },
+   "volume_refri": {
+    "meta": 8129.02,
+    "realizado": 9028.08,
+    "atingimento_pct": 111.05
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "322",
+   "gerencia": "G3",
+   "supervisao": "G3.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 212.0,
+    "venda_zero": 12.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.33
+   },
+   "volume_refri": {
+    "meta": 9795.31,
+    "realizado": 10696.73,
+    "atingimento_pct": 109.2
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "323",
+   "gerencia": "G3",
+   "supervisao": "G3.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 16.0,
+    "liquida": -15.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 349.0,
+    "venda_zero": 25.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.83
+   },
+   "volume_refri": {
+    "meta": 30768.72,
+    "realizado": 23074.45,
+    "atingimento_pct": 74.99
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "324",
+   "gerencia": "G3",
+   "supervisao": "G3.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 7.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 226.0,
+    "venda_zero": 20.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.15
+   },
+   "volume_refri": {
+    "meta": 16113.34,
+    "realizado": 14941.58,
+    "atingimento_pct": 92.72
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "325",
+   "gerencia": "G3",
+   "supervisao": "G3.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 9.0,
+    "liquida": -7.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 368.0,
+    "venda_zero": 17.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.38
+   },
+   "volume_refri": {
+    "meta": 13980.25,
+    "realizado": 12960.73,
+    "atingimento_pct": 92.7
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G11",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 46.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 58049.62,
+    "realizado": 59118.06,
+    "atingimento_pct": 101.84
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G12",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 135.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.03
+   },
+   "volume_refri": {
+    "meta": 7932.25,
+    "realizado": 8495.88,
+    "atingimento_pct": 107.1
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G13",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 3.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 104.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.23
+   },
+   "volume_refri": {
+    "meta": 5892.28,
+    "realizado": 5689.49,
+    "atingimento_pct": 96.55
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G14",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 1.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 104.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.03
+   },
+   "volume_refri": {
+    "meta": 5998.54,
+    "realizado": 5576.39,
+    "atingimento_pct": 92.96
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G15",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 112.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.42
+   },
+   "volume_refri": {
+    "meta": 8142.42,
+    "realizado": 8611.5,
+    "atingimento_pct": 105.76
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G16",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 1.0,
+    "liquida": 4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 138.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.37
+   },
+   "volume_refri": {
+    "meta": 14899.32,
+    "realizado": 15324.79,
+    "atingimento_pct": 102.85
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G17",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 3.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 140.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.0
+   },
+   "volume_refri": {
+    "meta": 9615.23,
+    "realizado": 8099.2,
+    "atingimento_pct": 84.23
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T31",
+   "gerencia": "GU",
+   "supervisao": "GU.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 5.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 1432.61,
+    "realizado": 1799.79,
+    "atingimento_pct": 125.63
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G21",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 5.0,
+    "liquida": -5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 128.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.31
+   },
+   "volume_refri": {
+    "meta": 21513.28,
+    "realizado": 18633.53,
+    "atingimento_pct": 86.61
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G22",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 8.0,
+    "retiradas": 2.0,
+    "liquida": 6.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 154.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 12794.08,
+    "realizado": 10488.1,
+    "atingimento_pct": 81.97
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G23",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 97.0,
+    "venda_zero": 12.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 87.62
+   },
+   "volume_refri": {
+    "meta": 10905.49,
+    "realizado": 11017.46,
+    "atingimento_pct": 101.02
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G24",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 4.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 103.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.23
+   },
+   "volume_refri": {
+    "meta": 9732.16,
+    "realizado": 7521.02,
+    "atingimento_pct": 77.28
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G25",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 109.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.16
+   },
+   "volume_refri": {
+    "meta": 10691.66,
+    "realizado": 11046.28,
+    "atingimento_pct": 103.31
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "G26",
+   "gerencia": "GU",
+   "supervisao": "GU.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 1.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 152.0,
+    "venda_zero": 20.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 86.84
+   },
+   "volume_refri": {
+    "meta": 7401.06,
+    "realizado": 7831.56,
+    "atingimento_pct": 105.81
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I11",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 3.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 85.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 12800.66,
+    "realizado": 11027.31,
+    "atingimento_pct": 86.14
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I12",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 5.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 117.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.14
+   },
+   "volume_refri": {
+    "meta": 19356.39,
+    "realizado": 10601.71,
+    "atingimento_pct": 54.77
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I13",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 4.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 80.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.5
+   },
+   "volume_refri": {
+    "meta": 25720.69,
+    "realizado": 23646.78,
+    "atingimento_pct": 91.93
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I14",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 3.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 104.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.11
+   },
+   "volume_refri": {
+    "meta": 9924.89,
+    "realizado": 7735.28,
+    "atingimento_pct": 77.93
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I15",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 0,
+    "liquida": 7.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 81.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.76
+   },
+   "volume_refri": {
+    "meta": 9101.2,
+    "realizado": 8744.98,
+    "atingimento_pct": 96.08
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I16",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 2.0,
+    "liquida": 4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 91.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.8
+   },
+   "volume_refri": {
+    "meta": 9501.87,
+    "realizado": 9155.91,
+    "atingimento_pct": 96.35
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I19",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 20.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 15049.2,
+    "realizado": 13062.33,
+    "atingimento_pct": 86.79
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T35",
+   "gerencia": "IT",
+   "supervisao": "IT.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 9.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 1715.02,
+    "realizado": 1747.16,
+    "atingimento_pct": 101.87
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I21",
+   "gerencia": "IT",
+   "supervisao": "IT.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 134.0,
+    "venda_zero": 15.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.8
+   },
+   "volume_refri": {
+    "meta": 6629.06,
+    "realizado": 5070.42,
+    "atingimento_pct": 76.48
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I22",
+   "gerencia": "IT",
+   "supervisao": "IT.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 117.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.43
+   },
+   "volume_refri": {
+    "meta": 19669.07,
+    "realizado": 16457.29,
+    "atingimento_pct": 83.67
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I23",
+   "gerencia": "IT",
+   "supervisao": "IT.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 11.0,
+    "retiradas": 2.0,
+    "liquida": 9.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 124.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.96
+   },
+   "volume_refri": {
+    "meta": 11298.38,
+    "realizado": 9395.77,
+    "atingimento_pct": 83.16
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I24",
+   "gerencia": "IT",
+   "supervisao": "IT.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 1.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 178.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.62
+   },
+   "volume_refri": {
+    "meta": 30768.15,
+    "realizado": 26243.95,
+    "atingimento_pct": 85.29
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "I25",
+   "gerencia": "IT",
+   "supervisao": "IT.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 1.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 162.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.76
+   },
+   "volume_refri": {
+    "meta": 8445.21,
+    "realizado": 7044.42,
+    "atingimento_pct": 83.41
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M11",
+   "gerencia": "MO",
+   "supervisao": "MO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 5.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 114.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.73
+   },
+   "volume_refri": {
+    "meta": 9788.73,
+    "realizado": 3980.2,
+    "atingimento_pct": 40.66
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M12",
+   "gerencia": "MO",
+   "supervisao": "MO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 5.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 112.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.1
+   },
+   "volume_refri": {
+    "meta": 18716.89,
+    "realizado": 14739.59,
+    "atingimento_pct": 78.75
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M13",
+   "gerencia": "MO",
+   "supervisao": "MO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 135.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.29
+   },
+   "volume_refri": {
+    "meta": 22381.23,
+    "realizado": 23062.93,
+    "atingimento_pct": 103.04
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M14",
+   "gerencia": "MO",
+   "supervisao": "MO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 3.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 133.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.98
+   },
+   "volume_refri": {
+    "meta": 11373.23,
+    "realizado": 6377.68,
+    "atingimento_pct": 56.07
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M15",
+   "gerencia": "MO",
+   "supervisao": "MO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 105.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.04
+   },
+   "volume_refri": {
+    "meta": 13195.2,
+    "realizado": 8698.9,
+    "atingimento_pct": 65.92
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M21",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 1.0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 147.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.59
+   },
+   "volume_refri": {
+    "meta": 21685.98,
+    "realizado": 23941.45,
+    "atingimento_pct": 110.4
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M22",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 116.0,
+    "venda_zero": 13.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.79
+   },
+   "volume_refri": {
+    "meta": 15777.63,
+    "realizado": 11564.96,
+    "atingimento_pct": 73.29
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M23",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 157.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.9
+   },
+   "volume_refri": {
+    "meta": 31455.64,
+    "realizado": 34200.7,
+    "atingimento_pct": 108.72
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M24",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 5.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 149.0,
+    "venda_zero": 16.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 89.26
+   },
+   "volume_refri": {
+    "meta": 18955.97,
+    "realizado": 18050.75,
+    "atingimento_pct": 95.22
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M25",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 3.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 154.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.9
+   },
+   "volume_refri": {
+    "meta": 19444.91,
+    "realizado": 19635.99,
+    "atingimento_pct": 100.98
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "M26",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 91.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.7
+   },
+   "volume_refri": {
+    "meta": 23119.74,
+    "realizado": 18298.79,
+    "atingimento_pct": 79.14
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T40",
+   "gerencia": "MO",
+   "supervisao": "MO.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 9.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 4099.77,
+    "realizado": 4525.51,
+    "atingimento_pct": 110.38
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P11",
+   "gerencia": "PA",
+   "supervisao": "PA.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 109.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 93525.5,
+    "realizado": 80183.41,
+    "atingimento_pct": 85.73
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P12",
+   "gerencia": "PA",
+   "supervisao": "PA.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 1.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 167.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.8
+   },
+   "volume_refri": {
+    "meta": 15952.0,
+    "realizado": 16567.56,
+    "atingimento_pct": 103.85
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P13",
+   "gerencia": "PA",
+   "supervisao": "PA.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 169.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.63
+   },
+   "volume_refri": {
+    "meta": 23321.95,
+    "realizado": 20505.53,
+    "atingimento_pct": 87.92
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P14",
+   "gerencia": "PA",
+   "supervisao": "PA.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 1.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 184.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.45
+   },
+   "volume_refri": {
+    "meta": 23775.43,
+    "realizado": 23877.85,
+    "atingimento_pct": 100.43
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P15",
+   "gerencia": "PA",
+   "supervisao": "PA.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 0,
+    "liquida": 4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 146.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.26
+   },
+   "volume_refri": {
+    "meta": 15967.86,
+    "realizado": 11959.34,
+    "atingimento_pct": 74.89
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P21",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 130.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.23
+   },
+   "volume_refri": {
+    "meta": 29701.18,
+    "realizado": 31497.95,
+    "atingimento_pct": 106.04
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P22",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 114.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.36
+   },
+   "volume_refri": {
+    "meta": 18934.04,
+    "realizado": 19001.37,
+    "atingimento_pct": 100.35
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P23",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 142.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.59
+   },
+   "volume_refri": {
+    "meta": 8767.68,
+    "realizado": 10345.57,
+    "atingimento_pct": 117.99
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P24",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 155.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.77
+   },
+   "volume_refri": {
+    "meta": 11522.97,
+    "realizado": 11285.96,
+    "atingimento_pct": 97.94
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P25",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 174.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.42
+   },
+   "volume_refri": {
+    "meta": 12818.37,
+    "realizado": 12820.39,
+    "atingimento_pct": 100.01
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P26",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 133.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.48
+   },
+   "volume_refri": {
+    "meta": 22713.15,
+    "realizado": 12563.92,
+    "atingimento_pct": 55.31
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P27",
+   "gerencia": "PA",
+   "supervisao": "PA.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 3.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 177.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.43
+   },
+   "volume_refri": {
+    "meta": 24321.6,
+    "realizado": 21744.72,
+    "atingimento_pct": 89.4
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P31",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 3.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 171.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.07
+   },
+   "volume_refri": {
+    "meta": 16977.56,
+    "realizado": 18564.11,
+    "atingimento_pct": 109.34
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P32",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 236.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 35392.72,
+    "realizado": 40634.43,
+    "atingimento_pct": 114.81
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P33",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 146.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.57
+   },
+   "volume_refri": {
+    "meta": 14545.2,
+    "realizado": 14798.35,
+    "atingimento_pct": 101.74
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P34",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 3.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 189.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.88
+   },
+   "volume_refri": {
+    "meta": 15411.6,
+    "realizado": 16533.72,
+    "atingimento_pct": 107.28
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P35",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 199.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.97
+   },
+   "volume_refri": {
+    "meta": 12885.49,
+    "realizado": 12361.44,
+    "atingimento_pct": 95.93
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "P36",
+   "gerencia": "PA",
+   "supervisao": "PA.3",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 2.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 104.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 11548.42,
+    "realizado": 13974.5,
+    "atingimento_pct": 121.0
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O11",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 9.0,
+    "liquida": -8.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 120.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.66
+   },
+   "volume_refri": {
+    "meta": 16454.92,
+    "realizado": 14785.57,
+    "atingimento_pct": 89.85
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O12",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 6.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 92.0,
+    "venda_zero": 5.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.56
+   },
+   "volume_refri": {
+    "meta": 27871.24,
+    "realizado": 20508.14,
+    "atingimento_pct": 73.58
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O13",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 86.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.67
+   },
+   "volume_refri": {
+    "meta": 11003.33,
+    "realizado": 11558.98,
+    "atingimento_pct": 105.04
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O14",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 117.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.14
+   },
+   "volume_refri": {
+    "meta": 14927.63,
+    "realizado": 11898.42,
+    "atingimento_pct": 79.7
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O15",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 143.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.4
+   },
+   "volume_refri": {
+    "meta": 19022.4,
+    "realizado": 10753.53,
+    "atingimento_pct": 56.53
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O16",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 4.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 144.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.22
+   },
+   "volume_refri": {
+    "meta": 27898.86,
+    "realizado": 24158.46,
+    "atingimento_pct": 86.59
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O17",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 161.0,
+    "venda_zero": 13.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.92
+   },
+   "volume_refri": {
+    "meta": 13189.56,
+    "realizado": 11673.0,
+    "atingimento_pct": 88.5
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "O18",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 5.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 125.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.2
+   },
+   "volume_refri": {
+    "meta": 15535.54,
+    "realizado": 11124.36,
+    "atingimento_pct": 71.6
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T61",
+   "gerencia": "PO",
+   "supervisao": "PO.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 1.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 96.52,
+    "realizado": 148.51,
+    "atingimento_pct": 153.86
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C11",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 4.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 97.0,
+    "venda_zero": 9.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.72
+   },
+   "volume_refri": {
+    "meta": 11868.01,
+    "realizado": 11966.57,
+    "atingimento_pct": 100.83
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C12",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 5.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 125.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.6
+   },
+   "volume_refri": {
+    "meta": 14567.1,
+    "realizado": 11919.45,
+    "atingimento_pct": 81.82
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C13",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 2.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 124.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 19594.5,
+    "realizado": 15066.33,
+    "atingimento_pct": 76.89
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C14",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 145.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 95.86
+   },
+   "volume_refri": {
+    "meta": 11870.0,
+    "realizado": 11265.44,
+    "atingimento_pct": 94.9
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C15",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 99.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.97
+   },
+   "volume_refri": {
+    "meta": 13662.45,
+    "realizado": 14214.79,
+    "atingimento_pct": 104.04
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C16",
+   "gerencia": "RI",
+   "supervisao": "RI.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 111.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.39
+   },
+   "volume_refri": {
+    "meta": 8011.12,
+    "realizado": 7718.79,
+    "atingimento_pct": 96.35
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C21",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 128.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.65
+   },
+   "volume_refri": {
+    "meta": 19817.76,
+    "realizado": 19704.48,
+    "atingimento_pct": 99.42
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C22",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 2.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 140.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 18614.73,
+    "realizado": 19437.13,
+    "atingimento_pct": 104.41
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C23",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 124.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.19
+   },
+   "volume_refri": {
+    "meta": 19153.14,
+    "realizado": 12119.55,
+    "atingimento_pct": 63.27
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C24",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 2.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 98.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.97
+   },
+   "volume_refri": {
+    "meta": 10974.81,
+    "realizado": 8344.35,
+    "atingimento_pct": 76.03
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C25",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 2.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 102.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 13301.06,
+    "realizado": 13699.98,
+    "atingimento_pct": 102.99
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C26",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 5.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 86.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.83
+   },
+   "volume_refri": {
+    "meta": 13876.94,
+    "realizado": 11273.74,
+    "atingimento_pct": 81.24
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C27",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 2.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 116.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 13781.15,
+    "realizado": 12154.93,
+    "atingimento_pct": 88.19
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "C28",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 17.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 19533.0,
+    "realizado": 17692.85,
+    "atingimento_pct": 90.57
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T59",
+   "gerencia": "RI",
+   "supervisao": "RI.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 9.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.88
+   },
+   "volume_refri": {
+    "meta": 979.38,
+    "realizado": 1192.23,
+    "atingimento_pct": 121.73
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R11",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 8.0,
+    "retiradas": 3.0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 110.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.36
+   },
+   "volume_refri": {
+    "meta": 89333.05,
+    "realizado": 70228.19,
+    "atingimento_pct": 78.61
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R12",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 5.0,
+    "liquida": -3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 175.0,
+    "venda_zero": 26.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 85.14
+   },
+   "volume_refri": {
+    "meta": 15043.82,
+    "realizado": 9308.05,
+    "atingimento_pct": 61.87
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R13",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 2.0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 167.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.61
+   },
+   "volume_refri": {
+    "meta": 9861.51,
+    "realizado": 7849.89,
+    "atingimento_pct": 79.6
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R14",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 5.0,
+    "liquida": -4.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 137.0,
+    "venda_zero": 12.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.24
+   },
+   "volume_refri": {
+    "meta": 8874.04,
+    "realizado": 9097.26,
+    "atingimento_pct": 102.51
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R15",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 178.0,
+    "venda_zero": 12.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.25
+   },
+   "volume_refri": {
+    "meta": 12916.55,
+    "realizado": 9559.81,
+    "atingimento_pct": 74.01
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R16",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 143.0,
+    "venda_zero": 17.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.11
+   },
+   "volume_refri": {
+    "meta": 7188.14,
+    "realizado": 5527.55,
+    "atingimento_pct": 76.89
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T39",
+   "gerencia": "RV",
+   "supervisao": "RV.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 9.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 3208.94,
+    "realizado": 6531.7,
+    "atingimento_pct": 203.54
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R21",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 4.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 151.0,
+    "venda_zero": 8.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.7
+   },
+   "volume_refri": {
+    "meta": 15524.52,
+    "realizado": 15549.26,
+    "atingimento_pct": 100.15
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R22",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 143.0,
+    "venda_zero": 17.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 88.11
+   },
+   "volume_refri": {
+    "meta": 11330.94,
+    "realizado": 8384.77,
+    "atingimento_pct": 73.99
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R23",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 1.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 174.0,
+    "venda_zero": 17.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 90.22
+   },
+   "volume_refri": {
+    "meta": 25930.6,
+    "realizado": 14500.26,
+    "atingimento_pct": 55.91
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R24",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 113.0,
+    "venda_zero": 14.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 87.61
+   },
+   "volume_refri": {
+    "meta": 7683.26,
+    "realizado": 5602.93,
+    "atingimento_pct": 72.92
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R25",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 3.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 157.0,
+    "venda_zero": 13.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 91.71
+   },
+   "volume_refri": {
+    "meta": 14574.54,
+    "realizado": 6991.73,
+    "atingimento_pct": 47.97
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "R26",
+   "gerencia": "RV",
+   "supervisao": "RV.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 1.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 95.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 92.63
+   },
+   "volume_refri": {
+    "meta": 13236.84,
+    "realizado": 9815.73,
+    "atingimento_pct": 74.15
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S11",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 8.0,
+    "retiradas": 6.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 162.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.38
+   },
+   "volume_refri": {
+    "meta": 18880.87,
+    "realizado": 14586.33,
+    "atingimento_pct": 77.25
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S12",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 2.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 132.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.48
+   },
+   "volume_refri": {
+    "meta": 11897.79,
+    "realizado": 11655.47,
+    "atingimento_pct": 97.96
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S13",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 4.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 181.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.79
+   },
+   "volume_refri": {
+    "meta": 18524.64,
+    "realizado": 17623.34,
+    "atingimento_pct": 95.13
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S14",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 4.0,
+    "retiradas": 1.0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 165.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.18
+   },
+   "volume_refri": {
+    "meta": 11521.37,
+    "realizado": 10570.49,
+    "atingimento_pct": 91.74
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S15",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 3.0,
+    "liquida": -1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 185.0,
+    "venda_zero": 7.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.21
+   },
+   "volume_refri": {
+    "meta": 13620.16,
+    "realizado": 13324.88,
+    "atingimento_pct": 97.83
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S16",
+   "gerencia": "SL",
+   "supervisao": "SL.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 170.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.82
+   },
+   "volume_refri": {
+    "meta": 16228.61,
+    "realizado": 13195.46,
+    "atingimento_pct": 81.3
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S21",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 3.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 154.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.7
+   },
+   "volume_refri": {
+    "meta": 26994.31,
+    "realizado": 17918.92,
+    "atingimento_pct": 66.38
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S22",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 1.0,
+    "retiradas": 1.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 149.0,
+    "venda_zero": 10.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.28
+   },
+   "volume_refri": {
+    "meta": 17651.12,
+    "realizado": 12667.41,
+    "atingimento_pct": 71.76
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S23",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 153.0,
+    "venda_zero": 6.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.07
+   },
+   "volume_refri": {
+    "meta": 10663.03,
+    "realizado": 6424.56,
+    "atingimento_pct": 60.25
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S24",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 161.0,
+    "venda_zero": 3.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.13
+   },
+   "volume_refri": {
+    "meta": 10250.66,
+    "realizado": 7602.44,
+    "atingimento_pct": 74.16
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "S25",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 1.0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 141.0,
+    "venda_zero": 9.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 93.61
+   },
+   "volume_refri": {
+    "meta": 13508.16,
+    "realizado": 12344.75,
+    "atingimento_pct": 91.38
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T37",
+   "gerencia": "SL",
+   "supervisao": "SL.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 2.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 259.29,
+    "realizado": 589.46,
+    "atingimento_pct": 227.33
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "T30",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 2.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 50.0
+   },
+   "volume_refri": {
+    "meta": 89.54,
+    "realizado": 156.46,
+    "atingimento_pct": 174.73
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U11",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 7.0,
+    "retiradas": 6.0,
+    "liquida": 1.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 144.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 97.22
+   },
+   "volume_refri": {
+    "meta": 19021.81,
+    "realizado": 17253.32,
+    "atingimento_pct": 90.7
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U12",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 5.0,
+    "liquida": -2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 160.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.75
+   },
+   "volume_refri": {
+    "meta": 27105.43,
+    "realizado": 21754.76,
+    "atingimento_pct": 80.25
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U13",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 2.0,
+    "liquida": 0.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 120.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.33
+   },
+   "volume_refri": {
+    "meta": 8332.34,
+    "realizado": 8066.05,
+    "atingimento_pct": 96.8
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U14",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 6.0,
+    "retiradas": 1.0,
+    "liquida": 5.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 147.0,
+    "venda_zero": 2.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 98.63
+   },
+   "volume_refri": {
+    "meta": 11104.54,
+    "realizado": 11335.99,
+    "atingimento_pct": 102.08
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U15",
+   "gerencia": "UR",
+   "supervisao": "UR.1",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 5.0,
+    "retiradas": 2.0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 103.0,
+    "venda_zero": 1.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 99.02
+   },
+   "volume_refri": {
+    "meta": 7890.22,
+    "realizado": 10279.48,
+    "atingimento_pct": 130.28
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U21",
+   "gerencia": "UR",
+   "supervisao": "UR.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 3.0,
+    "retiradas": 0,
+    "liquida": 3.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 156.0,
+    "venda_zero": 9.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.23
+   },
+   "volume_refri": {
+    "meta": 15313.96,
+    "realizado": 14954.98,
+    "atingimento_pct": 97.65
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U22",
+   "gerencia": "UR",
+   "supervisao": "UR.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 10.0,
+    "retiradas": 2.0,
+    "liquida": 8.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 184.0,
+    "venda_zero": 10.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 94.56
+   },
+   "volume_refri": {
+    "meta": 14776.23,
+    "realizado": 11914.55,
+    "atingimento_pct": 80.63
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U23",
+   "gerencia": "UR",
+   "supervisao": "UR.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 9.0,
+    "retiradas": 2.0,
+    "liquida": 7.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 121.0,
+    "venda_zero": 4.0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 96.69
+   },
+   "volume_refri": {
+    "meta": 9639.9,
+    "realizado": 10081.01,
+    "atingimento_pct": 104.57
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U24",
+   "gerencia": "UR",
+   "supervisao": "UR.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 0,
+    "retiradas": 0,
+    "liquida": 0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 130.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 14041.92,
+    "realizado": 13160.23,
+    "atingimento_pct": 93.72
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
+    "percentual": null
+   }
+  },
+  {
+   "id": "U25",
+   "gerencia": "UR",
+   "supervisao": "UR.2",
+   "instalacao": {
+    "parque_inicial": null,
+    "instalacoes": 2.0,
+    "retiradas": 0,
+    "liquida": 2.0,
+    "meta": null,
+    "atingimento_pct": null
+   },
+   "cpi": {
+    "base_instalada": 124.0,
+    "venda_zero": 0,
+    "perdidos": 0,
+    "cpi_pct": null,
+    "cpi_sac_pct": 100.0
+   },
+   "volume_refri": {
+    "meta": 9684.12,
+    "realizado": 10989.68,
+    "atingimento_pct": 113.48
+   },
+   "lista_foco": {
+    "status": "pendente",
+    "ativacoes": null,
+    "ativacoes_foco": null,
+    "maximo_foco": null,
     "percentual": null
    }
   }
