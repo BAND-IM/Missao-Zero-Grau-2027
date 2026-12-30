@@ -73,11 +73,10 @@ const todosBlocos = () => [
   [E.mes ? "Status do mês" : "Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
 
-/** O combate à invasão é apurado por mês: o mês aberto mostra o andamento e "Bateu" só vem depois de encerrado. */
-const seloInvasao = (ok, encerrado) => selo(ok ? (encerrado ? "✓ Bateu!" : "✓ Está no jogo") : encerrado ? (ok == null ? "Sem dado" : "Não bateu") : "Ainda não",
-  ok ? "bateu" : ok == null && encerrado ? "" : "falta");
+/** Combate à invasão: "Bateu" ou "Não bateu" também com o mês aberto; o topo diz se o mês está em andamento. */
+const seloInvasao = ok => selo(ok == null ? "Sem dado" : ok ? "✓ Bateu!" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
 // Vale por rota: a linha de total não tem status.
-const blocosInvasao = encerrado => [
+const blocosInvasao = [
   ["Geladeiras pesquisadas", "cpi", [
     ["Ativas", u => numero(u.ativas)],
     ["Meta", u => numero(u.meta)],
@@ -88,7 +87,7 @@ const blocosInvasao = encerrado => [
     ["Sem invasão", u => numero(u.sem_invasao)],
     ["Invadidas", u => numero(u.invadidas), u => u.invadidas > 0 && "negativo"],
     ["%", u => selo(percentual(u.pctLivre), corSimNao(u.condicoes.invasao))]]],
-  ["Status do mês", "status", [[null, u => (u.gerencia ? seloInvasao(u.bateu, encerrado) : "")]]],
+  ["Status do mês", "status", [[null, u => (u.gerencia ? seloInvasao(u.bateu) : "")]]],
 ];
 
 function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
@@ -159,13 +158,12 @@ const TELAS = {
     return tabela("Supervisão", paginar(lista, "supervisões"), total("supervisoes_mistas", lista), u => `SV.${u.id}`);
   },
   invasao() {
-    const doMes = E.invasao[E.mesInvasao];
-    const lista = apurarInvasao(doMes, E.regras).filter(naRota);
+    const lista = apurarInvasao(E.invasao[E.mesInvasao], E.regras).filter(naRota);
     if (!lista.length) {
       $("paginas").hidden = true;
       return el("p", { class: "vazio" }, "Nenhuma rota nos filtros escolhidos.");
     }
-    return tabela("Rota", paginar(lista, "rotas"), totalizarInvasao("Total", lista, E.regras), undefined, blocosInvasao(doMes.encerrado));
+    return tabela("Rota", paginar(lista, "rotas"), totalizarInvasao("Total", lista, E.regras), undefined, blocosInvasao);
   },
   ranking() {
     const premiadas = E.regras.posicoes_premiadas.gerencias_agrupadas, maximo = maximoPontos(E.regras);
