@@ -28,7 +28,8 @@ function el(tag, attrs = {}, ...filhos) {
 const selo = (texto, classe) => (texto === "–" ? texto : el("span", { class: `selo ${classe ?? ""}` }, texto));
 const seloGatilho = (valor, ok) => selo(percentual(valor), ok == null ? "" : ok ? "bateu" : "falta");
 
-const seloSituacao = ok => selo(ok == null ? "Pendente" : ok ? "✓ Bateu!" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
+// "Bateu" só no trimestre, que é o que vale. O mês mostra se a unidade está no caminho.
+const seloSituacao = ok => selo(ok == null ? "Pendente" : E.mes ? (ok ? "✓ Está no jogo" : "Ainda não") : ok ? "✓ Bateu!" : "Não bateu", ok == null ? "" : ok ? "bateu" : "falta");
 // Cor da faixa alcançada: a mesma no % e nos pontos. Na Lista Foco são só duas, e os pontos podem ficar
 // zerados mesmo com a meta batida, quando a regra exige o mínimo de instalação.
 const corInstalacao = u => (u.instalacao.faixa == null ? "" : `f${u.instalacao.faixa}`);
@@ -52,7 +53,7 @@ const blocos = () => todosBlocos().map(([titulo, classe, colunas]) => [titulo, c
   .filter(([, , colunas]) => colunas.length);
 const todosBlocos = () => [
   ["Gatilhos", "volume", [
-    ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
+    ["Vol. Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
     ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
   ["Instalação líquida", "instalacao", [
     ["Meta", u => numero(u.instalacao.meta)],
@@ -63,7 +64,7 @@ const todosBlocos = () => [
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
     ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
   ["Lista Foco", "lista", [
-    ["Meta", u => comMarca(numero(u.lista.meta), u.lista.curta ? "curta" : u.lista.saldo > 0 && `(+${numero(u.lista.saldo)})`)],
+    ["Meta", u => comMarca(numero(u.lista.meta), u.lista.curta && "curta")],
     ["Real", u => numero(u.lista.realizado)],
     ["Dif", u => numero(u.lista.dif), u => u.lista.dif < 0 && "negativo"],
     ["%", u => selo(percentual(u.lista.pct), corSimNao(u.condicoes.lista))],
@@ -197,14 +198,14 @@ const TELAS = {
         linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0", "f-1"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f), `f${i}`])]),
         el("h2", {}, "Lista Foco"),
         linhas([["Meta", `${r.lista_foco.de_pct}% da meta de instalação`], ["Real", "instalação líquida em clientes da lista"],
-          ["Mês a mês", "o que faltou já vem somado na meta seguinte, entre parênteses"], ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"],
+          ["Mês a mês", "o que faltou já vem somado na meta seguinte"], ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"],
           ["Lista curta, não chega à meta", `+${r.lista_foco.pontos} automáticos`, "bateu"]]),
         el("h2", {}, "Gatilhos"),
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
         el("h2", {}, "Status"),
-        linhas([["Bateu!", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Premiação", "só para quem bateu"]]),
+        linhas([["Bateu! (trimestre)", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Está no jogo (mês)", "mesmos critérios, com as metas do mês"], ["Premiação", "só para quem bateu"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
         linhas(Object.entries(PREMIADOS).map(([k, nome]) => [nome, `${r.posicoes_premiadas[k]} primeiros`])),
         linhas([["Desempate", "CPI, depois % de volume"]])),

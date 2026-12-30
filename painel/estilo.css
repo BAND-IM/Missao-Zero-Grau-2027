@@ -78,6 +78,7 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .niveis .colunas .lista { background: #966312; }
 .niveis .colunas .pontos { background: #656071; }
 .niveis .colunas .volume { background: #1c6d92; }
+.niveis .colunas .volume, .niveis td.volume { width: 1px; padding-inline: 5px; }      /* só a largura do número */
 .niveis td.pontos { font-size: 1.1em; }
 .niveis thead .status { background: #24212b; }
 .niveis tr.bateu :is(th, td) { background-image: linear-gradient(rgba(96, 196, 255, .24), rgba(96, 196, 255, .24)); }
