@@ -259,10 +259,10 @@ export function totalizarApuradas(id, dados, apuradas, regras) {
 }
 
 /**
- * Onda de invasão de uma rota: pesquisar o mínimo das geladeiras ativas (KO e Monster) e, das pesquisadas,
- * ter o mínimo sem invasão. A onda não dá pontos e não entra no ranking do trimestre.
+ * Combate à invasão de uma rota no mês: pesquisar o mínimo das geladeiras ativas (KO e Monster) e, das pesquisadas,
+ * ter o mínimo sem invasão. Não dá pontos e não entra no ranking do trimestre.
  */
-function apurarRotaOnda(u, regra) {
+function apurarRotaInvasao(u, regra) {
   const { ativas = null, pesquisadas = null, sem_invasao: livres = null } = u;
   const meta = temDado(ativas) ? Math.ceil(ativas * regra.pesquisada_pct / 100 - FOLGA) : null;
   const pctPesquisa = pct(pesquisadas, ativas), pctLivre = pct(livres, pesquisadas);
@@ -276,10 +276,10 @@ function apurarRotaOnda(u, regra) {
            pctPesquisa, pctLivre, condicoes, bateu: juntar(Object.values(condicoes)) };
 }
 
-export const apurarOnda = (onda, regras) => onda.rotas.map(u => apurarRotaOnda(u, regras.ondas));
+export const apurarInvasao = (mes, regras) => mes.rotas.map(u => apurarRotaInvasao(u, regras.invasao));
 
-/** Total de um recorte da onda. Se falta o valor de uma rota, o total também fica sem dado. */
-export function totalizarOnda(id, rotas, regras) {
+/** Total de um recorte do combate à invasão. Se falta o valor de uma rota, o total também fica sem dado. */
+export function totalizarInvasao(id, rotas, regras) {
   const somar = c => (rotas.length && temDado(...rotas.map(u => u[c])) ? rotas.reduce((t, u) => t + u[c], 0) : null);
-  return apurarRotaOnda({ id, ativas: somar("ativas"), pesquisadas: somar("pesquisadas"), sem_invasao: somar("sem_invasao") }, regras.ondas);
+  return apurarRotaInvasao({ id, ativas: somar("ativas"), pesquisadas: somar("pesquisadas"), sem_invasao: somar("sem_invasao") }, regras.invasao);
 }
