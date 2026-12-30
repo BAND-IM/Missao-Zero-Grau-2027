@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apurar, apurarMes, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, truncar } from "../motor.js";
+import { apurar, apurarMes, apurarOnda, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, totalizarOnda, truncar } from "../motor.js";
 
 const ler = caminho => readFileSync(new URL(caminho, import.meta.url), "utf8");
 const REGRAS = JSON.parse(ler("../regras.json"));
@@ -217,8 +217,22 @@ test("arquivo de exemplo: 11 GCs, 30 supervisões e 90 rotas, sem repetição e 
   assert.deepEqual(dados, JSON.parse(texto));
 });
 
+test("onda de invasão: os dois mínimos, nos dois lados do limite", () => {
+  const o = (ativas, pesquisadas, sem_invasao) => apurarOnda({ rotas: [{ id: "A", ativas, pesquisadas, sem_invasao }] }, REGRAS)[0];
+  const v = u => [u.meta, u.dif, u.invadidas, u.condicoes.pesquisa, u.condicoes.invasao, u.bateu];
+  assert.deepEqual(v(o(100, 80, 72)), [80, 0, 8, true, true, true]);
+  assert.deepEqual(v(o(100, 79, 79)), [80, -1, 0, false, true, false]);
+  assert.deepEqual(v(o(100, 80, 71)), [80, 0, 9, true, false, false]);
+  assert.deepEqual(v(o(101, 80, 80)).slice(0, 4), [81, -1, 0, false]);
+  assert.deepEqual(v(o(100, 0, 0)), [80, -80, 0, false, null, false]);
+  assert.deepEqual(v(o(null, 10, 10)), [null, null, 0, null, true, null]);
+  const t = totalizarOnda("T", [o(100, 80, 72), o(100, 40, 40)], REGRAS);
+  assert.deepEqual([t.ativas, t.pesquisadas, t.sem_invasao, t.bateu], [200, 120, 112, false]);
+  assert.equal(totalizarOnda("T", [o(100, 80, 72), o(null, 1, 1)], REGRAS).ativas, null);
+});
+
 test("a tela não tem número de regra nem cálculo próprio", () => {
-  const numeros = [...REGRAS.instalacao.faixas.flatMap(f => [f.de_pct, f.pontos]), REGRAS.gatilhos.volume_pct, REGRAS.gatilhos.cpi_pct, 190];
+  const numeros = [...REGRAS.instalacao.faixas.flatMap(f => [f.de_pct, f.pontos]), REGRAS.gatilhos.volume_pct, REGRAS.gatilhos.cpi_pct, REGRAS.ondas.pesquisada_pct, REGRAS.ondas.sem_invasao_pct, 190];
   const tela = ler("../tela.js"), html = ler("../index.html").replace(/<head>[\s\S]*?<\/head>/, "");
   for (const n of new Set(numeros)) {
     assert.doesNotMatch(tela, new RegExp(`(?<![\\w.#-])${n}(?![\\w])`), `${n} escrito em tela.js`);
