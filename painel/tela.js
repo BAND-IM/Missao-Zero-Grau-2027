@@ -235,7 +235,7 @@ const TELAS = {
     $("paginas").hidden = true;
     const r = E.regras, fs = r.instalacao.faixas;
     const textoFaixa = (f, i) => (fs[i + 1] ? `De ${f.de_pct}% até menos de ${fs[i + 1].de_pct}%` : `${f.de_pct}% ou mais`);
-    const valorFaixa = f => (f.pontos_por_pp ? `${f.pontos}, mais ${f.pontos_por_pp} por ponto percentual completo` : String(f.pontos));
+    const valorFaixa = f => (f.pontos_por_pp ? `${f.pontos}, mais ${f.pontos_por_pp} por ponto percentual` : String(f.pontos));
     const linhas = pares => el("ul", { class: "linhas" }, ...pares.map(([a, b, cor]) => el("li", {}, el("span", {}, a), el("b", { class: cor && `selo ${cor}` }, b))));
     return el("div", { class: "regras" },
       el("div", {},

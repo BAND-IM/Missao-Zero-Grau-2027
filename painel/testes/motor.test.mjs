@@ -26,12 +26,12 @@ const status = (us, regras = DEFINIDA, n = 2) =>
 test("régua: os dois lados de cada limite", () => {
   const p = v => truncar(pontosInstalacao(v, REGRAS.instalacao));
   assert.deepEqual([-20, 0, 89.99, 90, 99.99, 100, 110, 119.99, 120, 300].map(p),
-    [0, 0, 0, 90, 90, 100, 120, 138, 140, 140]);
+    [0, 0, 0, 90, 90, 100, 120, 139.98, 140, 140]);
 });
 
-test("régua: vale só o ponto percentual completo", () => {
-  assert.equal(REGRAS.instalacao.fracao, "inteira");
-  assert.deepEqual([100, 100.99, 101, 102.77, 105.55, 119.99, 120].map(p => pontosInstalacao(p, REGRAS.instalacao)), [100, 100, 102, 104, 110, 138, 140]);
+test("régua: igual à fórmula do simulador da apresentação", () => {
+  const simulador = v => (v < 90 ? 0 : v < 100 ? 90 : 100 + 2 * (Math.min(v, 120) - 100));
+  for (let v = 8000; v <= 13000; v++) assert.ok(Math.abs(pontosInstalacao(v / 100, REGRAS.instalacao) - simulador(v / 100)) < 1e-6, `${v / 100}%`);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "continua" }), 111);
   assert.equal(pontosInstalacao(105.5, { ...REGRAS.instalacao, fracao: "inteira" }), 110);
 });
