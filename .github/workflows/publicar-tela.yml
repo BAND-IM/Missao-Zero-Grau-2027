@@ -1,10 +1,11 @@
-# Publica no GitHub Pages só a tela de validação e os JSON de api/v1.
-name: Publicar tela de validação
+# Publica no GitHub Pages o painel (painel/), a tela de validação (validacao/) e os JSON de api/v1 e de exemplos/v1.
+# O painel usa os exemplos, com aviso de dados fictícios, enquanto a API não tem nenhum trimestre de 2027.
+name: Publicar painel e tela de validação
 
 on:
   push:
     branches: [main]
-    paths: ["validacao/**", "api/**", ".github/workflows/publicar-tela.yml"]
+    paths: ["painel/**", "validacao/**", "api/**", "exemplos/**", ".github/workflows/publicar-tela.yml"]
   # O commit do robô não dispara o "push" acima; por isso a tela sai também ao fim de cada leitura
   workflow_run:
     workflows: ["Atualizar dados (Datasphere)"]
@@ -35,9 +36,12 @@ jobs:
           ref: main
       - name: Montar o site
         run: |
-          mkdir -p _site/api
+          mkdir -p _site/api _site/exemplos
+          cp -r painel _site/painel
+          rm -r _site/painel/testes
           cp -r validacao _site/validacao
           cp -r api/v1 _site/api/v1
+          cp -r exemplos/v1 _site/exemplos/v1
           echo '<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Missão Zero Grau</title><meta http-equiv="refresh" content="0; url=validacao/"><a href="validacao/">Abrir a tela de validação</a></html>' > _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
