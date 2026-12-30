@@ -78,7 +78,13 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .niveis .colunas .lista { background: #966312; }
 .niveis .colunas .pontos { background: #656071; }
 .niveis .colunas .volume { background: #1c6d92; }
-.niveis .colunas .volume, .niveis td.volume { width: 1px; padding-inline: 5px; }      /* só a largura do número */
+/* Gatilhos: colunas estreitas e discretas. Quem cumpre é só o número na cor; a caixa fica para quem não cumpre. */
+.niveis .colunas .volume, .niveis td.volume { width: 1px; padding-inline: 9px; }
+.niveis .blocos .volume { background: #12384c; }
+.niveis .colunas .volume { background: #1a4a61; color: #d5e8f2; }
+.niveis td.volume { background: rgba(143, 220, 255, .04); }
+.niveis tr td.volume .selo { min-width: 0; padding-inline: .4em; background: none; font-size: .96em; }
+.niveis tr td.volume .selo.falta { background: rgba(255, 120, 145, .16); }
 .niveis td.pontos { font-size: 1.1em; }
 .niveis thead .status { background: #24212b; }
 .niveis tr.bateu :is(th, td) { background-image: linear-gradient(rgba(96, 196, 255, .24), rgba(96, 196, 255, .24)); }
