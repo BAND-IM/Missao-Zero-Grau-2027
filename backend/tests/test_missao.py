@@ -108,6 +108,13 @@ class Niveis(unittest.TestCase):
         self.assertEqual(c.bloco("gc", ["GU", "PO"], ["202701"])["instalacao"]["meta"], 30)
         self.assertIsNone(c.bloco("gc", ["AN"], ["202710"])["instalacao"]["meta"])
 
+    def test_cpi_soma_as_perdidas_nas_ativas(self):
+        b = Calculo(self.d, self.foto).bloco("gc", ["AN"], ["202701"])
+        c, meta = b["cpi"], b["instalacao"]["meta"]
+        self.assertGreater(c["perdidos"], 0)
+        ativas = c["base_instalada"] + c["perdidos"]
+        self.assertEqual(c["cpi_pct"], cpi_apresentacao(ativas, meta, c["venda_zero"], c["perdidos"]))
+
     def test_mes_sem_foto(self):
         b = Calculo(self.d, None).bloco("gc", ["AN"], MESES)
         self.assertIsNone(b["cpi"]["base_instalada"])

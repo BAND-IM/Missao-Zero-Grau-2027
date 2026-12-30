@@ -51,7 +51,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
 | `instalacao.parque_inicial` | Geladeiras no mercado em 31/12/2026 |
 | `instalacao.liquida` | `instalacoes - retiradas` no período |
 | `instalacao.atingimento_pct` | `liquida / meta`. Pode ser negativo |
-| `cpi.cpi_pct` | **Use este no gatilho.** `(ativas + meta - venda zero - perdidas) / (ativas + meta + perdidas)`, com a base instalada como "ativas" e a meta de instalação do período |
+| `cpi.cpi_pct` | **Use este no gatilho.** `(ativas + meta - venda zero - perdidas) / (ativas + meta + perdidas)`, com "ativas" = base instalada + perdidos (a base não traz os perdidos) e a meta de instalação do período |
 | `cpi.cpi_sac_pct` | Fórmula do relatório do SAC, só para conferência |
 | `volume_refri` | Refrigerantes, realizado contra a meta |
 

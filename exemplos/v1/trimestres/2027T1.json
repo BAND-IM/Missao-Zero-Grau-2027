@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T11:34:30-03:00",
+ "atualizado_em": "2026-12-30T11:41:07-03:00",
  "simulado": true,
  "comodato_validado": false,
  "trimestre": "2027T1",
@@ -51,7 +51,7 @@
    "base_instalada": 16381.0,
    "venda_zero": 1054.0,
    "perdidos": 133.0,
-   "cpi_pct": 92.53,
+   "cpi_pct": 92.59,
    "cpi_sac_pct": 92.75
   },
   "volume_refri": {
@@ -83,7 +83,7 @@
     "base_instalada": 1087.0,
     "venda_zero": 62.0,
     "perdidos": 8.0,
-    "cpi_pct": 93.51,
+    "cpi_pct": 93.55,
     "cpi_sac_pct": 93.56
    },
    "volume_refri": {
@@ -114,7 +114,7 @@
     "base_instalada": 979.0,
     "venda_zero": 63.0,
     "perdidos": 11.0,
-    "cpi_pct": 92.48,
+    "cpi_pct": 92.55,
     "cpi_sac_pct": 92.44
    },
    "volume_refri": {
@@ -207,7 +207,7 @@
     "base_instalada": 1017.0,
     "venda_zero": 76.0,
     "perdidos": 9.0,
-    "cpi_pct": 91.94,
+    "cpi_pct": 92.0,
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
@@ -238,7 +238,7 @@
     "base_instalada": 1063.0,
     "venda_zero": 64.0,
     "perdidos": 8.0,
-    "cpi_pct": 93.31,
+    "cpi_pct": 93.36,
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
@@ -269,7 +269,7 @@
     "base_instalada": 1109.0,
     "venda_zero": 52.0,
     "perdidos": 7.0,
-    "cpi_pct": 94.62,
+    "cpi_pct": 94.65,
     "cpi_sac_pct": 94.67
    },
    "volume_refri": {
@@ -486,7 +486,7 @@
     "base_instalada": 1203.0,
     "venda_zero": 78.0,
     "perdidos": 9.0,
-    "cpi_pct": 92.47,
+    "cpi_pct": 92.52,
     "cpi_sac_pct": 92.76
    },
    "volume_refri": {
@@ -517,7 +517,7 @@
     "base_instalada": 1187.0,
     "venda_zero": 84.0,
     "perdidos": 11.0,
-    "cpi_pct": 91.59,
+    "cpi_pct": 91.66,
     "cpi_sac_pct": 91.99
    },
    "volume_refri": {
@@ -584,7 +584,7 @@
     "base_instalada": 1087.0,
     "venda_zero": 62.0,
     "perdidos": 8.0,
-    "cpi_pct": 93.51,
+    "cpi_pct": 93.55,
     "cpi_sac_pct": 93.56
    },
    "volume_refri": {
@@ -618,7 +618,7 @@
     "base_instalada": 979.0,
     "venda_zero": 63.0,
     "perdidos": 11.0,
-    "cpi_pct": 92.48,
+    "cpi_pct": 92.55,
     "cpi_sac_pct": 92.44
    },
    "volume_refri": {
@@ -652,7 +652,7 @@
     "base_instalada": 1017.0,
     "venda_zero": 76.0,
     "perdidos": 9.0,
-    "cpi_pct": 91.94,
+    "cpi_pct": 92.0,
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
@@ -686,7 +686,7 @@
     "base_instalada": 1063.0,
     "venda_zero": 64.0,
     "perdidos": 8.0,
-    "cpi_pct": 93.31,
+    "cpi_pct": 93.36,
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
@@ -720,7 +720,7 @@
     "base_instalada": 1109.0,
     "venda_zero": 52.0,
     "perdidos": 7.0,
-    "cpi_pct": 94.62,
+    "cpi_pct": 94.65,
     "cpi_sac_pct": 94.67
    },
    "volume_refri": {
@@ -754,7 +754,7 @@
     "base_instalada": 1203.0,
     "venda_zero": 78.0,
     "perdidos": 9.0,
-    "cpi_pct": 92.47,
+    "cpi_pct": 92.52,
     "cpi_sac_pct": 92.76
    },
    "volume_refri": {
@@ -788,7 +788,7 @@
     "base_instalada": 1187.0,
     "venda_zero": 84.0,
     "perdidos": 11.0,
-    "cpi_pct": 91.59,
+    "cpi_pct": 91.66,
     "cpi_sac_pct": 91.99
    },
    "volume_refri": {
@@ -823,7 +823,7 @@
     "base_instalada": 2266.0,
     "venda_zero": 109.0,
     "perdidos": 15.0,
-    "cpi_pct": 94.13,
+    "cpi_pct": 94.17,
     "cpi_sac_pct": 94.52
    },
    "volume_refri": {
@@ -858,7 +858,7 @@
     "base_instalada": 2156.0,
     "venda_zero": 168.0,
     "perdidos": 16.0,
-    "cpi_pct": 91.2,
+    "cpi_pct": 91.26,
     "cpi_sac_pct": 91.46
    },
    "volume_refri": {
@@ -893,7 +893,7 @@
     "base_instalada": 2176.0,
     "venda_zero": 160.0,
     "perdidos": 19.0,
-    "cpi_pct": 91.35,
+    "cpi_pct": 91.42,
     "cpi_sac_pct": 91.77
    },
    "volume_refri": {
@@ -928,7 +928,7 @@
     "base_instalada": 2138.0,
     "venda_zero": 138.0,
     "perdidos": 20.0,
-    "cpi_pct": 92.2,
+    "cpi_pct": 92.27,
     "cpi_sac_pct": 92.6
    },
    "volume_refri": {
@@ -965,7 +965,7 @@
     "base_instalada": 2066.0,
     "venda_zero": 125.0,
     "perdidos": 19.0,
-    "cpi_pct": 93.01,
+    "cpi_pct": 93.07,
     "cpi_sac_pct": 93.03
    },
    "volume_refri": {
@@ -1001,7 +1001,7 @@
     "base_instalada": 3189.0,
     "venda_zero": 192.0,
     "perdidos": 24.0,
-    "cpi_pct": 93.31,
+    "cpi_pct": 93.36,
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {

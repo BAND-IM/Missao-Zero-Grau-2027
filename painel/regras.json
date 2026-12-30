@@ -14,14 +14,12 @@
   "gatilhos": {
     "volume_pct": 90,
     "cpi_pct": 85,
-    "cpi_formula": null
+    "cpi_formula": "apresentacao"
   },
   "posicoes_premiadas": { "gerencias_agrupadas": 6, "gm_sm": 6, "supervisoes_mistas": 12 },
   "pendencias": [
-    { "id": "cpi_formula", "titulo": "Fórmula do CPI", "texto": "SAC ou apresentação. O painel mostra as duas; sem a definição, ninguém recebe posição oficial." },
-    { "id": "dia_visita", "titulo": "Filtro de Dia Visita", "texto": "Ele tira as geladeiras perdidas da Base. Falta confirmar se continua." },
+    { "id": "cpi_formula", "titulo": "Perdidas no CPI", "texto": "Fórmula da apresentação, com as perdidas dentro das Ativas. Falta confirmar se elas também somam no denominador, como está hoje." },
     { "id": "perdidas_12_meses", "titulo": "Perdidas", "texto": "Contar todas, como hoje, ou só as dos últimos 12 meses." },
-    { "id": "ativas", "titulo": "Ativas na fórmula da apresentação", "texto": "Parque de 31/12/2026 ou base da leitura. Hoje usa a base da leitura." },
     { "id": "fracao", "titulo": "Fração na régua de pontos", "texto": "Premissa provisória: a fração conta, como no simulador da apresentação (105,5% = 111 pontos)." },
     { "id": "lista_foco", "titulo": "Lista Foco", "texto": "A lista já existe. Falta ligar os clientes dela à leitura das instalações, sem publicar código de cliente. Até lá, o pilar aparece sem dados." },
     { "id": "lista_foco_base", "titulo": "Meta mensal da Lista Foco", "texto": "O que falta em um mês soma no seguinte. O que passa da meta conta só no próprio mês. Regra a confirmar no final." },

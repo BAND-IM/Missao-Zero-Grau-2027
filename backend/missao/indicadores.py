@@ -23,7 +23,7 @@ def pct(parte: float | None, todo: float | None) -> float | None:
 
 
 def cpi_apresentacao(ativas, meta, venda_zero, perdidos) -> float | None:
-    """(Ativas + Meta - Venda Zero - Perdidas) / (Ativas + Meta + Perdidas); Ativas = base instalada."""
+    """(Ativas + Meta - Venda Zero - Perdidas) / (Ativas + Meta + Perdidas); Ativas = base instalada + perdidas."""
     if None in (ativas, meta, venda_zero, perdidos):
         return None
     return pct(ativas + meta - venda_zero - perdidos, ativas + meta + perdidos)
@@ -101,7 +101,7 @@ class Calculo:
             "instalacao": {"parque_inicial": parque, "instalacoes": inst, "retiradas": ret, "liquida": inst - ret,
                            "meta": None if meta is None else round(meta, 2), "atingimento_pct": pct(inst - ret, meta)},
             "cpi": {"base_instalada": base, "venda_zero": vz, "perdidos": perd,
-                    "cpi_pct": cpi_apresentacao(base, meta, vz, perd), "cpi_sac_pct": cpi_sac(base, vz, perd)},
+                    "cpi_pct": cpi_apresentacao(None if None in (base, perd) else base + perd, meta, vz, perd), "cpi_sac_pct": cpi_sac(base, vz, perd)},
             "volume_refri": {"meta": round(v_meta, 2) or None, "realizado": round(v_real, 2),
                              "atingimento_pct": pct(v_real, v_meta)},
             "lista_foco": {"status": "pendente", "ativacoes": None, "ativacoes_foco": None, "maximo_foco": None, "percentual": None},

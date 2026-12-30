@@ -33,7 +33,7 @@ Com o servidor aberto, acesse `http://localhost:8027/painel/`. Enquanto não hou
 | `painel/motor.js` | Único lugar que calcula pontos, gatilhos, status e ranking |
 | `painel/tela.js` | Só mostra o resultado do motor |
 
-A fórmula do CPI está pendente (`"cpi_formula": null`): o painel mostra as duas e ninguém recebe posição oficial. Quando for definida, troque por `"sac"` ou `"apresentacao"`.
+A fórmula do CPI é a da apresentação (`"cpi_formula": "apresentacao"`), com as perdidas dentro das Ativas. Com `null`, o painel mostra as duas fórmulas e ninguém recebe posição oficial.
 
 Testes do motor: `node --test painel/testes/*.test.mjs` (Node 22).
 

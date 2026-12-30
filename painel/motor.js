@@ -77,9 +77,12 @@ export const cpiSac = c =>
   temDado(c.base_instalada, c.venda_zero, c.perdidos)
     ? pct(c.base_instalada - c.venda_zero - c.perdidos, c.base_instalada) : null;
 
-export const cpiApresentacao = (c, meta) =>
-  temDado(c.base_instalada, c.venda_zero, c.perdidos, meta)
-    ? pct(c.base_instalada + meta - c.venda_zero - c.perdidos, c.base_instalada + meta + c.perdidos) : null;
+/** Regra do gatilho: (Ativas + Meta - Venda Zero - Perdidas) / (Ativas + Meta + Perdidas). As Ativas incluem as perdidas, que a base instalada da API não traz. */
+export function cpiApresentacao(c, meta) {
+  if (!temDado(c.base_instalada, c.venda_zero, c.perdidos, meta)) return null;
+  const ativas = c.base_instalada + c.perdidos;
+  return pct(ativas + meta - c.venda_zero - c.perdidos, ativas + meta + c.perdidos);
+}
 
 /** true, false ou null (sem dado ou regra pendente). */
 const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : null);

@@ -11,6 +11,7 @@ const com = mudancas => {
   for (const [grupo, valores] of Object.entries(mudancas)) Object.assign(r[grupo], valores);
   return r;
 };
+const PENDENTE = com({ gatilhos: { cpi_formula: null } });
 const DEFINIDA = com({ gatilhos: { cpi_formula: "sac" }, lista_foco: { exige_faixa_instalacao: true } });
 const unidade = (id, o = {}) => ({
   id,
@@ -84,14 +85,14 @@ test("total da Lista Foco é a soma das linhas, e falta de dado não vira zero",
 
 test("status dos gatilhos: um que falha basta; pendente só quando nada falhou", () => {
   const g = (o, r = DEFINIDA) => apurar(unidade("A", o), r).gatilhos.todos;
-  assert.deepEqual([g({}), g({ volume: 899 }), g({ vz: 151 }), g({}, REGRAS), g({ volume: 899 }, REGRAS)], [true, false, false, null, false]);
+  assert.deepEqual([g({}), g({ volume: 899 }), g({ vz: 151 }), g({}, PENDENTE), g({ volume: 899 }, PENDENTE)], [true, false, false, null, false]);
 });
 
 test("só bate quem pontua nos dois pilares e cumpre os dois gatilhos", () => {
   const lista = foco => ({ status: "ok", ativacoes_foco: foco });
   const b = (o, r = DEFINIDA) => apurar(unidade("A", { lista: lista(50), ...o }), r).bateu;
   assert.deepEqual([b({}), b({ liquida: 90 }), b({ liquida: 89 }), b({ lista: lista(49) }), b({ volume: 899 }), b({ vz: 151 })], [true, true, false, false, false, false]);
-  assert.deepEqual([b({}, REGRAS), b({ meta: null }), b({ lista: { status: "pendente" } }), b({ liquida: 89 }, REGRAS)], [null, null, null, false]);
+  assert.deepEqual([b({}, PENDENTE), b({ meta: null }), b({ lista: { status: "pendente" } }), b({ liquida: 89 }, PENDENTE)], [null, null, null, false]);
   const t = totalizar("T", [unidade("A", { lista: lista(60) }), unidade("B", { lista: lista(49) })], DEFINIDA);
   assert.deepEqual([t.bateu, totalizar("T", [unidade("B", { lista: lista(49) })], DEFINIDA).bateu], [true, false]);
 });
@@ -108,9 +109,9 @@ test("máximo do trimestre é 190", () => {
 
 test("CPI: as duas fórmulas e a escolha da oficial", () => {
   const u = { ...unidade("A", { meta: 5 }), cpi: { base_instalada: 100, venda_zero: 10, perdidos: 5 } };
-  const a = apurar(u, REGRAS);
+  const a = apurar(u, PENDENTE);
   assert.equal(a.cpi.sac, 85);
-  assert.equal(truncar(a.cpi.apresentacao), 81.81);
+  assert.equal(truncar(a.cpi.apresentacao), 82.6);      // ativas 105: (105 + 5 - 10 - 5) / (105 + 5 + 5)
   assert.equal(a.gatilhos.cpi, null);
   assert.equal(apurar(u, com({ gatilhos: { cpi_formula: "sac" } })).gatilhos.cpi, true);
   assert.equal(apurar(u, com({ gatilhos: { cpi_formula: "apresentacao" } })).gatilhos.cpi, false);
@@ -118,7 +119,7 @@ test("CPI: as duas fórmulas e a escolha da oficial", () => {
 });
 
 test("sem a fórmula do CPI ninguém tem posição oficial, mas os pontos aparecem", () => {
-  const r = classificar([unidade("A", { liquida: 120 }), unidade("B", { volume: 100 })].map(u => apurar(u, REGRAS)), 6);
+  const r = classificar([unidade("A", { liquida: 120 }), unidade("B", { volume: 100 })].map(u => apurar(u, PENDENTE)), 6);
   assert.deepEqual(r.map(u => [u.id, u.pontos.total, u.posicao, u.status]), [["A", 190, null, "pendente"], ["B", 150, null, "nao"]]);
 });
 
