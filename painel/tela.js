@@ -10,12 +10,14 @@ const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Vo
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: "", invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: null, previa: false, invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
   return t == null ? "–" : t.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }).replace("-", "−");
 };
+// A meta do Datasphere, até dezembro de 2026, tem decimais; a do incentivo é inteira
+const quantidade = v => numero(v, v == null || Number.isInteger(v) ? 0 : 2);
 const percentual = v => (v == null ? "–" : numero(v, 2) + "%");
 const pontos = v => (v == null ? "–" : numero(v, Number.isInteger(truncar(v, 1)) ? 0 : 1));
 
@@ -56,11 +58,11 @@ const todosBlocos = () => [
     ["Vol. Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
     ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
   ["Instalação líquida", "instalacao", [
-    ["Meta", u => numero(u.instalacao.meta)],
+    ["Meta", u => quantidade(u.instalacao.meta)],
     ["Instal.", u => numero(u.instalacao.instalacoes), () => "fraco"],
     ["Retir.", u => numero(u.instalacao.retiradas), () => "fraco"],
     ["Líquida", u => numero(u.instalacao.liquida), u => u.instalacao.liquida < 0 && "negativo"],
-    ["Dif", u => numero(u.instalacao.dif), u => u.instalacao.dif < 0 && "negativo"],
+    ["Dif", u => quantidade(u.instalacao.dif), u => u.instalacao.dif < 0 && "negativo"],
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
     ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
   ["Lista Foco", "lista", [
@@ -158,6 +160,10 @@ const TELAS = {
     return tabela("Supervisão", paginar(lista, "supervisões"), total("supervisoes_mistas", lista), u => `SV.${u.id}`);
   },
   invasao() {
+    if (!E.mesInvasao) {
+      $("paginas").hidden = true;
+      return el("p", { class: "vazio" }, "Nenhuma pesquisa enviada até agora.");
+    }
     const lista = apurarInvasao(E.invasao[E.mesInvasao], E.regras).filter(naRota);
     if (!lista.length) {
       $("paginas").hidden = true;
@@ -252,13 +258,13 @@ function desenhar() {
     $(`aba-${a}`).tabIndex = a === E.aba ? 0 : -1;
   }
   $("painel").setAttribute("aria-labelledby", `aba-${E.aba}`);
-  const porRota = ["rota", "invasao"].includes(E.aba);
+  const porRota = E.aba === "rota" || (E.aba === "invasao" && Boolean(E.mesInvasao));
   $("campo-gerencia").hidden = !porRota && E.aba !== "supervisao";
   $("campo-supervisao").hidden = !porRota;
   $("campo-busca").hidden = !porRota;
   const escolhido = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
     : (porRota && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
-  $("campo-visao").hidden = ![...NIVEIS, "invasao"].includes(E.aba);
+  $("campo-visao").hidden = !porRota && !NIVEIS.includes(E.aba);
   montarVisao();
   $("filtro").textContent = porRota && E.busca ? `${escolhido}, rota “${E.busca}”` : escolhido;
   $("painel").replaceChildren(TELAS[E.aba]());
@@ -267,12 +273,13 @@ function desenhar() {
 /** Botões Trimestre e meses. O mês sem arquivo fica desabilitado. */
 function montarVisao() {
   const mensal = E.mes && NIVEIS.includes(E.aba), parcial = E.dados.ate_mes !== E.dados.meses.at(-1);
-  $("situacao").textContent = mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
+  $("situacao").textContent = E.previa ? `Mês de ${nomeMes(E.dados.ate_mes)}, antes do incentivo`
+    : mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
     : `Prévia até ${nomeMes(E.dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
   // O combate à invasão só tem visão mensal, com mês próprio: não muda o período escolhido nas outras abas
-  const naInvasao = E.aba === "invasao", campo = naInvasao ? "mesInvasao" : "mes", comDado = naInvasao ? E.invasao : E.meses;
+  const naInvasao = E.aba === "invasao" && Boolean(E.mesInvasao), campo = naInvasao ? "mesInvasao" : "mes", comDado = naInvasao ? E.invasao : E.meses;
   if (naInvasao) $("situacao").textContent = `Mês de ${nomeMes(E.mesInvasao)}, ${E.invasao[E.mesInvasao].encerrado ? "encerrado" : "em andamento"}`;
-  const opcoes = [...(naInvasao ? [] : [["", "Trimestre"]]), ...E.dados.meses.map(m => [m, nomeMes(m).split("/")[0]])];
+  const opcoes = [...(naInvasao || E.previa ? [] : [["", "Trimestre"]]), ...E.dados.meses.map(m => [m, nomeMes(m).split("/")[0]])];
   $("campo-visao").replaceChildren(...opcoes.map(([m, rotulo]) => {
     const b = el("button", { type: "button", "aria-pressed": String(m === E[campo]), disabled: Boolean(m) && !comDado[m] }, rotulo);
     b.onclick = () => { E[campo] = m; desenhar(); [...$("campo-visao").children].find(x => x.getAttribute("aria-pressed") === "true").focus(); };
@@ -314,12 +321,11 @@ async function carregar() {
   const { meses: comPesquisa } = await ler(`${E.base}invasao/index.json`);
   const invasao = await Promise.all(meses.filter(m => comPesquisa.includes(m.mes)).map(async m => juntarInvasao(await ler(`${E.base}invasao/${m.mes}.json`), m)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
-  E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
-  if (!E.meses[E.mes]) E.mes = "";
+  E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: E.previa ? apurarMes([m], { ...dados, meses: [m.mes] }, E.regras) : apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
+  if (E.mes == null || (E.mes && !E.meses[E.mes])) E.mes = meses.at(-1)?.mes ?? "";      // abre no mês mais recente, com a meta dele
   E.invasao = Object.fromEntries(invasao.map(m => [m.mes, m]));
   if (!E.invasao[E.mesInvasao]) E.mesInvasao = invasao.at(-1)?.mes ?? "";
-  $("aba-invasao").hidden = !invasao.length;          // sem pesquisa publicada, a aba não aparece
-  if (!invasao.length && E.aba === "invasao") E.aba = "gerencia";
+  $("aba-ranking").hidden = E.previa;                 // antes do incentivo não há pontos nem posição
   E.dados = dados;
   E.apurado = apurarTrimestre(dados, E.regras);
   E.pagina = 1;
@@ -346,10 +352,13 @@ async function iniciar() {
   E.regras = regras;
   E.indice = indice;
   let periodos = indice.trimestres.filter(t => t >= regras.primeiro_trimestre);
-  if (!periodos.length) {                             // antes de 2027 só existe a demonstração
+  if (location.search === "?demo") {                  // demonstração com dados fictícios, só para ver o layout
     E.base = EXEMPLOS;
     E.indice = await ler(EXEMPLOS + "index.json");
     periodos = E.indice.trimestres;
+  } else if (!periodos.length) {                      // antes de 2027: a leitura real mais recente, só no mês
+    E.previa = true;
+    periodos = indice.trimestres.slice(-1);
   }
   $("periodo").replaceChildren(...periodos.map((t, i) => el("option", { value: t, selected: i === periodos.length - 1 }, nomeTrimestre(t))));
   await carregar();
@@ -366,7 +375,7 @@ ABAS.forEach(a => {
     $(`aba-${destino}`).focus();
   };
 });
-$("periodo").onchange = () => carregar().catch(falhar);
+$("periodo").onchange = () => { E.mes = null; carregar().catch(falhar); };
 for (const id of ["gerencia", "supervisao"]) {
   $(id).onchange = e => { E[id] = e.target.value; E.pagina = 1; montarFiltros(); desenhar(); };
 }

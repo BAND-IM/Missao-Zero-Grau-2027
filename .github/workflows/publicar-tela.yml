@@ -1,5 +1,5 @@
 # Publica no GitHub Pages o painel (painel/), a tela de validação (validacao/) e os JSON de api/v1 e de exemplos/v1.
-# O painel usa os exemplos, com aviso de dados fictícios, enquanto a API não tem nenhum trimestre de 2027.
+# O painel usa a API; os exemplos fictícios aparecem só em painel/?demo e na tela de envio até janeiro de 2027.
 name: Publicar painel e tela de validação
 
 on:

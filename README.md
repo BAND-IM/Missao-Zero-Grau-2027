@@ -25,7 +25,7 @@ Com o servidor aberto, acesse `http://localhost:8027/` e compare a tabela com a 
 
 ## Painel do incentivo
 
-Com o servidor aberto, acesse `http://localhost:8027/painel/`. Enquanto não houver trimestre de 2027 na API, ele abre uma **demonstração com dados fictícios** da pasta `exemplos/`. O painel ainda não é publicado na internet.
+Com o servidor aberto, acesse `http://localhost:8027/painel/`. Ele abre no mês mais recente, com a meta do mês. Enquanto não houver trimestre de 2027 na API, mostra a leitura real de dezembro de 2026, sem pontos nem ranking. A **demonstração com dados fictícios** fica em `painel/?demo`.
 
 | Arquivo | O que faz |
 |---|---|
