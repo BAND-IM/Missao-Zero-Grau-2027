@@ -33,7 +33,7 @@ Os arquivos de mês e de trimestre trazem os mesmos níveis, cada um com o mesmo
 | `gerencias_agrupadas` | Agrupamento da apresentação: `GU_PO`, `RI_UR`, `IT_MO`, `PA_DI` e as demais sozinhas. **Use este nível no ranking de GC**, pois é nele que existe a meta. A `AT` não entra: ela segue a regra Segmentada |
 | `gm_sm` | Um por GM/SM. Vem vazio até definirmos as gerências de cada um |
 | `supervisoes_mistas` | Supervisões em que a maioria dos clientes é da segmentação Mista. Os números incluem todas as rotas da supervisão |
-| `rotas` | Rotas das supervisões mistas, com `supervisao` e `gerencia`. Vem vazio nos dados reais enquanto `PUBLICAR_ROTAS` for `False` em `regras.py`. Não há meta de instalação por rota |
+| `rotas` | Rotas das supervisões mistas, com `supervisao` e `gerencia`. Publicadas por decisão de 30/12/2026; para parar, `PUBLICAR_ROTAS = False` em `regras.py`. Não há meta de instalação por rota |
 
 ## Bloco de indicadores
 

@@ -24,7 +24,7 @@
     { "id": "ativas", "titulo": "Ativas na fórmula da apresentação", "texto": "Parque de 31/12/2026 ou base da leitura. Hoje usa a base da leitura." },
     { "id": "fracao", "titulo": "Fração na régua de pontos", "texto": "Premissa provisória: a fração conta, como no simulador da apresentação (105,5% = 111 pontos)." },
     { "id": "lista_foco", "titulo": "Lista Foco", "texto": "A lista já existe. Falta ligar os clientes dela à leitura das instalações, sem publicar código de cliente. Até lá, o pilar aparece sem dados." },
-    { "id": "lista_foco_base", "titulo": "Meta mensal da Lista Foco", "texto": "O que falta em um mês soma no seguinte. Falta confirmar se o que passa da meta abate o mês seguinte; hoje não abate." },
+    { "id": "lista_foco_base", "titulo": "Meta mensal da Lista Foco", "texto": "O que falta em um mês soma no seguinte. O que passa da meta conta só no próprio mês. Regra a confirmar no final." },
     { "id": "lista_foco_minimo", "titulo": "Lista Foco abaixo do mínimo de instalação", "texto": "Falta definir se quem não atingiu a primeira faixa recebe os pontos da lista." },
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua." },
     { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },

@@ -4,6 +4,7 @@ import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gerar
@@ -71,11 +72,17 @@ class Niveis(unittest.TestCase):
     def test_rota_so_sai_quando_a_publicacao_e_decidida(self):
         self.assertEqual(Calculo(self.d, self.foto).niveis(MESES, {}, rotas=False)["rotas"], [])
         self.assertIn("rota", self.foto["venda_zero"])
-        self.assertFalse(R.PUBLICAR_ROTAS)
-        self.assertTrue(all("rota" not in m for m in gerar.sem_rotas(self.foto).values()))
+        with mock.patch.object(R, "PUBLICAR_ROTAS", False):
+            self.assertTrue(all("rota" not in m for m in gerar.publicavel(self.foto).values()))
+
+    def test_so_codigo_de_rota_e_publicado(self):
+        foto = {"base_instalada": {"gc": {}, "sv": {}, "rota": {"T35": 1.0, "APE": 2.0, "T35 - NOME FICTICIO": 3.0}}}
+        self.assertEqual(gerar.publicavel(foto)["base_instalada"]["rota"], {"T35": 1.0, "APE": 2.0})
+        self.assertEqual([gerar.so_codigo(r) for r in ("233", "AN.1-1", "NOME FICTICIO", "NOME", "")],
+                         [True, True, False, False, False])
 
     def test_foto_antiga_sem_rota_fica_sem_dado(self):
-        b = Calculo(self.d, gerar.sem_rotas(self.foto)).bloco("rota", ["AN.1-1"], MESES)
+        b = Calculo(self.d, {m: {"gc": {}, "sv": {}} for m in self.foto}).bloco("rota", ["AN.1-1"], MESES)
         self.assertIsNone(b["cpi"]["base_instalada"])
         self.assertIsNone(b["cpi"]["cpi_sac_pct"])
 

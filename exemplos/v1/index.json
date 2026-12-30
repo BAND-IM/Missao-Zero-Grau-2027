@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T11:16:39-03:00",
+ "atualizado_em": "2026-12-30T11:34:30-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes_referencia": "202702",
@@ -147,10 +147,6 @@
   {
    "id": "metas_pares",
    "descricao": "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."
-  },
-  {
-   "id": "rotas",
-   "descricao": "Dados por rota não publicados: falta a decisão (PUBLICAR_ROTAS em regras.py)."
   },
   {
    "id": "metas_rota",

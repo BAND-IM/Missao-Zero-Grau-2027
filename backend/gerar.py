@@ -39,11 +39,15 @@ def gravar(arquivo: Path, conteudo) -> None:
     os.replace(tmp, arquivo)
 
 
-def sem_rotas(foto: dict) -> dict:
-    """Tira o nível rota da foto quando ele não pode ser publicado."""
-    if R.PUBLICAR_ROTAS:
-        return foto
-    return {medida: {k: v for k, v in niveis.items() if k != "rota"} for medida, niveis in foto.items()}
+def so_codigo(rota: str) -> bool:
+    """Código de rota (T35, 233, APE): curto, sem espaço e com número, ou até 3 letras. O resto pode ser nome de pessoa."""
+    return bool(re.fullmatch(r"(?=.*\d)[A-Z0-9.\-]{1,8}|[A-Z]{1,3}", rota))
+
+
+def publicavel(foto: dict) -> dict:
+    """Foto que pode ir para o repositório público: sem o nível rota, ou só com códigos de rota."""
+    return {medida: {k: {r: v for r, v in n.items() if so_codigo(r)} if k == "rota" else n
+                     for k, n in niveis.items() if k != "rota" or R.PUBLICAR_ROTAS} for medida, niveis in foto.items()}
 
 
 def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
@@ -53,7 +57,7 @@ def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar:
                  "Use --forcar só se aceitar a posição de hoje como ponto de partida.")
     linhas = fonte.comodato("base_instalada", [])
     foto = resumir_foto({"base_instalada": linhas, "venda_zero": [], "perdidos": []})
-    foto = (foto if isinstance(fonte, Simulado) else sem_rotas(foto))["base_instalada"]
+    foto = (foto if isinstance(fonte, Simulado) else publicavel(foto))["base_instalada"]
     if not foto["gc"]:
         sys.exit("O Datasphere não devolveu o parque. Nada foi gravado.")
     if detalhar and isinstance(fonte, Datasphere):
@@ -124,7 +128,7 @@ def main() -> None:
         if not foto["base_instalada"]["gc"]:
             sys.exit("O Datasphere não devolveu a base instalada. Nada foi gravado.")
         if not a.simulado:
-            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **sem_rotas(foto)})
+            gravar(arq_foto, {"capturado_em": agora.isoformat(timespec="seconds"), **publicavel(foto)})
     else:
         foto = ler(arq_foto)
     parque = {k: foto["base_instalada"][k] for k in ("gc", "sv", "rota")} if a.simulado else ler(dados_dir / "parque.json")
@@ -144,9 +148,13 @@ def main() -> None:
     cab = {"atualizado_em": agora.isoformat(timespec="seconds"), "simulado": a.simulado,
            "comodato_validado": R.COMODATO_VALIDADO}
     rotas = R.PUBLICAR_ROTAS or a.simulado
-    tri = calc.niveis(trimestre, gm_sm, rotas)
+    def niveis(calculo, meses):
+        saida = calculo.niveis(meses, gm_sm, rotas)
+        return {**saida, "rotas": [r for r in saida["rotas"] if so_codigo(r["id"])]}
+
+    tri = niveis(calc, trimestre)
     for m, f in {**fotos, mes: foto}.items():
-        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **Calculo(dados, f, parque).niveis([m], gm_sm, rotas)})
+        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(Calculo(dados, f, parque), [m])})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
     gravar(api / "index.json", {
@@ -156,6 +164,8 @@ def main() -> None:
         "gerencias": [{"id": g, "nome": n} for g, n in R.GERENCIAS.items()],
         "notas": [{"titulo": t, "texto": x} for t, x in R.NOTAS],
         "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto)})
+    if fora := sum(not so_codigo(r) for r in calc.rota_sv):
+        print(f"Atenção: {fora} rotas ficaram fora da API porque o código não parece um código de rota.")
     print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")
 
 
