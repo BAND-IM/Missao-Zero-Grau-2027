@@ -76,16 +76,16 @@ class Calculo:
 
     @staticmethod
     def _meta_incentivo(ids: set[str], meses: list[str]) -> float | None:
-        """Metas do slide. None quando os ids não formam GCs completas (ex.: só Gurupi, que tem meta com Porangatu)."""
+        """Metas da apresentação. None quando os ids não formam GCs completas (ex.: só Gurupi, que tem meta com Porangatu)."""
         if not all(m in R.MESES_INCENTIVO for m in meses):
             return None
         faltam = set(ids)
         total = 0
-        for grupo, meta in R.METAS_INCENTIVO.items():
+        for grupo in R.METAS_INCENTIVO:
             if set(R.AGRUPADAS[grupo]) <= faltam:
-                total += meta
+                total += sum(R.meta_do_mes(grupo, m) for m in meses)
                 faltam -= set(R.AGRUPADAS[grupo])
-        return None if faltam else total * len(meses)
+        return None if faltam else total
 
     def bloco(self, campo: str, ids: list[str], meses: list[str]) -> dict:
         ids = set(ids)

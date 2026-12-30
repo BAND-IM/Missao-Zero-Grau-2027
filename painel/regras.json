@@ -1,5 +1,5 @@
 {
-  "versao": "0.7",
+  "versao": "0.9",
   "data": "30/12/2026",
   "primeiro_trimestre": "2027T1",
   "instalacao": {
@@ -8,22 +8,23 @@
       { "de_pct": 100, "pontos": 100, "pontos_por_pp": 2 },
       { "de_pct": 120, "pontos": 140 }
     ],
-    "fracao": "continua"
+    "fracao": "inteira"
   },
-  "lista_foco": { "de_pct": 50, "pontos": 50, "excedente_abate": false, "exige_faixa_instalacao": null },
-  "parque": { "meta_jan_set": { "AN": 323, "AP": 420, "G1": 419, "G2": 382, "G3": 336, "RV": 188, "SL": 186, "GU_PO": 265, "RI_UR": 313, "IT_MO": 289, "PA_DI": 379 } },
+  "lista_foco": { "de_pct": 50, "pontos": 50, "excedente_abate": false, "exige_faixa_instalacao": false },
+  "parque": { "meta_jan_set": { "AN": 330, "AP": 379, "G1": 263, "G2": 290, "G3": 180, "RV": 224, "SL": 198, "GU_PO": 324, "RI_UR": 452, "IT_MO": 411, "PA_DI": 449 } },
   "gatilhos": {
+    "pontos_min": 120,
     "volume_pct": 90,
     "cpi_pct": 85,
     "cpi_formula": "apresentacao"
   },
-  "invasao": { "pesquisada_pct": 80, "sem_invasao_pct": 90 },
+  "invasao": { "pesquisada_pct": 70, "sem_invasao_pct": 90, "pontos": 20 },
   "posicoes_premiadas": { "gerencias_agrupadas": 6, "gm_sm": 6, "supervisoes_mistas": 12 },
   "pendencias": [
     { "id": "perdidas_12_meses", "titulo": "Perdidas", "texto": "Contar todas, como hoje, ou só as dos últimos 12 meses." },
     { "id": "lista_foco", "titulo": "Lista Foco", "texto": "O real é a instalação líquida nos PDVs da lista, na supervisão atual de cada PDV. Enquanto a lista não for cadastrada na leitura, o pilar aparece sem dados." },
     { "id": "lista_foco_base", "titulo": "Meta mensal da Lista Foco", "texto": "O que falta em um mês soma no seguinte. O que passa da meta conta só no próprio mês. Regra a confirmar no final." },
-    { "id": "lista_foco_minimo", "titulo": "Lista Foco abaixo do mínimo de instalação", "texto": "Falta definir se quem não atingiu a primeira faixa recebe os pontos da lista." },
+    { "id": "metas_trimestre", "titulo": "Meta por trimestre", "texto": "Os trimestres seguem a divisão que soma o total de janeiro a setembro. Falta confirmar, porque a apresentação mostra a média." },
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua nem tem meta de Lista Foco; o realizado aparece." },
     { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },
     { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." },

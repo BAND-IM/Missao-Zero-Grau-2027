@@ -60,7 +60,7 @@ class Niveis(unittest.TestCase):
                 self.assertAlmostEqual(sum(g[bloco][campo] for g in n[nivel]), n[total][bloco][campo], places=1)
             at = next(g for g in n["gerencias"] if g["id"] == "AT")
             self.assertAlmostEqual(n["empresa"][bloco][campo] - n["incentivo"][bloco][campo], at[bloco][campo], places=1)
-        self.assertEqual(n["gm_sm"][0]["instalacao"]["meta"], 108 + 141)
+        self.assertEqual(n["gm_sm"][0]["instalacao"]["meta"], 111 + 126)
         self.assertFalse([s for s in n["supervisoes_mistas"] if s["gerencia"] == "AT"])
 
     def test_soma_das_rotas_fecha_com_a_supervisao(self):
@@ -99,17 +99,25 @@ class Niveis(unittest.TestCase):
         self.assertIsNone(b["instalacao"]["meta"])
         self.assertIsNone(b["instalacao"]["atingimento_pct"])
 
+    def test_metas_por_trimestre_e_por_mes(self):
+        self.assertEqual([sum(m[t] for m in R.METAS_INCENTIVO.values()) for t in range(3)], [1167, 1167, 1166])
+        for grupo, metas in R.METAS_INCENTIVO.items():
+            for t, meta in enumerate(metas):
+                partes = [R.meta_do_mes(grupo, m) for m in R.MESES_INCENTIVO[t * 3:t * 3 + 3]]
+                self.assertEqual(sum(partes), meta)
+                self.assertLessEqual(max(partes) - min(partes), 1)
+
     def test_metas_do_slide(self):
         n = Calculo(self.d, self.foto).niveis(MESES, {})
         tri = {g["id"]: g["instalacao"]["meta"] for g in n["gerencias_agrupadas"]}
-        self.assertEqual(tri, {"AN": 108, "AP": 141, "G1": 141, "G2": 126, "G3": 111, "RV": 63, "SL": 63, "GU_PO": 90,
-                               "RI_UR": 102, "IT_MO": 96, "PA_DI": 126})
+        self.assertEqual(tri, {"AN": 111, "AP": 126, "G1": 87, "G2": 98, "G3": 60, "RV": 74, "SL": 66, "GU_PO": 108,
+                               "RI_UR": 152, "IT_MO": 135, "PA_DI": 150})
         self.assertEqual(n["incentivo"]["instalacao"]["meta"], 1167)
         self.assertIsNone(n["empresa"]["instalacao"]["meta"])      # inclui a At, que não tem meta de instalação
         so = {g["id"]: g["instalacao"]["meta"] for g in n["gerencias"]}
-        self.assertEqual((so["AN"], so["GU"], so["AT"]), (108, None, None))
+        self.assertEqual((so["AN"], so["GU"], so["AT"]), (111, None, None))
         c = Calculo(self.d, self.foto)
-        self.assertEqual(c.bloco("gc", ["GU", "PO"], ["202701"])["instalacao"]["meta"], 30)
+        self.assertEqual(c.bloco("gc", ["GU", "PO"], ["202701"])["instalacao"]["meta"], 36)
         self.assertIsNone(c.bloco("gc", ["AN"], ["202710"])["instalacao"]["meta"])
 
     def test_cpi_soma_as_perdidas_nas_ativas(self):

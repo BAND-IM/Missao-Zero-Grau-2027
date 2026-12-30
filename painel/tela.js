@@ -6,7 +6,7 @@ const POR_PAGINA = 12;                       // linhas que cabem na janela maxim
 const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "parque", "invasao"];
 const NIVEIS = ["gerencia", "supervisao", "rota"];       // abas que têm visão mensal
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
-const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Volume Refri", cpi: "CPI" };
+const CONDICOES = { pontuacao: "pontuação mínima", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
@@ -68,8 +68,12 @@ const todosBlocos = () => [
     ["Meta", u => comMarca(numero(u.lista.meta), u.lista.curta && "curta")],
     ["Real", u => numero(u.lista.realizado)],
     ["Dif", u => numero(u.lista.dif), u => u.lista.dif < 0 && "negativo"],
-    ["%", u => selo(percentual(u.lista.pct), corSimNao(u.condicoes.lista))],
+    ["%", u => selo(percentual(u.lista.pct), corSimNao(u.lista.cumprida))],
     ["Pts", u => seloPontos(u.pontos.lista, corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
+  ...(E.aba === "rota" || E.previa ? [] : [["Invasão", "cpi", [         // só a liderança recebe esses pontos
+    ["Pesq.", u => selo(percentual(u.invasao?.pctPesquisa), corSimNao(u.invasao?.condicoes.pesquisa))],
+    ["Sem inv.", u => selo(percentual(u.invasao?.pctLivre), corSimNao(u.invasao?.condicoes.invasao))],
+    ["Pts", u => seloPontos(u.pontos.invasao, corSimNao(u.invasao?.bateu))]]]]),
   ["Total", "pontos", [["Pts", u => pontos(u.pontos.total)]]],
   [E.mes ? "Status do mês" : "Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
@@ -106,7 +110,7 @@ function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
   const colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
   const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.bateu ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
-      extra && titulo === "Pts" ? "" : valor(u))));        // o total não disputa: não tem pontos
+      extra && titulo === "Pts" && u.id !== "BAND" ? "" : valor(u))));        // só o total da BAND tem pontuação própria
   return el("table", { class: "niveis", style: `--linhas:${Math.max(unidades.length, POR_PAGINA - 1) + 1}` },
     el("thead", {},
       el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
@@ -190,9 +194,10 @@ const TELAS = {
     const podio = lista.slice(0, 3).filter(u => u.status === "premiado"), resto = lista.slice(podio.length);
     const barra = u => el("div", { class: "barra-pontos", "aria-hidden": "true" },
       el("i", { class: "b-instalacao", style: `width:${pct(u.pontos.instalacao, maximo) ?? 0}%` }),
-      el("i", { class: "b-lista", style: `width:${pct(u.pontos.lista, maximo) ?? 0}%` }));
+      el("i", { class: "b-lista", style: `width:${pct(u.pontos.lista, maximo) ?? 0}%` }),
+      el("i", { class: "b-invasao", style: `width:${pct(u.pontos.invasao, maximo) ?? 0}%` }));
     const parte = (p, nome) => (p == null ? `${nome} sem dado` : `${pontos(p)} de ${nome}`);
-    const partes = u => `${parte(u.pontos.instalacao, "instalação")} + ${parte(u.pontos.lista, "Lista Foco")}`;
+    const partes = u => `${parte(u.pontos.instalacao, "instalação")} + ${parte(u.pontos.lista, "Lista Foco")}${u.pontos.invasao == null ? "" : ` + ${parte(u.pontos.invasao, "invasão")}`}`;
     const cpis = u => formulas().map(([nome, f]) => [nome, seloGatilho(u.cpi[f], u.gatilhos.cpi)]);
     const cartao = u => el("li", { class: `lugar-${u.posicao}` },
       el("span", { class: "lugar" }, `${u.posicao}º`),
@@ -207,7 +212,7 @@ const TELAS = {
       const falta = Object.keys(CONDICOES).filter(c => u.condicoes[c] === false).map(c => CONDICOES[c]);
       return selo(`Falta ${falta.join(", ").replace(/, ([^,]*)$/, " e $1")}`, "falta");
     };
-    const colunas = ["Posição", "GC", "Pontos", "Instalação e Lista Foco", "Volume Refri", ...formulas().map(([nome]) => nome), "Status"];
+    const colunas = ["Posição", "GC", "Pontos", "Composição", "Volume Refri", ...formulas().map(([nome]) => nome), "Status"];
     const linha = u => el("tr", { class: u.status },
       el("td", { class: u.posicao ? "oficial" : null }, u.posicao ? `${u.posicao}º` : u.linha),
       el("th", { scope: "row" }, u.id),
@@ -225,7 +230,8 @@ const TELAS = {
         el("span", {}, oficial ? `Os ${premiadas} primeiros entre os que bateram ficam em posição premiada.`
           : "Ainda sem posição oficial: há regra ou dado pendente. A ordem abaixo é só pelos pontos."),
         el("span", {}, el("i", { class: "b-instalacao" }), "Instalação líquida"),
-        el("span", {}, el("i", { class: "b-lista" }), "Lista Foco")),
+        el("span", {}, el("i", { class: "b-lista" }), "Lista Foco"),
+        el("span", {}, el("i", { class: "b-invasao" }), "Invasão")),
       podio.length ? el("ol", { class: "podio", "aria-label": "Primeiras posições" }, ...podio.map(cartao)) : null,
       el("div", { class: "rolagem" }, el("table", {},
         el("thead", {}, el("tr", { class: "colunas" }, ...colunas.map(c => el("th", { scope: "col" }, c)))),
@@ -236,7 +242,7 @@ const TELAS = {
     $("paginas").hidden = true;
     const r = E.regras, fs = r.instalacao.faixas;
     const textoFaixa = (f, i) => (fs[i + 1] ? `De ${f.de_pct}% até menos de ${fs[i + 1].de_pct}%` : `${f.de_pct}% ou mais`);
-    const valorFaixa = f => (f.pontos_por_pp ? `${f.pontos}, mais ${f.pontos_por_pp} por ponto percentual` : String(f.pontos));
+    const valorFaixa = f => (f.pontos_por_pp ? `${f.pontos}, mais ${f.pontos_por_pp} por ponto percentual completo` : String(f.pontos));
     const linhas = pares => el("ul", { class: "linhas" }, ...pares.map(([a, b, cor]) => el("li", {}, el("span", {}, a), el("b", { class: cor && `selo ${cor}` }, b))));
     return el("div", { class: "regras" },
       el("div", {},
@@ -250,11 +256,13 @@ const TELAS = {
         el("h2", {}, "Gatilhos"),
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
+          ["Pontuação", `mínimo de ${r.gatilhos.pontos_min} pontos no trimestre`],
           ["Fórmula do CPI", FORMULAS[r.gatilhos.cpi_formula] ?? "pendente"]]),
         el("h2", {}, "Status"),
-        linhas([["Bateu! (trimestre)", "pontuou nos dois pilares e cumpriu os dois gatilhos"], ["Está no jogo (mês)", "mesmos critérios, com as metas do mês"], ["Premiação", "só para quem bateu"]]),
-        ...(E.mesInvasao ? [el("h2", {}, "Combate à invasão, por rota e mês"),
-          linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`]])] : []),
+        linhas([["Bateu! (trimestre)", "cumpriu os três gatilhos"], ["Está no jogo (mês)", "mesmos critérios, com as metas do mês"], ["Premiação", "só para quem bateu"]]),
+        ...(E.previa && !E.mesInvasao ? [] : [el("h2", {}, "Combate à invasão"),
+          linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`],
+            ["SV, GC e GM/SM que cumprem os dois no trimestre", `+${r.invasao.pontos}`, "bateu"], ["Máximo do trimestre", `${maximoPontos(r)} pontos`]])]),
         el("h2", {}, "Parque"),
         linhas([["Meta", "total de instalação líquida do incentivo, de janeiro a setembro"], ["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
@@ -345,14 +353,14 @@ async function carregar() {
   const antes = E.indice.meses.filter(m => m >= primeiroMes(E.regras) && m < dados.meses[0]);
   const anteriores = await Promise.all(antes.map(m => ler(`${E.base}meses/${m}.json`)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
-  E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: E.previa ? apurarMes([m], { ...dados, meses: [m.mes] }, E.regras) : apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
+  E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: E.previa ? apurarMes([m], { ...dados, meses: [m.mes] }, E.regras) : apurarMes(meses.slice(0, i + 1), dados, E.regras, invasao.find(x => x.mes === m.mes)?.rotas ?? null) }]));
   if (E.mes == null || (E.mes && !E.meses[E.mes])) E.mes = meses.at(-1)?.mes ?? "";      // abre no mês mais recente, com a meta dele
   E.invasao = Object.fromEntries(invasao.map(m => [m.mes, m]));
   if (!E.invasao[E.mesInvasao]) E.mesInvasao = invasao.at(-1)?.mes ?? "";
   E.parque = apurarParque([...anteriores, ...meses], E.regras);
   $("aba-ranking").hidden = E.previa;                 // antes do incentivo não há pontos nem posição
   E.dados = dados;
-  E.apurado = apurarTrimestre(dados, E.regras);
+  E.apurado = apurarTrimestre(dados, E.regras, invasao.length ? invasao.flatMap(m => m.rotas) : null);
   E.pagina = 1;
   const corte = dataHora(dados.atualizado_em);
   $("corte").textContent = dados.simulado ? "Fictício" : corte;

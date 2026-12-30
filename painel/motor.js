@@ -90,18 +90,41 @@ const gatilho = (valor, minimo) => (temDado(valor) ? atinge(valor, minimo) : nul
 /** Junta condições: false se algum falhou, null se falta decidir, true se todos bateram. */
 const juntar = gs => (gs.includes(false) ? false : gs.includes(null) ? null : true);
 
-/**
- * Status da unidade: bate quem cumpre os dois gatilhos e chega ao mínimo que pontua nos dois pilares
- * (primeira faixa da régua na instalação, meta da Lista Foco). Só quem bate pode ser premiado.
- */
-function comStatus(u, regras) {
-  const instalacao = u.instalacao.faixa == null ? null : u.instalacao.faixa >= 0;
-  const condicoes = { instalacao, lista: listaCumprida(u.lista, regras.lista_foco), volume: u.gatilhos.volume, cpi: u.gatilhos.cpi };
-  return { ...u, condicoes, bateu: juntar(Object.values(condicoes)) };
+/** Pontos extras da liderança: os dois mínimos do combate à invasão, na soma das rotas da equipe. */
+const pontosInvasao = (pesquisa, regra) => (pesquisa?.bateu == null ? null : pesquisa.bateu ? regra.pontos : 0);
+
+/** Pontuação mínima. Com ponto sem dado, só é false se nem com o máximo dele a unidade chega ao mínimo. */
+function pontuacaoMinima(pontos, u, regras) {
+  const maximos = { instalacao: maximoInstalacao(regras), lista: regras.lista_foco.pontos, invasao: u.temInvasao ? regras.invasao.pontos : 0 };
+  const certo = Object.keys(maximos).reduce((t, k) => t + (pontos[k] ?? 0), 0);
+  const possivel = Object.keys(maximos).reduce((t, k) => t + (pontos[k] ?? maximos[k]), 0);
+  const minimo = regras.gatilhos.pontos_min;
+  return atinge(certo, minimo) ? true : atinge(possivel, minimo) ? null : false;
 }
 
-/** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
-export function apurar(unidade, regras, listaDoMes = null) {
+/**
+ * Pontos e status da unidade: bate quem cumpre os três gatilhos, Volume Refri, CPI e pontuação mínima.
+ * Só quem bate pode ser premiado.
+ */
+function comStatus(u, regras) {
+  const partes = { instalacao: pontosInstalacao(u.instalacao.pct, regras.instalacao), lista: pontosLista(u.lista, u.instalacao.pct, regras),
+                   invasao: u.temInvasao ? pontosInvasao(u.invasao, regras.invasao) : null };
+  const conhecidos = Object.values(partes).filter(p => p != null);
+  const pontos = { ...partes, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
+                   incompleto: partes.instalacao == null || partes.lista == null };
+  const condicoes = { pontuacao: pontuacaoMinima(partes, u, regras), volume: u.gatilhos.volume, cpi: u.gatilhos.cpi };
+  return { ...u, lista: { ...u.lista, cumprida: listaCumprida(u.lista, regras.lista_foco) }, pontos, condicoes, bateu: juntar(Object.values(condicoes)) };
+}
+
+/** Pesquisas das rotas de uma equipe: por gerência nas GCs e no GM/SM, por supervisão nas SVs. */
+const daEquipe = (u, rotas) => rotas.filter(r => (u.gerencias ? u.gerencias.includes(r.gerencia) : r.supervisao === u.id));
+
+/**
+ * Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API.
+ * `pesquisas` são as rotas do combate à invasão: null se nada foi enviado, undefined para quem não recebe esses pontos
+ * (rota e linha de total). Com mais de um mês, as linhas se somam.
+ */
+export function apurar(unidade, regras, listaDoMes = null, pesquisas = undefined) {
   const { instalacao: ins, cpi, volume_refri: vol } = unidade;
   const lista = medirLista(unidade.lista_foco, regras.lista_foco, ins.meta, listaDoMes);
   const pctInst = pct(ins.liquida, ins.meta);
@@ -110,12 +133,7 @@ export function apurar(unidade, regras, listaDoMes = null) {
   const formula = regras.gatilhos.cpi_formula;
   if (formula != null && !(formula in cpis)) throw new Error(`Fórmula de CPI desconhecida: ${formula}`);
   const cpiOficial = formula == null ? null : cpis[formula];
-  const pontos = {
-    instalacao: pontosInstalacao(pctInst, regras.instalacao),
-    lista: pontosLista(lista, pctInst, regras),
-  };
   const gVolume = gatilho(pctVol, regras.gatilhos.volume_pct), gCpi = gatilho(cpiOficial, regras.gatilhos.cpi_pct);
-  const conhecidos = Object.values(pontos).filter(p => p != null);
   return comStatus({
     id: unidade.id,
     gerencia: unidade.gerencia ?? null,
@@ -125,8 +143,8 @@ export function apurar(unidade, regras, listaDoMes = null) {
     lista,
     volume: { meta: vol.meta, realizado: vol.realizado, pct: pctVol },
     cpi: { ...cpi, ...cpis, oficial: cpiOficial },
-    pontos: { ...pontos, total: conhecidos.length ? conhecidos.reduce((a, b) => a + b, 0) : null,
-              incompleto: conhecidos.length < Object.keys(pontos).length },
+    temInvasao: pesquisas !== undefined,
+    invasao: pesquisas ? totalizarInvasao(unidade.id, daEquipe(unidade, pesquisas), regras) : null,
     gatilhos: { volume: gVolume, cpi: gCpi, todos: juntar([gVolume, gCpi]) },
   }, regras);
 }
@@ -142,7 +160,7 @@ function comparar(a, b) {
 
 /**
  * Ordena e dá o status:
- *   premiado  bateu (dois pilares e dois gatilhos) e está em posição premiada
+ *   premiado  bateu os três gatilhos e está em posição premiada
  *   fora      bateu, mas está fora das posições premiadas
  *   nao       não bateu
  *   pendente  falta dado ou regra para decidir
@@ -150,7 +168,7 @@ function comparar(a, b) {
  */
 export function classificar(unidades, premiadas) {
   const lista = [...unidades].sort((a, b) => comparar(a, b) || a.id.localeCompare(b.id));
-  const situacao = u => (u.bateu === false ? "nao" : u.bateu ? "apto" : "pendente");
+  const situacao = u => (u.bateu === false ? "nao" : u.bateu && !u.pontos.incompleto ? "apto" : "pendente");
   const estados = lista.map(situacao);
   // Enquanto alguém está pendente, a posição de todos ainda pode mudar: ninguém recebe posição oficial.
   const definido = !estados.includes("pendente");
@@ -171,8 +189,9 @@ export const paraExibir = classificadas => [...classificadas]
   .sort((a, b) => (a.posicao == null) - (b.posicao == null) || a.posicao - b.posicao || a.ordem - b.ordem)
   .map((u, i) => ({ ...u, linha: i + 1 }));
 
+const maximoInstalacao = regras => Math.max(...regras.instalacao.faixas.map(f => f.pontos));
 /** Máximo de pontos possível no trimestre. */
-export const maximoPontos = regras => Math.max(...regras.instalacao.faixas.map(f => f.pontos)) + regras.lista_foco.pontos;
+export const maximoPontos = regras => maximoInstalacao(regras) + regras.lista_foco.pontos + regras.invasao.pontos;
 
 /** Lista Foco da linha de total: soma as metas e os realizados já apurados. */
 function somarListas(apuradas) {
@@ -201,12 +220,19 @@ export function totalizar(id, unidades, regras) {
   return comStatus({ ...total, lista: somarListas(unidades.map(u => apurar(u, regras))) }, regras);
 }
 
-/** Apura todos os níveis de um arquivo de trimestre da API. */
-export function apurarTrimestre(dados, regras) {
-  const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras)), regras.posicoes_premiadas[nome]);
+/** Linha da BAND: mostra o combate à invasão, mas os pontos extras são só de SV, GC e GM/SM. */
+function totalBand(dados, gerencias, regras, pesquisas) {
+  const equipe = { gerencias: dados.gerencias_agrupadas.flatMap(u => u.gerencias ?? []) };
+  return comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias),
+                     invasao: pesquisas && totalizarInvasao("BAND", daEquipe(equipe, pesquisas), regras) }, regras);
+}
+
+/** Apura todos os níveis de um arquivo de trimestre da API. `pesquisas`: rotas de todos os meses com pesquisa, ou null. */
+export function apurarTrimestre(dados, regras, pesquisas = null) {
+  const nivel = nome => classificar((dados[nome] ?? []).map(u => apurar(u, regras, null, pesquisas)), regras.posicoes_premiadas[nome]);
   const gerencias = nivel("gerencias_agrupadas");
   return {
-    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }, regras),
+    total: totalBand(dados, gerencias, regras, pesquisas),
     gerencias_agrupadas: gerencias,
     gm_sm: nivel("gm_sm"),
     supervisoes_mistas: nivel("supervisoes_mistas"),
@@ -235,17 +261,17 @@ function metasDoMes(meses, nome, regra, curtas) {
 }
 
 /** Apura um mês, só para acompanhar: os pontos do mês não se somam. Valem a pontuação, o ranking e a premiação do trimestre. */
-export function apurarMes(meses, trimestre, regras) {
+export function apurarMes(meses, trimestre, regras, pesquisas = null) {
   const dados = meses.at(-1), seguidos = meses.length === trimestre.meses.indexOf(dados.mes) + 1;
   const nivel = nome => {
     const curtas = new Set((trimestre[nome] ?? []).filter(u => apurar(u, regras).lista.curta).map(u => u.id));
     // Falta um mês anterior: não dá para saber o que acumulou, então a meta do mês fica sem dado
     const metas = metasDoMes(meses, nome, regras.lista_foco, curtas);
-    return (dados[nome] ?? []).map(u => apurar(u, regras, seguidos ? metas.get(u.id) : { meta: null, saldo: null, curta: curtas.has(u.id) }));
+    return (dados[nome] ?? []).map(u => apurar(u, regras, seguidos ? metas.get(u.id) : { meta: null, saldo: null, curta: curtas.has(u.id) }, nome === "rotas" ? undefined : pesquisas));
   };
   const gerencias = nivel("gerencias_agrupadas");
   return {
-    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }, regras),
+    total: totalBand(dados, gerencias, regras, pesquisas),
     gerencias_agrupadas: gerencias,
     supervisoes_mistas: nivel("supervisoes_mistas"),
     rotas: nivel("rotas"),
@@ -287,7 +313,7 @@ export function apurarParque(meses, regras) {
 
 /**
  * Combate à invasão de uma rota no mês: pesquisar o mínimo das geladeiras ativas (KO e Monster) e, das pesquisadas,
- * ter o mínimo sem invasão. Não dá pontos e não entra no ranking do trimestre.
+ * ter o mínimo sem invasão. A mesma conta, na soma das rotas da equipe, dá os pontos extras da liderança.
  */
 function apurarRotaInvasao(u, regra) {
   const { ativas = null, pesquisadas = null, sem_invasao: livres = null } = u;
