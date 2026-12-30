@@ -1,15 +1,16 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarTrimestre, maximoPontos, paraExibir, pct, totalizar, truncar } from "./motor.js";
+import { apurarMes, apurarTrimestre, maximoPontos, paraExibir, pct, totalizarApuradas, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
 const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras"];
+const NIVEIS = ["gerencia", "supervisao", "rota"];       // abas que têm visão mensal
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const CONDICOES = { instalacao: "Instalação", lista: "Lista Foco", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -40,8 +41,19 @@ const formulas = () => {
   return oficial ? [["CPI", oficial]] : Object.entries(FORMULAS).map(([f, nome]) => [`CPI ${nome}`, f]);
 };
 
+/** O que a aba mostra: o trimestre, que é o que vale para pontos e ranking, ou um mês, para acompanhar. */
+const visao = () => (E.mes ? E.meses[E.mes] : { dados: E.dados, apurado: E.apurado });
+const total = (nome, lista) => totalizarApuradas("Total", visao().dados[nome], lista, E.regras);
+const comMarca = (valor, marca) => (marca ? el("span", {}, valor, el("small", { class: "marca" }, marca)) : valor);
+
 // Cada bloco: [título, classe, colunas]. Cada coluna: [rótulo, valor(unidade), classe da célula(unidade)].
-const blocos = () => [
+// No mês não há pontos: a régua é aplicada no trimestre.
+const blocos = () => todosBlocos().map(([titulo, classe, colunas]) => [titulo, classe, colunas.filter(([t]) => !E.mes || t !== "Pts")])
+  .filter(([, , colunas]) => colunas.length);
+const todosBlocos = () => [
+  ["Gatilhos", "volume", [
+    ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
+    ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
   ["Instalação líquida", "instalacao", [
     ["Meta", u => numero(u.instalacao.meta)],
     ["Instal.", u => numero(u.instalacao.instalacoes), () => "fraco"],
@@ -51,18 +63,16 @@ const blocos = () => [
     ["%", u => selo(percentual(u.instalacao.pct), corInstalacao(u))],
     ["Pts", u => seloPontos(u.pontos.instalacao, corInstalacao(u))]]],
   ["Lista Foco", "lista", [
-    ["Meta", u => (u.lista.curta ? el("span", {}, numero(u.lista.meta), el("small", { class: "curta" }, "máx.")) : numero(u.lista.meta))],
+    ["Meta", u => comMarca(numero(u.lista.meta), u.lista.curta ? "curta" : u.lista.saldo > 0 && `(+${numero(u.lista.saldo)})`)],
     ["Real", u => numero(u.lista.realizado)],
-    ["%", u => selo(percentual(u.lista.pct), corSimNao(u.lista.alcancou))],
+    ["Dif", u => numero(u.lista.dif), u => u.lista.dif < 0 && "negativo"],
+    ["%", u => selo(percentual(u.lista.pct), corSimNao(u.condicoes.lista))],
     ["Pts", u => seloPontos(u.pontos.lista, corSimNao(u.pontos.lista == null ? null : u.pontos.lista > 0))]]],
   ["Total", "pontos", [["Pts", u => pontos(u.pontos.total)]]],
-  ["Gatilhos", "volume", [
-    ["Volume Refri", u => seloGatilho(u.volume.pct, u.gatilhos.volume)],
-    ...formulas().map(([nome, f]) => [nome, u => seloGatilho(u.cpi[f], u.gatilhos.cpi)])]],
-  ["Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
+  [E.mes ? "Status do mês" : "Status", "status", [[null, u => seloSituacao(u.bateu)]]],        // sem rótulo: o título ocupa as duas linhas
 ];
 
-function tabela(rotulo, unidades, total, codigo = u => u.id) {
+function tabela(rotulo, unidades, soma, codigo = u => u.id) {
   const BLOCOS = blocos(), colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
   const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.bateu ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
@@ -71,7 +81,7 @@ function tabela(rotulo, unidades, total, codigo = u => u.id) {
     el("thead", {},
       el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
       el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.filter(([, t]) => t != null).map(([bloco, t]) => el("th", { class: bloco, scope: "col" }, t)))),
-    el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(total, total.id, "total")));
+    el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(soma, soma.id, "total")));
 }
 
 /** Páginas mostradas: todas, ou só as pontas e as vizinhas da atual quando são muitas. 0 vira reticências. */
@@ -103,28 +113,29 @@ function paginar(lista, nome) {
 
 const TELAS = {
   rota() {
-    if (!E.apurado.rotas.length) {
+    const rotas = visao().apurado.rotas;
+    if (!rotas.length) {
       $("paginas").hidden = true;
       return el("p", {}, "Os dados por rota ainda não foram publicados.");
     }
     const doFiltro = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao || u.supervisao === E.supervisao) && u.id.toUpperCase().includes(E.busca);
-    if (!E.apurado.rotas.some(doFiltro)) {
+    const lista = rotas.filter(doFiltro);
+    if (!lista.length) {
       $("paginas").hidden = true;
       return el("p", { class: "vazio" }, `Nenhuma rota com “${E.busca}” nos filtros escolhidos.`);
     }
-    const total = totalizar("Total", E.dados.rotas.filter(doFiltro), E.regras);
-    return tabela("Rota", paginar(E.apurado.rotas.filter(doFiltro), "rotas"), total);
+    return tabela("Rota", paginar(lista, "rotas"), total("rotas", lista));
   },
   gerencia() {
     const ordem = E.dados.gerencias_agrupadas.map(u => u.id);
-    const lista = [...E.apurado.gerencias_agrupadas].sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
-    return tabela("GC", paginar(lista, "gerências"), E.apurado.total);
+    const { apurado } = visao();
+    const lista = [...apurado.gerencias_agrupadas].sort((a, b) => ordem.indexOf(a.id) - ordem.indexOf(b.id));
+    return tabela("GC", paginar(lista, "gerências"), apurado.total);
   },
   supervisao() {
     const doFiltro = u => !E.gerencia || u.gerencia === E.gerencia;
-    const lista = E.apurado.supervisoes_mistas.filter(doFiltro).sort((a, b) => a.id.localeCompare(b.id));
-    const total = totalizar("Total", E.dados.supervisoes_mistas.filter(doFiltro), E.regras);
-    return tabela("Supervisão", paginar(lista, "supervisões"), total, u => `SV.${u.id}`);
+    const lista = visao().apurado.supervisoes_mistas.filter(doFiltro).sort((a, b) => a.id.localeCompare(b.id));
+    return tabela("Supervisão", paginar(lista, "supervisões"), total("supervisoes_mistas", lista), u => `SV.${u.id}`);
   },
   ranking() {
     const premiadas = E.regras.posicoes_premiadas.gerencias_agrupadas, maximo = maximoPontos(E.regras);
@@ -185,8 +196,9 @@ const TELAS = {
         el("h2", {}, "Pontos de instalação líquida"),
         linhas([[`Abaixo de ${fs[0].de_pct}% da meta`, "0", "f-1"], ...fs.map((f, i) => [textoFaixa(f, i), valorFaixa(f), `f${i}`])]),
         el("h2", {}, "Lista Foco"),
-        linhas([["Meta", `${r.lista_foco.de_pct}% da meta de instalação`], ["Lista curta (máx.)", "a meta é o máximo que a lista permite"], ["Real", "ativadas em clientes da lista"],
-          ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"]]),
+        linhas([["Meta", `${r.lista_foco.de_pct}% da meta de instalação`], ["Real", "instalação líquida em clientes da lista"],
+          ["Mês a mês", "o que faltou já vem somado na meta seguinte, entre parênteses"], ["Cumpriu a meta", `+${r.lista_foco.pontos}`, "bateu"],
+          ["Lista curta, não chega à meta", `+${r.lista_foco.pontos} automáticos`, "bateu"]]),
         el("h2", {}, "Gatilhos"),
         linhas([["Volume Refri", `mínimo de ${r.gatilhos.volume_pct}%`],
           ["CPI", `mínimo de ${r.gatilhos.cpi_pct}%`],
@@ -213,8 +225,23 @@ function desenhar() {
   $("campo-busca").hidden = E.aba !== "rota";
   const escolhido = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
     : (E.aba === "rota" && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
+  $("campo-visao").hidden = !NIVEIS.includes(E.aba);
+  montarVisao();
   $("filtro").textContent = E.aba === "rota" && E.busca ? `${escolhido}, rota “${E.busca}”` : escolhido;
   $("painel").replaceChildren(TELAS[E.aba]());
+}
+
+/** Botões Trimestre e meses. O mês sem arquivo fica desabilitado. */
+function montarVisao() {
+  const mensal = E.mes && NIVEIS.includes(E.aba), parcial = E.dados.ate_mes !== E.dados.meses.at(-1);
+  $("situacao").textContent = mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
+    : `Prévia até ${nomeMes(E.dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
+  $("campo-visao").replaceChildren(...["", ...E.dados.meses].map(m => {
+    const b = el("button", { type: "button", "aria-pressed": String(m === E.mes), disabled: Boolean(m) && !E.meses[m] },
+      m ? nomeMes(m).split("/")[0] : "Trimestre");
+    b.onclick = () => { E.mes = m; desenhar(); [...$("campo-visao").children].find(x => x.getAttribute("aria-pressed") === "true").focus(); };
+    return b;
+  }));
 }
 
 /** Monta os dois filtros. A supervisão só oferece as da gerência escolhida. */
@@ -245,13 +272,16 @@ const dataHora = iso => new Date(iso).toLocaleString("pt-BR", { timeZone: "Ameri
 async function carregar() {
   const pedido = ++E.pedido;
   const dados = await ler(`${E.base}trimestres/${$("periodo").value}.json`);
+  const publicados = dados.meses.filter(m => m <= dados.ate_mes && E.indice.meses.includes(m));
+  const meses = await Promise.all(publicados.map(m => ler(`${E.base}meses/${m}.json`)));
   if (pedido !== E.pedido) return;                    // outra escolha foi feita enquanto lia
+  E.meses = Object.fromEntries(meses.map((m, i) => [m.mes, { dados: m, apurado: apurarMes(meses.slice(0, i + 1), dados, E.regras) }]));
+  if (!E.meses[E.mes]) E.mes = "";
   E.dados = dados;
   E.apurado = apurarTrimestre(dados, E.regras);
   E.pagina = 1;
-  const corte = dataHora(dados.atualizado_em), parcial = dados.ate_mes !== dados.meses.at(-1);
+  const corte = dataHora(dados.atualizado_em);
   $("corte").textContent = dados.simulado ? "Fictício" : corte;
-  $("situacao").textContent = `Prévia até ${nomeMes(dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
   $("aviso").hidden = !dados.simulado && dados.comodato_validado;
   $("aviso").textContent = dados.simulado
     ? "DEMONSTRAÇÃO COM DADOS FICTÍCIOS"
@@ -271,10 +301,12 @@ function falhar(erro) {
 async function iniciar() {
   const [regras, indice] = await Promise.all([ler("regras.json"), ler(API + "index.json")]);
   E.regras = regras;
+  E.indice = indice;
   let periodos = indice.trimestres.filter(t => t >= regras.primeiro_trimestre);
   if (!periodos.length) {                             // antes de 2027 só existe a demonstração
     E.base = EXEMPLOS;
-    periodos = (await ler(EXEMPLOS + "index.json")).trimestres;
+    E.indice = await ler(EXEMPLOS + "index.json");
+    periodos = E.indice.trimestres;
   }
   $("periodo").replaceChildren(...periodos.map((t, i) => el("option", { value: t, selected: i === periodos.length - 1 }, nomeTrimestre(t))));
   await carregar();

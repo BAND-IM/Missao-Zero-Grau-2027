@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { apurar, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, truncar } from "../motor.js";
+import { apurar, apurarMes, apurarTrimestre, classificar, maximoPontos, medirLista, paraExibir, pontosInstalacao, pontosLista, totalizar, truncar } from "../motor.js";
 
 const ler = caminho => readFileSync(new URL(caminho, import.meta.url), "utf8");
 const REGRAS = JSON.parse(ler("../regras.json"));
@@ -128,14 +128,46 @@ test("Lista Foco sem dados segura a posição oficial e marca os pontos como inc
   assert.deepEqual(status([unidade("A", { lista: { status: "pendente" } })]), { A: [null, "pendente"] });
 });
 
-test("lista curta: a meta vira o máximo que a lista permite, e é preciso cumpri-lo", () => {
-  const u = (foco, maximo) => apurar(unidade("A", { lista: { status: "ok", ativacoes_foco: foco, maximo_foco: maximo } }), DEFINIDA);
+test("lista curta: 50 pontos automáticos, sem mínimo", () => {
+  const u = (foco, maximo, o = {}, r = DEFINIDA) => apurar(unidade("A", { lista: { status: "ok", ativacoes_foco: foco, maximo_foco: maximo }, ...o }), r);
   const v = x => [x.lista.meta, x.lista.curta, x.pontos.lista, x.bateu];
-  assert.deepEqual(v(u(30, 30)), [30, true, 50, true]);
-  assert.deepEqual(v(u(29, 30)), [30, true, 0, false]);
-  assert.deepEqual(v(u(49, 50)), [50, false, 0, false]);
-  assert.deepEqual(v(u(50, 80)), [50, false, 50, true]);
-  assert.deepEqual(v(u(0, 0)), [0, true, null, null]);      // lista vazia: regra a definir
+  assert.deepEqual([v(u(0, 30)), v(u(0, 0))], [[50, true, 50, true], [50, true, 50, true]]);
+  assert.deepEqual([v(u(49, 50)), v(u(50, 80))], [[50, false, 0, false], [50, false, 50, true]]);
+  assert.deepEqual([v(u(0, 30, { liquida: 80 })), v(u(0, 30, { liquida: 80 }, REGRAS))].map(x => x[2]), [50, 50]);
+});
+
+const mes = (id, us) => ({ mes: id, incentivo: unidade("T"), gerencias_agrupadas: us.map(([i, meta, foco, liquida]) =>
+  unidade(i, { meta, liquida, lista: foco == null ? { status: "pendente" } : { status: "ok", ativacoes_foco: foco } })) });
+const TRI = { meses: ["202701", "202702", "202703"] };
+const naLista = (meses, regras = DEFINIDA) => apurarMes(meses, TRI, regras).gerencias_agrupadas[0].lista;
+
+test("Lista Foco no mês: o que faltou soma na meta seguinte e o que passou não abate", () => {
+  const ms = [mes("202701", [["A", 47, 18]]), mes("202702", [["A", 47, 40]]), mes("202703", [["A", 47, 10]])];
+  const v = (n, r) => { const l = naLista(ms.slice(0, n), r); return [l.meta, l.saldo, l.dif, l.alcancou]; };
+  assert.deepEqual([v(1), v(2), v(3)], [[24, 0, -6, false], [29, 6, 11, true], [24, 0, -14, false]]);      // 24 + 23 + 24 = 71
+  assert.deepEqual(v(3, com({ lista_foco: { excedente_abate: true } })).slice(0, 2), [13, -11]);
+});
+
+test("Lista Foco no mês: sem o mês anterior ou sem o real dele não há meta", () => {
+  assert.equal(naLista([mes("202702", [["A", 47, 30]])]).meta, null);
+  assert.equal(naLista([mes("202701", [["A", 47, null]]), mes("202702", [["A", 47, 30]])]).meta, null);
+  assert.equal(naLista([mes("202701", [["A", 47, null]])]).meta, 24);
+});
+
+test("Lista Foco no mês: a soma das partes fecha com a meta do trimestre", () => {
+  for (let m = 1; m <= 60; m++) {
+    const ms = TRI.meses.map(id => mes(id, [["A", m, 60]]));      // sempre cumpre: não sobra saldo
+    const soma = [1, 2, 3].reduce((t, n) => t + naLista(ms.slice(0, n)).meta, 0);
+    assert.equal(soma, medirLista({}, REGRAS.lista_foco, m * 3).meta);
+  }
+});
+
+test("exemplos: a visão mensal tem todas as unidades", () => {
+  const tri = JSON.parse(ler("../../exemplos/v1/trimestres/2027T1.json"));
+  const ms = tri.meses.filter(m => m <= tri.ate_mes).map(m => JSON.parse(ler(`../../exemplos/v1/meses/${m}.json`)));
+  const u = apurarMes(ms, tri, REGRAS);
+  assert.deepEqual([u.gerencias_agrupadas.length, u.supervisoes_mistas.length, u.rotas.length], [11, 30, 90]);
+  assert.equal(u.total.instalacao.meta, ms.at(-1).incentivo.instalacao.meta);
 });
 
 test("só é premiado quem bateu: gatilhos sem um dos pilares não bastam", () => {

@@ -33,12 +33,13 @@ export function pontosInstalacao(percentual, regra) {
 
 /** true, false ou null (sem dado). Com quantidades vale a meta; só com o percentual, o mínimo da regra. */
 function listaCumprida(lista, regra) {
+  if (lista?.curta) return true;
   if (!lista || lista.status === "pendente") return null;
-  if (lista.curta) return lista.alcancou;                 // lista vazia: sem meta e sem decisão
   return lista.alcancou ?? (temDado(lista.percentual) ? atinge(lista.percentual, regra.de_pct) : null);
 }
 
 export function pontosLista(lista, pctInstalacao, regras) {
+  if (lista?.curta) return regras.lista_foco.pontos;      // automático, sem mínimo de nada
   const cumpriu = listaCumprida(lista, regras.lista_foco);
   if (cumpriu == null) return null;
   if (!cumpriu) return 0;
@@ -54,18 +55,22 @@ function alcance(realizado, meta) {
   return { pct: p, alcancou: p == null ? null : atinge(p, 100) };
 }
 
+/** Quantidade mínima na lista: o percentual da regra sobre a meta de instalação, para cima. */
+const metaLista = (metaInstalacao, regra) => (temDado(metaInstalacao) ? Math.ceil(metaInstalacao * regra.de_pct / 100 - FOLGA) : null);
+
 /**
  * Meta, real e % da Lista Foco em quantidade de geladeiras.
  * Meta: menor número inteiro que alcança o percentual da regra sobre a meta de instalação do período. Assim, real >= meta
  * equivale a cumprir a regra, e o % é real / meta, como nos outros blocos.
- * Lista curta: quando nem ativando tudo o que a lista permite (maximo_foco) se chega a essa quantidade,
- * a meta passa a ser esse máximo. Lista sem nenhum cliente (máximo zero) fica sem meta.
+ * O real é a instalação líquida em clientes da lista.
+ * Lista curta: quando nem com tudo o que a lista permite (maximo_foco) se chega a essa quantidade, a unidade
+ * cumpre automaticamente. `mes` = { meta, saldo, curta } troca a meta pela do mês (ver metasDoMes).
  */
-export function medirLista(lista, regra, metaInstalacao) {
+export function medirLista(lista, regra, metaInstalacao, mes = null) {
   const { ativacoes_foco: realizado = null, maximo_foco: maximo = null } = lista ?? {};
-  const normal = temDado(metaInstalacao) ? Math.ceil(metaInstalacao * regra.de_pct / 100 - FOLGA) : null;
-  const curta = temDado(normal, maximo) && maximo < normal, meta = curta ? maximo : normal;
-  return { ...lista, meta, curta, realizado, percentual: pct(realizado, metaInstalacao) ?? lista?.percentual ?? null, ...alcance(realizado, meta) };
+  const meta = mes ? mes.meta : metaLista(metaInstalacao, regra);
+  const curta = mes ? mes.curta : temDado(meta, maximo) && maximo < meta;
+  return { ...lista, meta, curta, saldo: mes?.saldo ?? 0, dif: temDado(realizado, meta) ? realizado - meta : null, realizado, percentual: pct(realizado, metaInstalacao) ?? lista?.percentual ?? null, ...alcance(realizado, meta) };
 }
 
 export const cpiSac = c =>
@@ -93,9 +98,9 @@ function comStatus(u, regras) {
 }
 
 /** Calcula uma unidade (GC, GM/SM ou supervisão) a partir do bloco da API. */
-export function apurar(unidade, regras) {
+export function apurar(unidade, regras, listaDoMes = null) {
   const { instalacao: ins, cpi, volume_refri: vol } = unidade;
-  const lista = medirLista(unidade.lista_foco, regras.lista_foco, ins.meta);
+  const lista = medirLista(unidade.lista_foco, regras.lista_foco, ins.meta, listaDoMes);
   const pctInst = pct(ins.liquida, ins.meta);
   const pctVol = pct(vol.realizado, vol.meta);
   const cpis = { sac: cpiSac(cpi), apresentacao: cpiApresentacao(cpi, ins.meta) };
@@ -173,7 +178,8 @@ function somarListas(apuradas) {
     return vs.length && temDado(...vs) ? vs.reduce((a, b) => a + b, 0) : null;
   };
   const meta = soma("meta"), realizado = soma("realizado");
-  return { status: "total", percentual: null, meta, realizado, ...alcance(realizado, meta) };
+  return { status: "total", percentual: null, meta, realizado, saldo: soma("saldo"), curta: apuradas.length > 0 && apuradas.every(u => u.lista.curta),
+    dif: temDado(realizado, meta) ? realizado - meta : null, ...alcance(realizado, meta) };
 }
 
 /** Soma os blocos da API em um só. Se falta o valor de uma unidade, o total também fica sem dado. */
@@ -203,4 +209,48 @@ export function apurarTrimestre(dados, regras) {
     supervisoes_mistas: nivel("supervisoes_mistas"),
     rotas: (dados.rotas ?? []).map(u => apurar(u, regras)),      // a rota acompanha, não disputa ranking
   };
+}
+
+/**
+ * Meta da Lista Foco de cada unidade no último mês da sequência: a parte do mês mais o que faltou nos anteriores.
+ * `meses` são os arquivos de mês, em ordem, desde o começo do trimestre: cada trimestre recomeça do zero.
+ * A parte do mês sai do acumulado, para a soma dos meses fechar com a meta do trimestre mesmo com metas ímpares.
+ * O que passou da meta só abate o mês seguinte se a regra excedente_abate for verdadeira.
+ */
+function metasDoMes(meses, nome, regra, curtas) {
+  const estado = new Map();
+  for (const mes of meses) for (const u of mes[nome] ?? []) {
+    const e = estado.get(u.id) ?? { acumulada: 0, meta: 0, real: 0 };
+    const acumulada = temDado(e.acumulada, u.instalacao.meta) ? e.acumulada + u.instalacao.meta : null;
+    const parte = acumulada == null ? null : metaLista(acumulada, regra) - metaLista(e.acumulada, regra);
+    const falta = temDado(e.meta, e.real) ? e.meta - e.real : null;
+    const saldo = falta == null ? null : regra.excedente_abate ? falta : Math.max(0, falta);
+    estado.set(u.id, { acumulada, saldo, meta: temDado(parte, saldo) ? Math.max(0, parte + saldo) : null,
+                       real: u.lista_foco?.ativacoes_foco ?? null, curta: curtas.has(u.id) });
+  }
+  return estado;
+}
+
+/** Apura um mês, só para acompanhar: a pontuação, o ranking e a premiação são do trimestre. */
+export function apurarMes(meses, trimestre, regras) {
+  const dados = meses.at(-1), seguidos = meses.length === trimestre.meses.indexOf(dados.mes) + 1;
+  const nivel = nome => {
+    const curtas = new Set((trimestre[nome] ?? []).filter(u => apurar(u, regras).lista.curta).map(u => u.id));
+    // Falta um mês anterior: não dá para saber o que acumulou, então a meta do mês fica sem dado
+    const metas = metasDoMes(meses, nome, regras.lista_foco, curtas);
+    return (dados[nome] ?? []).map(u => apurar(u, regras, seguidos ? metas.get(u.id) : { meta: null, saldo: null, curta: curtas.has(u.id) }));
+  };
+  const gerencias = nivel("gerencias_agrupadas");
+  return {
+    total: comStatus({ ...apurar({ id: "BAND", ...dados.incentivo }, regras), lista: somarListas(gerencias) }, regras),
+    gerencias_agrupadas: gerencias,
+    supervisoes_mistas: nivel("supervisoes_mistas"),
+    rotas: nivel("rotas"),
+  };
+}
+
+/** Linha de total de um recorte já apurado. */
+export function totalizarApuradas(id, dados, apuradas, regras) {
+  const ids = new Set(apuradas.map(u => u.id));
+  return comStatus({ ...totalizar(id, dados.filter(u => ids.has(u.id)), regras), lista: somarListas(apuradas) }, regras);
 }

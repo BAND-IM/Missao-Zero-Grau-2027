@@ -137,11 +137,16 @@ def main() -> None:
         sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
 
     calc = Calculo(dados, foto, parque)
+    # Um contrato pode ser lançado depois da virada do mês: refaz os meses anteriores do trimestre do incentivo,
+    # com a foto (base, Venda Zero e perdidos) guardada na época. Assim a soma dos meses fecha com o trimestre.
+    fotos = {m: foto if a.simulado else ler(dados_dir / "fotos" / f"{m}.json")
+             for m in trimestre if m < mes and m in R.MESES_INCENTIVO}
     cab = {"atualizado_em": agora.isoformat(timespec="seconds"), "simulado": a.simulado,
            "comodato_validado": R.COMODATO_VALIDADO}
     rotas = R.PUBLICAR_ROTAS or a.simulado
-    mensal, tri = calc.niveis([mes], gm_sm, rotas), calc.niveis(trimestre, gm_sm, rotas)
-    gravar(api / "meses" / f"{mes}.json", {**cab, "mes": mes, **mensal})
+    tri = calc.niveis(trimestre, gm_sm, rotas)
+    for m, f in {**fotos, mes: foto}.items():
+        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **Calculo(dados, f, parque).niveis([m], gm_sm, rotas)})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
     gravar(api / "index.json", {

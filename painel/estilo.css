@@ -41,6 +41,12 @@ main { padding: 8px var(--lado) 0; }
 #aviso { color: var(--ambar); font-weight: 700; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.visao { display: flex; }
+.visao button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-left-width: 0; font-weight: 700; cursor: pointer; }
+.visao button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
+.visao button:last-child { border-radius: 0 6px 6px 0; }
+.visao button[aria-pressed="true"] { background: var(--gelo); color: #0b0a0e; }
+.visao button:disabled { color: #7d7988; cursor: default; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav button { min-height: 38px; padding: 0 18px; background: var(--bloco); border: 1px solid var(--linha); border-radius: 6px; font-weight: 700; cursor: pointer; }
 nav button[aria-selected="true"] { background: var(--vermelho); border-color: var(--vermelho); }
@@ -80,7 +86,7 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 :is(tr.bateu, tr.premiado) .selo:not(.pts) { background-image: linear-gradient(rgba(6, 12, 20, .5), rgba(6, 12, 20, .5)); }
 .niveis tr.bateu .status .selo { background-image: none; }
 .niveis tr.bateu { border-top-color: rgba(143, 220, 255, .34); }
-.curta { margin-left: 4px; color: var(--ambar); font-size: .8em; font-weight: 700; }
+.marca { margin-left: 4px; color: var(--ambar); font-size: .8em; font-weight: 700; }
 .vazio { padding: 28px 10px; font-size: 17px; }
 td.fraco { color: var(--cinza); }
 td.negativo { color: var(--rosa); }
@@ -155,7 +161,7 @@ footer button { min-height: 32px; padding: 0 12px; background: var(--bloco); bor
   h1 img { height: auto; width: min(100%, 335px); margin-inline: auto; }
   .regras { grid-template-columns: minmax(0, 1fr); }
   .quadro { padding-inline: 8px; background: rgba(14, 12, 16, .88); }
-  footer button, nav button, #botoes button { min-height: 44px; }
+  footer button, nav button, .visao button, #botoes button { min-height: 44px; }
   #botoes button { min-width: 44px; }
   #painel tr > :first-child { position: sticky; left: 0; background-color: #0e0c10; }
   .ranking tr > :first-child { position: static !important; background: none !important; }
