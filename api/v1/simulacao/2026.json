@@ -1,0 +1,1263 @@
+{
+ "atualizado_em": "2026-12-30T19:29:00-03:00",
+ "ano": "2026",
+ "meses": [
+  "202601",
+  "202602",
+  "202603",
+  "202604",
+  "202605",
+  "202606",
+  "202607",
+  "202608",
+  "202609",
+  "202610",
+  "202611",
+  "202612"
+ ],
+ "gerencias_agrupadas": [
+  {
+   "id": "AN",
+   "meses": {
+    "202601": {
+     "instalacoes": 36.0,
+     "retiradas": 35.0,
+     "liquida": 1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 27.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 33.0
+    },
+    "202602": {
+     "instalacoes": 49.0,
+     "retiradas": 74.0,
+     "liquida": -25.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 65.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 50.0
+    },
+    "202603": {
+     "instalacoes": 60.0,
+     "retiradas": 92.0,
+     "liquida": -32.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 41.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 51.0
+    },
+    "202604": {
+     "instalacoes": 41.0,
+     "retiradas": 42.0,
+     "liquida": -1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 38.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 40.0
+    },
+    "202605": {
+     "instalacoes": 55.0,
+     "retiradas": 59.0,
+     "liquida": -4.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 43.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 31.0
+    },
+    "202606": {
+     "instalacoes": 50.0,
+     "retiradas": 65.0,
+     "liquida": -15.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 43.0
+    },
+    "202607": {
+     "instalacoes": 58.0,
+     "retiradas": 46.0,
+     "liquida": 12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 27.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 30.0
+    },
+    "202608": {
+     "instalacoes": 31.0,
+     "retiradas": 30.0,
+     "liquida": 1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 62.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 17.0
+    },
+    "202609": {
+     "instalacoes": 80.0,
+     "retiradas": 103.0,
+     "liquida": -23.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 102.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 88.0
+    },
+    "202610": {
+     "instalacoes": 61.0,
+     "retiradas": 147.0,
+     "liquida": -86.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 45.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 30.0
+    },
+    "202611": {
+     "instalacoes": 45.0,
+     "retiradas": 57.0,
+     "liquida": -12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 4.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 25.0
+    },
+    "202612": {
+     "instalacoes": 56.0,
+     "retiradas": 60.0,
+     "liquida": -4.0,
+     "meta_datasphere": 27.98,
+     "instalacoes_encerradas": 3.0,
+     "instalacoes_fora": 6.0,
+     "retiradas_fora": 35.0
+    }
+   }
+  },
+  {
+   "id": "AP",
+   "meses": {
+    "202601": {
+     "instalacoes": 42.0,
+     "retiradas": 43.0,
+     "liquida": -1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 13.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 74.0
+    },
+    "202602": {
+     "instalacoes": 79.0,
+     "retiradas": 61.0,
+     "liquida": 18.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 56.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 78.0
+    },
+    "202603": {
+     "instalacoes": 99.0,
+     "retiradas": 75.0,
+     "liquida": 24.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 64.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 80.0
+    },
+    "202604": {
+     "instalacoes": 53.0,
+     "retiradas": 70.0,
+     "liquida": -17.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 24.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 107.0
+    },
+    "202605": {
+     "instalacoes": 65.0,
+     "retiradas": 59.0,
+     "liquida": 6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 32.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 109.0
+    },
+    "202606": {
+     "instalacoes": 53.0,
+     "retiradas": 75.0,
+     "liquida": -22.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 17.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 30.0
+    },
+    "202607": {
+     "instalacoes": 58.0,
+     "retiradas": 30.0,
+     "liquida": 28.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 29.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 51.0
+    },
+    "202608": {
+     "instalacoes": 121.0,
+     "retiradas": 65.0,
+     "liquida": 56.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 47.0,
+     "instalacoes_fora": 3.0,
+     "retiradas_fora": 52.0
+    },
+    "202609": {
+     "instalacoes": 85.0,
+     "retiradas": 94.0,
+     "liquida": -9.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 111.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 73.0
+    },
+    "202610": {
+     "instalacoes": 109.0,
+     "retiradas": 169.0,
+     "liquida": -60.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 43.0,
+     "instalacoes_fora": 3.0,
+     "retiradas_fora": 56.0
+    },
+    "202611": {
+     "instalacoes": 79.0,
+     "retiradas": 113.0,
+     "liquida": -34.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 41.0
+    },
+    "202612": {
+     "instalacoes": 61.0,
+     "retiradas": 95.0,
+     "liquida": -34.0,
+     "meta_datasphere": 41.21,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 25.0,
+     "retiradas_fora": 41.0
+    }
+   }
+  },
+  {
+   "id": "G1",
+   "meses": {
+    "202601": {
+     "instalacoes": 49.0,
+     "retiradas": 44.0,
+     "liquida": 5.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 48.0
+    },
+    "202602": {
+     "instalacoes": 87.0,
+     "retiradas": 78.0,
+     "liquida": 9.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 46.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 72.0
+    },
+    "202603": {
+     "instalacoes": 110.0,
+     "retiradas": 81.0,
+     "liquida": 29.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 38.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 88.0
+    },
+    "202604": {
+     "instalacoes": 62.0,
+     "retiradas": 44.0,
+     "liquida": 18.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 29.0,
+     "instalacoes_fora": 3.0,
+     "retiradas_fora": 56.0
+    },
+    "202605": {
+     "instalacoes": 46.0,
+     "retiradas": 40.0,
+     "liquida": 6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 32.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 34.0
+    },
+    "202606": {
+     "instalacoes": 66.0,
+     "retiradas": 55.0,
+     "liquida": 11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 56.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 46.0
+    },
+    "202607": {
+     "instalacoes": 97.0,
+     "retiradas": 58.0,
+     "liquida": 39.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 25.0,
+     "instalacoes_fora": 4.0,
+     "retiradas_fora": 41.0
+    },
+    "202608": {
+     "instalacoes": 94.0,
+     "retiradas": 97.0,
+     "liquida": -3.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 40.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 54.0
+    },
+    "202609": {
+     "instalacoes": 94.0,
+     "retiradas": 67.0,
+     "liquida": 27.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 49.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 44.0
+    },
+    "202610": {
+     "instalacoes": 84.0,
+     "retiradas": 133.0,
+     "liquida": -49.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 51.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 43.0
+    },
+    "202611": {
+     "instalacoes": 84.0,
+     "retiradas": 98.0,
+     "liquida": -14.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 36.0
+    },
+    "202612": {
+     "instalacoes": 113.0,
+     "retiradas": 112.0,
+     "liquida": 1.0,
+     "meta_datasphere": 22.58,
+     "instalacoes_encerradas": 22.0,
+     "instalacoes_fora": 10.0,
+     "retiradas_fora": 37.0
+    }
+   }
+  },
+  {
+   "id": "G2",
+   "meses": {
+    "202601": {
+     "instalacoes": 25.0,
+     "retiradas": 21.0,
+     "liquida": 4.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 3.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 33.0
+    },
+    "202602": {
+     "instalacoes": 70.0,
+     "retiradas": 33.0,
+     "liquida": 37.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 33.0
+    },
+    "202603": {
+     "instalacoes": 70.0,
+     "retiradas": 56.0,
+     "liquida": 14.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 28.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 74.0
+    },
+    "202604": {
+     "instalacoes": 33.0,
+     "retiradas": 35.0,
+     "liquida": -2.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 19.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 27.0
+    },
+    "202605": {
+     "instalacoes": 37.0,
+     "retiradas": 48.0,
+     "liquida": -11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 31.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 39.0
+    },
+    "202606": {
+     "instalacoes": 34.0,
+     "retiradas": 47.0,
+     "liquida": -13.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 7.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 14.0
+    },
+    "202607": {
+     "instalacoes": 46.0,
+     "retiradas": 15.0,
+     "liquida": 31.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 11.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    },
+    "202608": {
+     "instalacoes": 58.0,
+     "retiradas": 14.0,
+     "liquida": 44.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 21.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 40.0
+    },
+    "202609": {
+     "instalacoes": 83.0,
+     "retiradas": 53.0,
+     "liquida": 30.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 80.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 43.0
+    },
+    "202610": {
+     "instalacoes": 87.0,
+     "retiradas": 153.0,
+     "liquida": -66.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 68.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 66.0
+    },
+    "202611": {
+     "instalacoes": 46.0,
+     "retiradas": 79.0,
+     "liquida": -33.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 19.0
+    },
+    "202612": {
+     "instalacoes": 43.0,
+     "retiradas": 87.0,
+     "liquida": -44.0,
+     "meta_datasphere": 24.25,
+     "instalacoes_encerradas": 29.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 15.0
+    }
+   }
+  },
+  {
+   "id": "G3",
+   "meses": {
+    "202601": {
+     "instalacoes": 36.0,
+     "retiradas": 25.0,
+     "liquida": 11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 15.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 27.0
+    },
+    "202602": {
+     "instalacoes": 85.0,
+     "retiradas": 62.0,
+     "liquida": 23.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 33.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 45.0
+    },
+    "202603": {
+     "instalacoes": 109.0,
+     "retiradas": 38.0,
+     "liquida": 71.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 23.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 23.0
+    },
+    "202604": {
+     "instalacoes": 68.0,
+     "retiradas": 37.0,
+     "liquida": 31.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 17.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 25.0
+    },
+    "202605": {
+     "instalacoes": 60.0,
+     "retiradas": 31.0,
+     "liquida": 29.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 14.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 90.0
+    },
+    "202606": {
+     "instalacoes": 91.0,
+     "retiradas": 41.0,
+     "liquida": 50.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 15.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 54.0
+    },
+    "202607": {
+     "instalacoes": 50.0,
+     "retiradas": 38.0,
+     "liquida": 12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 72.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 39.0
+    },
+    "202608": {
+     "instalacoes": 78.0,
+     "retiradas": 83.0,
+     "liquida": -5.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 46.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    },
+    "202609": {
+     "instalacoes": 76.0,
+     "retiradas": 72.0,
+     "liquida": 4.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 20.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 22.0
+    },
+    "202610": {
+     "instalacoes": 75.0,
+     "retiradas": 63.0,
+     "liquida": 12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 34.0,
+     "instalacoes_fora": 3.0,
+     "retiradas_fora": 20.0
+    },
+    "202611": {
+     "instalacoes": 66.0,
+     "retiradas": 78.0,
+     "liquida": -12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 9.0
+    },
+    "202612": {
+     "instalacoes": 41.0,
+     "retiradas": 78.0,
+     "liquida": -37.0,
+     "meta_datasphere": 24.03,
+     "instalacoes_encerradas": 10.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 11.0
+    }
+   }
+  },
+  {
+   "id": "RV",
+   "meses": {
+    "202601": {
+     "instalacoes": 15.0,
+     "retiradas": 22.0,
+     "liquida": -7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 8.0
+    },
+    "202602": {
+     "instalacoes": 22.0,
+     "retiradas": 48.0,
+     "liquida": -26.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 10.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 22.0
+    },
+    "202603": {
+     "instalacoes": 27.0,
+     "retiradas": 25.0,
+     "liquida": 2.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 32.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 13.0
+    },
+    "202604": {
+     "instalacoes": 31.0,
+     "retiradas": 64.0,
+     "liquida": -33.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 18.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 39.0
+    },
+    "202605": {
+     "instalacoes": 36.0,
+     "retiradas": 50.0,
+     "liquida": -14.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 14.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 30.0
+    },
+    "202606": {
+     "instalacoes": 52.0,
+     "retiradas": 59.0,
+     "liquida": -7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 42.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 11.0
+    },
+    "202607": {
+     "instalacoes": 23.0,
+     "retiradas": 29.0,
+     "liquida": -6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 17.0
+    },
+    "202608": {
+     "instalacoes": 25.0,
+     "retiradas": 14.0,
+     "liquida": 11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 2.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 8.0
+    },
+    "202609": {
+     "instalacoes": 39.0,
+     "retiradas": 28.0,
+     "liquida": 11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 40.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 17.0
+    },
+    "202610": {
+     "instalacoes": 27.0,
+     "retiradas": 42.0,
+     "liquida": -15.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 3.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 7.0
+    },
+    "202611": {
+     "instalacoes": 24.0,
+     "retiradas": 41.0,
+     "liquida": -17.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 7.0
+    },
+    "202612": {
+     "instalacoes": 34.0,
+     "retiradas": 33.0,
+     "liquida": 1.0,
+     "meta_datasphere": 20.99,
+     "instalacoes_encerradas": 4.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 0.0
+    }
+   }
+  },
+  {
+   "id": "SL",
+   "meses": {
+    "202601": {
+     "instalacoes": 11.0,
+     "retiradas": 28.0,
+     "liquida": -17.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 8.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 31.0
+    },
+    "202602": {
+     "instalacoes": 36.0,
+     "retiradas": 21.0,
+     "liquida": 15.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 25.0
+    },
+    "202603": {
+     "instalacoes": 23.0,
+     "retiradas": 14.0,
+     "liquida": 9.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 4.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 24.0
+    },
+    "202604": {
+     "instalacoes": 22.0,
+     "retiradas": 19.0,
+     "liquida": 3.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 32.0
+    },
+    "202605": {
+     "instalacoes": 27.0,
+     "retiradas": 15.0,
+     "liquida": 12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 49.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    },
+    "202606": {
+     "instalacoes": 30.0,
+     "retiradas": 56.0,
+     "liquida": -26.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 18.0
+    },
+    "202607": {
+     "instalacoes": 44.0,
+     "retiradas": 37.0,
+     "liquida": 7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 24.0
+    },
+    "202608": {
+     "instalacoes": 26.0,
+     "retiradas": 15.0,
+     "liquida": 11.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    },
+    "202609": {
+     "instalacoes": 35.0,
+     "retiradas": 32.0,
+     "liquida": 3.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 24.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 21.0
+    },
+    "202610": {
+     "instalacoes": 39.0,
+     "retiradas": 47.0,
+     "liquida": -8.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 9.0
+    },
+    "202611": {
+     "instalacoes": 17.0,
+     "retiradas": 24.0,
+     "liquida": -7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 4.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 11.0
+    },
+    "202612": {
+     "instalacoes": 34.0,
+     "retiradas": 22.0,
+     "liquida": 12.0,
+     "meta_datasphere": 13.84,
+     "instalacoes_encerradas": 5.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 11.0
+    }
+   }
+  },
+  {
+   "id": "GU_PO",
+   "meses": {
+    "202601": {
+     "instalacoes": 21.0,
+     "retiradas": 41.0,
+     "liquida": -20.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 8.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 44.0
+    },
+    "202602": {
+     "instalacoes": 66.0,
+     "retiradas": 21.0,
+     "liquida": 45.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 26.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 32.0
+    },
+    "202603": {
+     "instalacoes": 46.0,
+     "retiradas": 34.0,
+     "liquida": 12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 13.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 27.0
+    },
+    "202604": {
+     "instalacoes": 54.0,
+     "retiradas": 11.0,
+     "liquida": 43.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 20.0
+    },
+    "202605": {
+     "instalacoes": 26.0,
+     "retiradas": 66.0,
+     "liquida": -40.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 15.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 29.0
+    },
+    "202606": {
+     "instalacoes": 36.0,
+     "retiradas": 15.0,
+     "liquida": 21.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 13.0
+    },
+    "202607": {
+     "instalacoes": 48.0,
+     "retiradas": 48.0,
+     "liquida": 0.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 8.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 35.0
+    },
+    "202608": {
+     "instalacoes": 62.0,
+     "retiradas": 53.0,
+     "liquida": 9.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 53.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 25.0
+    },
+    "202609": {
+     "instalacoes": 45.0,
+     "retiradas": 74.0,
+     "liquida": -29.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 27.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 20.0
+    },
+    "202610": {
+     "instalacoes": 57.0,
+     "retiradas": 86.0,
+     "liquida": -29.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 32.0
+    },
+    "202611": {
+     "instalacoes": 39.0,
+     "retiradas": 14.0,
+     "liquida": 25.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 6.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 9.0
+    },
+    "202612": {
+     "instalacoes": 48.0,
+     "retiradas": 58.0,
+     "liquida": -10.0,
+     "meta_datasphere": 32.01,
+     "instalacoes_encerradas": 0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    }
+   }
+  },
+  {
+   "id": "RI_UR",
+   "meses": {
+    "202601": {
+     "instalacoes": 41.0,
+     "retiradas": 45.0,
+     "liquida": -4.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 54.0
+    },
+    "202602": {
+     "instalacoes": 59.0,
+     "retiradas": 78.0,
+     "liquida": -19.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 29.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 59.0
+    },
+    "202603": {
+     "instalacoes": 75.0,
+     "retiradas": 50.0,
+     "liquida": 25.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 28.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 36.0
+    },
+    "202604": {
+     "instalacoes": 29.0,
+     "retiradas": 46.0,
+     "liquida": -17.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 31.0
+    },
+    "202605": {
+     "instalacoes": 59.0,
+     "retiradas": 39.0,
+     "liquida": 20.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 12.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 57.0
+    },
+    "202606": {
+     "instalacoes": 70.0,
+     "retiradas": 36.0,
+     "liquida": 34.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 25.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 47.0
+    },
+    "202607": {
+     "instalacoes": 34.0,
+     "retiradas": 47.0,
+     "liquida": -13.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 13.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 41.0
+    },
+    "202608": {
+     "instalacoes": 71.0,
+     "retiradas": 25.0,
+     "liquida": 46.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 26.0,
+     "instalacoes_fora": 4.0,
+     "retiradas_fora": 23.0
+    },
+    "202609": {
+     "instalacoes": 52.0,
+     "retiradas": 58.0,
+     "liquida": -6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 84.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 26.0
+    },
+    "202610": {
+     "instalacoes": 74.0,
+     "retiradas": 143.0,
+     "liquida": -69.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 10.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 34.0
+    },
+    "202611": {
+     "instalacoes": 50.0,
+     "retiradas": 66.0,
+     "liquida": -16.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 4.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 34.0
+    },
+    "202612": {
+     "instalacoes": 66.0,
+     "retiradas": 48.0,
+     "liquida": 18.0,
+     "meta_datasphere": 33.23,
+     "instalacoes_encerradas": 1.0,
+     "instalacoes_fora": 2.0,
+     "retiradas_fora": 23.0
+    }
+   }
+  },
+  {
+   "id": "IT_MO",
+   "meses": {
+    "202601": {
+     "instalacoes": 30.0,
+     "retiradas": 24.0,
+     "liquida": 6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 15.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 26.0
+    },
+    "202602": {
+     "instalacoes": 76.0,
+     "retiradas": 122.0,
+     "liquida": -46.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 22.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 60.0
+    },
+    "202603": {
+     "instalacoes": 48.0,
+     "retiradas": 53.0,
+     "liquida": -5.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 22.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 57.0
+    },
+    "202604": {
+     "instalacoes": 95.0,
+     "retiradas": 58.0,
+     "liquida": 37.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 36.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 66.0
+    },
+    "202605": {
+     "instalacoes": 56.0,
+     "retiradas": 71.0,
+     "liquida": -15.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 20.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 80.0
+    },
+    "202606": {
+     "instalacoes": 70.0,
+     "retiradas": 33.0,
+     "liquida": 37.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 15.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 50.0
+    },
+    "202607": {
+     "instalacoes": 69.0,
+     "retiradas": 37.0,
+     "liquida": 32.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 30.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 37.0
+    },
+    "202608": {
+     "instalacoes": 81.0,
+     "retiradas": 64.0,
+     "liquida": 17.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 40.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 48.0
+    },
+    "202609": {
+     "instalacoes": 96.0,
+     "retiradas": 68.0,
+     "liquida": 28.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 13.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 40.0
+    },
+    "202610": {
+     "instalacoes": 75.0,
+     "retiradas": 75.0,
+     "liquida": 0.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 17.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 50.0
+    },
+    "202611": {
+     "instalacoes": 76.0,
+     "retiradas": 81.0,
+     "liquida": -5.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 17.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 32.0
+    },
+    "202612": {
+     "instalacoes": 72.0,
+     "retiradas": 49.0,
+     "liquida": 23.0,
+     "meta_datasphere": 30.41,
+     "instalacoes_encerradas": 9.0,
+     "instalacoes_fora": 3.0,
+     "retiradas_fora": 14.0
+    }
+   }
+  },
+  {
+   "id": "PA_DI",
+   "meses": {
+    "202601": {
+     "instalacoes": 38.0,
+     "retiradas": 23.0,
+     "liquida": 15.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 42.0
+    },
+    "202602": {
+     "instalacoes": 78.0,
+     "retiradas": 68.0,
+     "liquida": 10.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 29.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 59.0
+    },
+    "202603": {
+     "instalacoes": 37.0,
+     "retiradas": 30.0,
+     "liquida": 7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 16.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 49.0
+    },
+    "202604": {
+     "instalacoes": 46.0,
+     "retiradas": 58.0,
+     "liquida": -12.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 14.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 58.0
+    },
+    "202605": {
+     "instalacoes": 39.0,
+     "retiradas": 45.0,
+     "liquida": -6.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 23.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 54.0
+    },
+    "202606": {
+     "instalacoes": 77.0,
+     "retiradas": 87.0,
+     "liquida": -10.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 11.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 24.0
+    },
+    "202607": {
+     "instalacoes": 60.0,
+     "retiradas": 53.0,
+     "liquida": 7.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 18.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 16.0
+    },
+    "202608": {
+     "instalacoes": 92.0,
+     "retiradas": 43.0,
+     "liquida": 49.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 53.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 14.0
+    },
+    "202609": {
+     "instalacoes": 73.0,
+     "retiradas": 72.0,
+     "liquida": 1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 55.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 49.0
+    },
+    "202610": {
+     "instalacoes": 60.0,
+     "retiradas": 61.0,
+     "liquida": -1.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 24.0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 21.0
+    },
+    "202611": {
+     "instalacoes": 71.0,
+     "retiradas": 92.0,
+     "liquida": -21.0,
+     "meta_datasphere": null,
+     "instalacoes_encerradas": 1.0,
+     "instalacoes_fora": 0.0,
+     "retiradas_fora": 25.0
+    },
+    "202612": {
+     "instalacoes": 46.0,
+     "retiradas": 29.0,
+     "liquida": 17.0,
+     "meta_datasphere": 43.11,
+     "instalacoes_encerradas": 0,
+     "instalacoes_fora": 1.0,
+     "retiradas_fora": 14.0
+    }
+   }
+  }
+ ]
+}
