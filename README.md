@@ -37,6 +37,15 @@ A fórmula do CPI é a da apresentação (`"cpi_formula": "apresentacao"`), com 
 
 Testes do motor: `node --test painel/testes/*.test.mjs` (Node 22).
 
+## Lista Foco
+
+Os códigos dos clientes não vão para o repositório. `python preparar_lista.py planilha.xlsx` gera dois arquivos:
+
+- `dados/lista_foco.txt`: os códigos, compactados. Fica fora do Git. Cole o conteúdo no secret **LISTA_FOCO** (Settings > Secrets and variables > Actions).
+- `config/lista_foco.json`: só a quantidade de PDVs por gerência, supervisão e rota. Vai para o Git.
+
+A cada leitura, a quebra por cliente é comparada com o total de instalações e retiradas de cada supervisão. Se não fechar, o pilar fica sem dados.
+
 ## Combate à invasão
 
 A pesquisa entra por `painel/envio.html` (no painel: Regras > Administração). O modelo da planilha está na mesma tela.

@@ -2,7 +2,7 @@
 #
 # Secrets (Settings > Secrets and variables > Actions): DATASPHERE_TENANT_URL, DATASPHERE_TOKEN_URL,
 # DATASPHERE_CLIENT_ID, DATASPHERE_CLIENT_SECRET, DATASPHERE_SPACE. Os endereços também são secrets porque o log
-# de um repositório público é aberto. Não adicione o gatilho pull_request aqui.
+# de um repositório público é aberto. LISTA_FOCO tem os clientes da Lista Foco; sem ele, o pilar fica sem dados. Não adicione o gatilho pull_request aqui.
 name: Atualizar dados (Datasphere)
 
 on:
@@ -43,6 +43,7 @@ jobs:
           DATASPHERE_CLIENT_ID: ${{ secrets.DATASPHERE_CLIENT_ID }}
           DATASPHERE_CLIENT_SECRET: ${{ secrets.DATASPHERE_CLIENT_SECRET }}
           DATASPHERE_SPACE: ${{ secrets.DATASPHERE_SPACE }}
+          LISTA_FOCO: ${{ secrets.LISTA_FOCO }}
         run: |
           # Até 31/12/2026 cada leitura renova a foto do parque; a última do ano é o ponto de partida de 2027
           if [ "$(TZ=America/Sao_Paulo date +%Y%m)" = "202612" ]; then

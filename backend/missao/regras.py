@@ -22,6 +22,7 @@ META_COMODATO = "VW_DIM_BND_META_COMODATO"      # view relacional: metas mensais
 # CONTRATO entra em toda consulta: o modelo soma diferente conforme o detalhe pedido, e a story do SAC agrega por
 # "Registro Comodato". Somar direto por gerência dá outro número.
 CONTRATO = "ID_FAT_BND_COMODATO"
+CLIENTE = "CD_CLIENTE_Clien"
 DIA_VISITA = "DIA_VIS_Clien"
 GC = "DS_GERENCIA_COMERCIAL_AT_Clien"
 SV = "DS_SUPERVISOR_ATUAL_Clien"

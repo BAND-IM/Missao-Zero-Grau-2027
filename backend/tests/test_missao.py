@@ -15,6 +15,7 @@ from missao import regras as R
 from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
 from missao.indicadores import (Calculo, cpi_apresentacao, cpi_sac, id_trimestre, meses_do_trimestre, pct,
                                 resumir_foto)
+from missao.lista import carregar, codificar, codigo_cliente, confere, decodificar
 from missao.simulado import Simulado
 
 MESES = ["202701", "202702", "202703"]
@@ -170,6 +171,61 @@ class Servidor(unittest.TestCase):
             (raiz / "v1" / "index.json").unlink()
             (raiz / "v1").rmdir()
             raiz.rmdir()
+
+
+class ListaFoco(unittest.TestCase):
+    PDVS = {"gc": {"AN": 9, "AP": 3}, "sv": {"AN.1": 5, "AN.2": 4}, "rota": {"AN.1-1": 2}}
+
+    def dados(self):
+        return coletar(Simulado(), MESES, clientes={1})
+
+    def test_codigos_vao_e_voltam(self):
+        self.assertEqual([codigo_cliente(c) for c in ("0000000912", 912, "BL AN", None)], [912, 912, None, None])
+        clientes = {905, 907, 912}
+        self.assertEqual(decodificar(codificar(clientes)), clientes)
+
+    def test_lista_ausente_ou_estragada(self):
+        nada = Path(__file__).parent / "nao_existe.txt"
+        with mock.patch.dict("os.environ", {"LISTA_FOCO": ""}):
+            self.assertIsNone(carregar(nada, 3))
+        for texto, n in ((codificar({1, 2, 3}), 4), (codificar({1, 2, 3})[:-6], 3), ("@@", 3)):
+            with self.subTest(texto), mock.patch.dict("os.environ", {"LISTA_FOCO": texto}), self.assertRaises(ValueError):
+                carregar(nada, n)
+
+    def test_sem_lista_fica_pendente(self):
+        b = Calculo(coletar(Simulado(), MESES), None, None, self.PDVS).bloco("sv", ["AN.1"], MESES)
+        self.assertEqual((b["lista_foco"]["status"], b["lista_foco"]["ativacoes_foco"]), ("pendente", None))
+
+    def test_real_da_supervisao_e_a_liquida_dos_pdvs_dela(self):
+        d = self.dados()
+        d["instalacoes_lista"] = [{"gc": "AN", "sv": s, "rota": r, "mes": m, "valor": v, "foco": f} for s, r, m, v, f in (
+            ("AN.1", "AN.1-1", "202701", 3.0, True), ("AN.1", "AN.1-2", "202702", 2.0, True), ("AN.1", "AN.1-1", "202701", 7.0, False),
+            ("AN.2", "AN.2-1", "202701", 4.0, True), ("AN.1", "AN.1-1", "202704", 9.0, True))]
+        d["retiradas_lista"] = [{"gc": "AN", "sv": "AN.1", "rota": "AN.1-1", "mes": "202701", "valor": 1.0, "foco": True}]
+        c = Calculo(d, None, None, self.PDVS)
+        l = c.bloco("sv", ["AN.1"], MESES)["lista_foco"]
+        self.assertEqual((l["status"], l["ativacoes_foco"], l["maximo_foco"], l["percentual"]), ("ok", 4.0, 5, None))   # SV sem meta
+        self.assertEqual(c.bloco("sv", ["AN.1"], ["202701"])["lista_foco"]["ativacoes_foco"], 2.0)
+        self.assertEqual(c.bloco("rota", ["AN.1-1"], MESES)["lista_foco"]["ativacoes_foco"], 2.0)
+        self.assertEqual(c.bloco("gc", ["AN"], MESES)["lista_foco"]["ativacoes_foco"], 8.0)
+
+    def test_quebra_por_cliente_fecha_com_o_total(self):
+        d = self.dados()
+        self.assertTrue(confere(d["instalacoes_lista"], d["instalacoes"]))
+        d["instalacoes_lista"][0]["valor"] += 1
+        self.assertFalse(confere(d["instalacoes_lista"], d["instalacoes"]))
+
+    def test_quantidades_publicadas_fecham(self):
+        c = gerar.ler(gerar.RAIZ / "config" / "lista_foco.json")
+        self.assertEqual({sum(c[n].values()) for n in ("gc", "sv", "rota")}, {c["pdvs"]})
+        self.assertTrue(all(gerar.so_codigo(r) for r in c["rota"]))
+
+    def test_codigo_de_cliente_nao_sai_da_consulta(self):
+        class Fonte(gerar.Datasphere):
+            def _linhas(self, *a):
+                return [{R.CONTRATO: "9", R.CLIENTE: "0000000912", R.GC: "Gc. An", R.SV: "Sv. An. 1", R.ROTA: "A11", R.MES_INICIO: "202701", R.QTD: 2}]
+        self.assertEqual(Fonte().comodato_lista("instalacoes", ["202701"], {912}),
+                         [{"gc": "AN", "sv": "AN.1", "rota": "A11", "mes": "202701", "valor": 2.0, "foco": True}])
 
 
 class EnvioDaInvasao(unittest.TestCase):

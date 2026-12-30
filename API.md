@@ -61,7 +61,7 @@ Regras de leitura:
 - **AT:** aparece em `gerencias` só para conferência. Não a inclua no ranking nem no resultado da BAND.
 - **`null` é "sem dado", não zero.** A meta só aparece quando todos os meses do período estão carregados.
 - **Percentuais têm duas casas e não são arredondados para cima.** 89,999% vem como `89.99`. Compare direto com 90, 100 e 120, sem arredondar antes.
-- **Lista Foco:** a meta é um percentual da meta de instalação do período. `ativacoes` é o total de geladeiras ativadas (informativo), `ativacoes_foco`, a instalação líquida em clientes da lista e `maximo_foco`, o máximo de geladeiras que a lista permite no trimestre (quando ele não chega ao percentual da regra, os pontos são automáticos). Os três ficam `null` até a origem ser definida.
+- **Lista Foco:** a meta é um percentual da meta de instalação do período. `ativacoes` é o total de geladeiras ativadas (informativo), `ativacoes_foco`, a instalação líquida em clientes da lista e `maximo_foco`, o máximo de geladeiras que a lista permite no trimestre (quando ele não chega ao percentual da regra, os pontos são automáticos). `status` é `pendente`, com os três em `null`, enquanto a lista não estiver cadastrada. O PDV conta na supervisão e na rota atuais dele, como na instalação.
 - Perdidos ficam em rotas sem supervisão. Por isso, em `supervisoes_mistas` e `rotas` eles vêm zerados e aparecem só na gerência.
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.

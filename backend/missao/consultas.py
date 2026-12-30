@@ -9,6 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from odata import carregar_config, iterar_paginas
 
 from . import regras as R
+from .lista import codigo_cliente
 
 
 def igual(coluna: str, valor: str) -> str:
@@ -65,9 +66,17 @@ class Datasphere:
                  "valor": float(l[regra["medida"]] or 0)}
                 for l in self._linhas("analytical", R.COMODATO, select, filtro_medida(regra, meses))]
 
+    def comodato_lista(self, nome: str, meses: list[str], clientes: set[int]) -> list[dict]:
+        """A mesma medida, aberta por cliente. Devolve só se cada linha é da Lista Foco: o código do cliente para aqui."""
+        regra = R.MEDIDAS[nome]
+        select = [R.CONTRATO, R.CLIENTE, R.GC, R.SV, R.ROTA, regra["mes"], regra["medida"]]
+        return [{"gc": codigo_gc(l[R.GC]), "sv": codigo_sv(l[R.SV]), "rota": codigo_rota(l[R.ROTA]), "mes": l[regra["mes"]],
+                 "valor": float(l[regra["medida"]] or 0), "foco": codigo_cliente(l[R.CLIENTE]) in clientes}
+                for l in self._linhas("analytical", R.COMODATO, select, filtro_medida(regra, meses))]
+
     def parque_detalhe(self) -> list[dict]:
         """Um registro por contrato ativo, sem filtro de equipamento: permite refazer o parque se a regra mudar."""
-        select = [R.CONTRATO, R.DIA_VISITA, "CD_CLIENTE_Clien", "STATUS_CLIENTE_Clien", R.GC, R.SV, R.ROTA, R.SEGMENTACAO,
+        select = [R.CONTRATO, R.DIA_VISITA, R.CLIENTE, "STATUS_CLIENTE_Clien", R.GC, R.SV, R.ROTA, R.SEGMENTACAO,
                   R.AGRUPADOR, R.CLASSE, R.STATUS, R.MES_INICIO, R.QTD]
         linhas = self._linhas("analytical", R.COMODATO, select, um_de(R.STATUS, R.STATUS_CONTRATO))
         return [{c: l.get(c) for c in select} for l in linhas]
@@ -105,11 +114,13 @@ class Datasphere:
         return [{"rota": r, "mes": m, "valor": v} for (r, m), v in soma.items()]
 
 
-def coletar(fonte, meses: list[str], com_foto: bool = True) -> dict:
+def coletar(fonte, meses: list[str], com_foto: bool = True, clientes: set[int] | None = None) -> dict:
     """Todas as consultas, no máximo 4 ao mesmo tempo. Qualquer falha interrompe: nunca grava resultado parcial."""
     tarefas = {n: (fonte.comodato, n, meses) for n in R.FLUXO + (R.FOTO if com_foto else [])}
     tarefas |= {"metas": (fonte.metas, meses), "estrutura": (fonte.estrutura,),
                 "volume_meta": (fonte.volume_meta, meses), "volume_real": (fonte.volume_real, meses)}
+    if clientes:
+        tarefas |= {f"{n}_lista": (fonte.comodato_lista, n, meses, clientes) for n in R.FLUXO}
     with ThreadPoolExecutor(4) as ex:
         futuros = {n: ex.submit(t[0], *t[1:]) for n, t in tarefas.items()}
         return {n: f.result() for n, f in futuros.items()}
