@@ -264,6 +264,7 @@ export const primeiroMes = regras => regras.primeiro_trimestre.slice(0, 4) + Str
 
 /**
  * Crescimento do parque por gerência, acumulado desde o começo do incentivo: (instaladas - retiradas) / parque travado.
+ * A meta é a total de instalação líquida, de janeiro a setembro, como está na apresentação.
  * `meses` são os arquivos de mês, em ordem, do primeiro mês do incentivo até o mais recente. Se falta algum no meio, o
  * movimento fica sem dado. Antes do incentivo só há o parque da última leitura, que ainda muda até ser travado.
  */
@@ -272,16 +273,16 @@ export function apurarParque(meses, regras) {
   let esperado = inicio;
   const completo = !previa && meses.every(m => { const ok = m.mes === esperado; esperado = proximoMes(m.mes); return ok; });
   const somar = vs => (vs.length && temDado(...vs) ? vs.reduce((a, b) => a + b, 0) : null);
-  const montar = (id, parque, instaladas, retiradas) => {
+  const montar = (id, parque, meta, instaladas, retiradas) => {
     const dif = temDado(instaladas, retiradas) ? instaladas - retiradas : null;
-    return { id, parque, instaladas, retiradas, dif, pct: pct(dif, parque) };
+    return { id, parque, meta, instaladas, retiradas, dif, pct: pct(dif, parque) };
   };
   const unidades = ultimo.gerencias_agrupadas.map(u => {
     const doMes = campo => (completo ? somar(meses.map(m => m.gerencias_agrupadas.find(x => x.id === u.id)?.instalacao[campo])) : null);
-    return montar(u.id, (previa ? u.cpi.base_instalada : u.instalacao.parque_inicial) ?? null, doMes("instalacoes"), doMes("retiradas"));
+    return montar(u.id, (previa ? u.cpi.base_instalada : u.instalacao.parque_inicial) ?? null, regras.parque.meta_jan_set[u.id] ?? null, doMes("instalacoes"), doMes("retiradas"));
   });
   const soma = campo => somar(unidades.map(u => u[campo]));
-  return { previa, unidades, total: montar("BAND", soma("parque"), soma("instaladas"), soma("retiradas")) };
+  return { previa, unidades, total: montar("BAND", soma("parque"), soma("meta"), soma("instaladas"), soma("retiradas")) };
 }
 
 /**

@@ -251,8 +251,10 @@ test("parque: acumula desde janeiro, atravessa o trimestre e divide pelo parque 
   assert.deepEqual(v(apurarParque([jan, fev, mar, abr], REGRAS).unidades[0]), [1000, 47, 17, 30, 3]);
   assert.deepEqual(v(apurarParque([jan, mar], REGRAS).total), [1500, null, null, null, null]);        // falta fevereiro
   assert.deepEqual(v(apurarParque([mes("202701", ["AN", null, 3, 1])], REGRAS).total), [null, 3, 1, 2, null]);
+  assert.deepEqual([doisMeses.unidades[0].meta, doisMeses.total.meta], [323, 743]);                    // meta total, não a do mês
+  assert.equal(Object.values(REGRAS.parque.meta_jan_set).reduce((x, y) => x + y), 3500);              // total da apresentação
   const previa = apurarParque([mes("202612", ["AN", null, 50, 60])], REGRAS);                         // dezembro não conta
-  assert.deepEqual([previa.previa, ...v(previa.total)], [true, 900, null, null, null, null]);
+  assert.deepEqual([previa.previa, previa.total.meta, ...v(previa.total)], [true, 323, 900, null, null, null, null]);
 });
 
 test("a tela não tem número de regra nem cálculo próprio", () => {
