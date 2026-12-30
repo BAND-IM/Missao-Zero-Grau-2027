@@ -58,8 +58,8 @@ class Datasphere:
         url = f"{cfg.url_consumo}/{modo}/{cfg.space}/{objeto}/{objeto}"
         return [l for pg in iterar_paginas(url, {"$select": ",".join(select), "$filter": filtro}) for l in pg]
 
-    def comodato(self, nome: str, meses: list[str]) -> list[dict]:
-        regra = R.MEDIDAS[nome]
+    def comodato(self, nome: str, meses: list[str], regra: dict | None = None) -> list[dict]:
+        regra = regra or R.MEDIDAS[nome]
         select = [R.CONTRATO, R.GC, R.SV, R.ROTA] + ([regra["mes"]] if regra["mes"] else []) + [regra["medida"]]
         return [{"gc": codigo_gc(l[R.GC]), "sv": codigo_sv(l[R.SV]), "rota": codigo_rota(l[R.ROTA]),
                  "mes": l.get(regra["mes"]) if regra["mes"] else None,

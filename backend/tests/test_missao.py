@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import gerar
 import receber_invasao
 import servidor
+import simular_ano
 from missao import regras as R
 from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
 from missao.indicadores import (Calculo, cpi_apresentacao, cpi_sac, id_trimestre, meses_do_trimestre, pct,
@@ -253,6 +254,26 @@ class EnvioDaInvasao(unittest.TestCase):
         with self.assertRaises(receber_invasao.EnvioInvalido):
             self.conferir(anterior={"encerrado": True}, hoje=depois)            # não reabre sem querer
         self.assertTrue(self.conferir(anterior={"encerrado": True}, encerrado=True, hoje=depois)["encerrado"])
+
+
+class SimularAno(unittest.TestCase):
+    def test_resumo_por_gerencia_e_mes(self):
+        def l(gc, valor, mes="202601"):
+            return {"gc": gc, "mes": mes, "valor": valor}
+        linhas = {"instalacoes": [l("GU", 5), l("PO", 3), l("AT", 9), l("GU", 4, "202602")], "retiradas": [l("PO", 10)],
+                  "instalacoes_encerradas": [l("GU", 2)], "instalacoes_sem_exclusao": [l("GU", 6), l("PO", 3), l("GU", 4, "202602")],
+                  "retiradas_sem_exclusao": [l("PO", 14)]}
+        metas = [l("GU", 1.5), l("PO", 2.5), l("GU", 1.5, "202602")]
+        meses = next(g for g in simular_ano.resumir(linhas, metas, ["202601", "202602"]) if g["id"] == "GU_PO")["meses"]
+        self.assertEqual(meses["202601"], {"instalacoes": 8, "retiradas": 10, "liquida": -2, "meta_datasphere": 4.0,
+                                           "instalacoes_encerradas": 2, "instalacoes_fora": 1, "retiradas_fora": 4})
+        self.assertIsNone(meses["202602"]["meta_datasphere"])       # falta a meta de Porangatu
+
+    def test_encerradas_usam_o_mes_de_inicio_e_o_status_de_distrato(self):
+        f = filtro_medida(simular_ano.LEITURAS["instalacoes_encerradas"], ["202601"])
+        self.assertIn(f"{R.MES_INICIO} eq '202601'", f)
+        self.assertIn("Concluído(Distrato)", f)
+        self.assertNotIn("Concluído(Contrato)", f)
 
 
 if __name__ == "__main__":
