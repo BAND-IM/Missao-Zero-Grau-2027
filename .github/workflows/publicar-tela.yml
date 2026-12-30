@@ -8,7 +8,7 @@ on:
     paths: ["painel/**", "validacao/**", "api/**", "exemplos/**", ".github/workflows/publicar-tela.yml"]
   # O commit do robô não dispara o "push" acima; por isso a tela sai também ao fim de cada leitura
   workflow_run:
-    workflows: ["Atualizar dados (Datasphere)"]
+    workflows: ["Atualizar dados (Datasphere)", "Receber pesquisa de invasão"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
