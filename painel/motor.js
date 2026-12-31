@@ -354,7 +354,7 @@ export const maximoSegmentada = regras => Object.keys(regras.segmentada.pilares)
  * ao contrário da Mista. O gatilho de Volume Refri vale sobre o total do trimestre.
  * `meses` são os arquivos de mês já publicados; `doTrimestre`, os três códigos de mês. Com mês faltando ou sem dado,
  * o resultado fica em aberto (null), a não ser que o mínimo de pontos já não possa ser alcançado.
- * Disputam prêmio a gerência da regra e as supervisões. As outras gerências e as rotas são só acompanhamento.
+ * Disputam prêmio a gerência e as supervisões. As rotas são só acompanhamento.
  */
 export function apurarSegmentada(meses, doTrimestre, regras) {
   const regra = regras.segmentada;
@@ -366,7 +366,7 @@ export function apurarSegmentada(meses, doTrimestre, regras) {
   const chave = u => [u.pontos ?? -1, u.volume.pct ?? -1];
   const posicoes = new Map(supervisoes.filter(u => u.bateu).sort((a, b) => chave(b).reduce((r, v, i) => r || v - chave(a)[i], 0)).map((u, i) => [u.id, i + 1]));
   return {
-    gerencias: nivel("gerencias").map(u => ({ ...u, disputa: u.id === regra.gerencia })).sort((a, b) => b.disputa - a.disputa),
+    gerencias: nivel("gerencias").map(u => ({ ...u, disputa: true })),
     supervisoes: supervisoes.map(u => ({ ...u, disputa: true, posicao: posicoes.get(u.id) ?? null, premiado: (posicoes.get(u.id) ?? Infinity) <= regra.posicoes_premiadas })),
     rotas: nivel("rotas").map(u => ({ ...u, disputa: false })),
   };

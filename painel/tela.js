@@ -6,7 +6,7 @@ const POR_PAGINA = 12;                       // linhas que cabem na janela maxim
 const ABAS = ["gerencia", "supervisao", "rota", "segmentada", "ranking", "regras", "parque", "invasao"];
 const NIVEIS = ["gerencia", "supervisao", "rota", "segmentada"];       // abas que têm visão mensal
 const NIVEIS_SEG = {
-  gc: { botao: "GC", rotulo: "GC", chave: "gerencias", nome: "gerências" },
+  gc: { botao: "GC", rotulo: "GC", chave: "gerencias", nome: "gerência" },
   sv: { botao: "SV", rotulo: "Supervisão", chave: "supervisoes", nome: "supervisões" },
   rota: { botao: "Rota", rotulo: "Rota", chave: "rotas", nome: "rotas" },
 };
@@ -125,7 +125,7 @@ function blocosSegmentada() {
   const gatilho = ["Gatilho", "volume", [["Vol. Refri", u => { const v = E.mes ? doMes(u).volume : u.volume; return seloGatilho(v.pct, v.ok); }]]];
   if (E.previa) return [gatilho, ...pilares];
   if (E.mes) return [gatilho, ...pilares, ["Total", "pontos", [["Mês", semTotal(u => pontos(doMes(u).pontos))], ["Trimestre", semTotal(u => pontos(u.pontos))]]]];
-  const situacao = u => (!u.disputa ? selo("Acompanhamento", "") : u.bateu == null ? selo("Em andamento", "") : seloSituacao(u.bateu));
+  const situacao = u => (u.bateu == null ? selo("Em andamento", "") : seloSituacao(u.bateu));
   return [gatilho, ...pilares, ["Total", "pontos", [["Pts", semTotal(u => pontos(u.pontos))]]],
     ...(E.nivelSeg === "sv" ? [["Posição", "status", [[null, semTotal(u => (u.posicao ? `${u.posicao}º` : "–"))]]]] : []),
     ...(E.nivelSeg === "rota" ? [] : [["Status", "status", [[null, semTotal(situacao)]]]])];
@@ -140,7 +140,7 @@ function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
     el("thead", {},
       el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
       el("tr", { class: "colunas" }, el("th", { scope: "col" }, rotulo), ...colunas.filter(([, t]) => t != null).map(([bloco, t]) => el("th", { class: bloco, scope: "col" }, t)))),
-    el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), linha(soma, soma.id, "total")));
+    el("tbody", {}, ...unidades.map(u => linha(u, codigo(u))), ...(soma ? [linha(soma, soma.id, "total")] : [])));
 }
 
 /** Páginas mostradas: todas, ou só as pontas e as vizinhas da atual quando são muitas. 0 vira reticências. */
@@ -174,7 +174,9 @@ const naRota = u => (!E.gerencia || u.gerencia === E.gerencia) && (!E.supervisao
 
 const TELAS = {
   rota() {
-    const rotas = visao().apurado.rotas;
+    // As segmentadas têm aba própria; aqui ficam só as da Mista
+    const segmentadas = new Set(E.segmentada ? E.dados.rotas.filter(r => r.segmentada).map(r => r.id) : []);
+    const rotas = visao().apurado.rotas.filter(r => !segmentadas.has(r.id));
     if (!rotas.length) {
       $("paginas").hidden = true;
       return el("p", {}, "Os dados por rota ainda não foram publicados.");
@@ -208,7 +210,7 @@ const TELAS = {
       return el("p", { class: "vazio" }, `Nenhum resultado em ${nivel.nome} com os filtros escolhidos.`);
     }
     const linha = u => ({ ...u, bateu: E.mes || !u.disputa ? null : u.bateu });       // só é pintado no trimestre quem disputa
-    return tabela(nivel.rotulo, paginar(lista.map(linha), nivel.nome), totalizarSegmentada("Total", lista, E.dados.meses, E.regras), u => (E.nivelSeg === "sv" ? `SV.${u.id}` : u.id), blocosSegmentada());
+    return tabela(nivel.rotulo, paginar(lista.map(linha), nivel.nome), E.nivelSeg === "gc" ? null : totalizarSegmentada("Total", lista, E.dados.meses, E.regras), u => (E.nivelSeg === "sv" ? `SV.${u.id}` : u.id), blocosSegmentada());
   },
   invasao() {
     if (!E.mesInvasao) {
@@ -300,7 +302,7 @@ const TELAS = {
         ...(E.segmentada ? [el("h2", {}, "Segmentada"),
           linhas([["Pilares", `volume de ${Object.values(r.segmentada.pilares).join(", ")}, cada um com a régua acima`], ["Pontos", "apurados mês a mês; os três meses se somam"],
             ["Volume Refri no trimestre", `mínimo de ${r.segmentada.volume_pct}%`], ["Pontuação no trimestre", `mínimo de ${r.segmentada.pontos_min} de ${numero(maximoSegmentada(r))}`],
-            ["Gerências", `${r.segmentada.gerencia} pelo volume inteiro; as demais, só com as supervisões segmentadas`],
+            ["GC", `só a ${r.segmentada.gerencia}`], ["Supervisão", "soma todas as rotas dela"],
             ["Premiação", `${r.segmentada.posicoes_premiadas} primeiras supervisões; a GC ${r.segmentada.gerencia}, se bater`]])] : []),
         el("h2", {}, "Parque"),
         linhas([["Meta", "total de instalação líquida do incentivo, de janeiro a setembro"], ["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
@@ -326,7 +328,7 @@ function desenhar() {
   $("campo-gerencia").hidden = !porRota && E.aba !== "supervisao" && naSeg !== "sv";
   $("campo-supervisao").hidden = !porRota;
   $("campo-busca").hidden = !porRota;
-  const escolhido = naSeg === "gc" ? "Gerências com supervisão segmentada" : $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
+  const escolhido = naSeg === "gc" ? `GC ${E.regras.segmentada.gerencia}` : $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
     : (porRota && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || `Supervisões ${naSeg ? "segmentadas" : "mistas"}, todas`;
   $("campo-visao").hidden = !porRota && !NIVEIS.includes(E.aba);
   $("campo-nivel").hidden = !naSeg;
@@ -374,7 +376,10 @@ function montarFiltros() {
     $(id).replaceChildren(el("option", { value: "" }, "Todas"),
       ...lista.map(v => el("option", { value: v, selected: v === E[id] }, rotulo(v))));
   };
-  const svs = E.aba === "segmentada" ? E.segmentada.supervisoes : E.dados.supervisoes_mistas;
+  // Na rota, as supervisões saem da própria lista: há rota mista em supervisão segmentada, e o contrário
+  const dasRotas = rotas => [...new Map(rotas.map(r => [r.supervisao, { id: r.supervisao, gerencia: r.gerencia }])).values()].sort((a, b) => a.id.localeCompare(b.id));
+  const svs = E.aba !== "segmentada" ? (E.aba === "supervisao" || !E.dados.rotas.length ? E.dados.supervisoes_mistas : dasRotas(E.dados.rotas))
+    : E.nivelSeg === "rota" ? dasRotas(E.segmentada.rotas) : E.segmentada.supervisoes;
   opcoes("gerencia", [...new Set(svs.map(s => s.gerencia))].sort());
   opcoes("supervisao", svs.filter(s => !E.gerencia || s.gerencia === E.gerencia).map(s => s.id), v => `SV.${v}`);
 }

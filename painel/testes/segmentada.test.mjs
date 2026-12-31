@@ -8,7 +8,7 @@ const REGRAS = JSON.parse(readFileSync(new URL("../regras.json", import.meta.url
 const TRI = ["202701", "202702", "202703"];
 const bloco = (id, [f, s, k], refri = 95) => ({ id, volume_refri: { meta: 1000, realizado: refri * 10 },
   pilares: { fanta: { meta: 100, realizado: f }, sprite: { meta: 100, realizado: s }, kuat: { meta: 100, realizado: k } } });
-const mes = (m, svs, gc = bloco("AT", [100, 100, 100])) => ({ mes: m, segmentada: { gerencias: [bloco("AP", [100, 100, 100]), gc], supervisoes: svs, rotas: svs.map(u => ({ ...u, id: `${u.id}-1`, gerencia: "AT", supervisao: u.id })) } });
+const mes = (m, svs, gc = bloco("AT", [100, 100, 100])) => ({ mes: m, segmentada: { gerencias: [gc], supervisoes: svs, rotas: svs.map(u => ({ ...u, id: `${u.id}-1`, gerencia: "AT", supervisao: u.id })) } });
 const tri = (...fs) => TRI.slice(0, fs.length).map((m, i) => mes(m, fs[i]));
 const sv = (meses, id = "AT.1") => apurarSegmentada(meses, TRI, REGRAS).supervisoes.find(u => u.id === id);
 
@@ -53,7 +53,7 @@ test("posição só para quem bateu; os dois primeiros são premiados; empate va
 
 test("a GC pontua sobre o volume dela, não pela soma das supervisões", () => {
   const r = apurarSegmentada(tri([bloco("AT.1", [0, 0, 0])], [bloco("AT.1", [0, 0, 0])], [bloco("AT.1", [0, 0, 0])]), TRI, REGRAS);
-  assert.deepEqual(r.gerencias.map(u => [u.id, u.pontos, u.bateu, u.disputa]), [["AT", 900, true, true], ["AP", 900, true, false]]);
+  assert.deepEqual(r.gerencias.map(u => [u.id, u.pontos, u.bateu, u.disputa]), [["AT", 900, true, true]]);
 });
 
 test("rota traz a equipe, e o total soma metas e realizados sem disputar", () => {

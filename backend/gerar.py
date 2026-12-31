@@ -152,7 +152,8 @@ def main() -> None:
     if invalidas := {g for gs in gm_sm.values() for g in gs} - set(R.GERENCIAS):
         sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
 
-    calc = Calculo(dados, foto, parque, pdvs)
+    da_segmentada = Simulado.rotas_segmentadas if a.simulado else R.ROTAS_SEGMENTADAS
+    calc = Calculo(dados, foto, parque, pdvs, da_segmentada)
     # Um contrato pode ser lançado depois da virada do mês: refaz os meses anteriores do trimestre do incentivo,
     # com a foto (base, Venda Zero e perdidos) guardada na época. Assim a soma dos meses fecha com o trimestre.
     fotos = {m: foto if a.simulado else ler(dados_dir / "fotos" / f"{m}.json")
@@ -166,7 +167,7 @@ def main() -> None:
 
     tri = niveis(calc, trimestre)
     for m, f in {**fotos, mes: foto}.items():
-        c = Calculo(dados, f, parque, pdvs)
+        c = Calculo(dados, f, parque, pdvs, da_segmentada)
         seg = c.segmentada([m], rotas)
         if seg:
             seg["rotas"] = [r for r in seg["rotas"] if so_codigo(r["id"])]
@@ -182,8 +183,10 @@ def main() -> None:
         "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto, lista_ok, "marca_meta" in dados)})
     if fora := sum(not so_codigo(r) for r in calc.rota_sv):
         print(f"Atenção: {fora} rotas ficaram fora da API porque o código não parece um código de rota.")
-    print(f"Supervisões segmentadas: {', '.join(calc.segmentadas)}. Fora da Mista e da Segmentada: "
-          f"{', '.join(sorted(set(calc.rota_sv.values()) - set(calc.mistas) - set(calc.segmentadas))) or 'nenhuma'}.")
+    if faltam := (set(R.SUPERVISOES_SEGMENTADAS) - set(calc.segmentadas)) | (calc.rotas_segmentadas - set(calc.rota_sv)):
+        print(f"Atenção: da lista da Segmentada, não estão no cadastro: {', '.join(sorted(faltam))}.")
+    if outras := set(calc.segmentadas_base) - set(calc.segmentadas):
+        print(f"Atenção: supervisões com mais clientes da Segmentada, fora da lista: {', '.join(sorted(outras))}.")
     print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")
 
 

@@ -138,32 +138,36 @@ class Segmentada(unittest.TestCase):
         self.d = coletar(Simulado(), MESES)
         self.d |= coletar_marcas(Simulado(), self.d, MESES)
 
-    def test_supervisao_segmentada_de_gerencia_mista_entra(self):
-        c = Calculo(self.d)
-        self.assertEqual(c.segmentadas, ["AP.3", "AT.1", "AT.2", "G1.3", "G2.3"])
+    def calcular(self):
+        return Calculo(self.d, rotas_segmentadas=Simulado.rotas_segmentadas)
+
+    def test_supervisoes_da_lista_saem_da_mista(self):
+        c = self.calcular()
+        self.assertEqual(c.segmentadas, R.SUPERVISOES_SEGMENTADAS)
+        self.assertIn("AN.1", c.mistas_base)                # na base de clientes ela é mista; a lista prevalece
         self.assertFalse(set(c.segmentadas) & set(c.mistas))
         s = c.segmentada(["202701"])
-        self.assertEqual([g["id"] for g in s["gerencias"]], ["AP", "AT", "G1", "G2"])
-        self.assertEqual({r["supervisao"] for r in s["rotas"]}, set(c.segmentadas))
-        ap = next(g for g in s["gerencias"] if g["id"] == "AP")
-        self.assertEqual(ap["pilares"], next(x for x in s["supervisoes"] if x["id"] == "AP.3")["pilares"])
+        self.assertEqual([g["id"] for g in s["gerencias"]], ["AT"])
+        self.assertEqual([x["id"] for x in s["supervisoes"]], R.SUPERVISOES_SEGMENTADAS)
 
-    def test_rotas_fecham_com_supervisao_e_gerencia(self):
-        s = Calculo(self.d).segmentada(["202702"])
-        for p in R.MARCAS_SEGMENTADA:
-            for campo in ("meta", "realizado"):
-                totais = [round(sum(u["pilares"][p][campo] for u in s[n]), 1) for n in ("rotas", "supervisoes", "gerencias")]
-                self.assertEqual(len(set(totais)), 1, totais)
-        self.assertEqual(Calculo(self.d).segmentada(["202702"], rotas=False)["rotas"], [])
+    def test_rota_segmentada_de_supervisao_mista(self):
+        c = self.calcular()
+        s = c.segmentada(["202701"])
+        self.assertEqual({r["id"] for r in s["rotas"]}, set(Simulado.rotas_segmentadas))
+        self.assertIn("GU.1", c.mistas)
+        # Continuam em "rotas", marcadas: o combate à invasão vale para todas
+        rotas = {r["id"]: r["segmentada"] for r in c.niveis(["202701"], {})["rotas"]}
+        self.assertEqual((rotas["GU.1-1"], rotas["GU.1-2"], rotas["AN.1-1"], rotas["AN.1-3"]), (True, False, True, False))
+        self.assertEqual(c.segmentada(["202702"], rotas=False)["rotas"], [])
 
-    def test_gc_da_segmentada_conta_o_volume_inteiro(self):
-        for l in self.d["estrutura"]:
-            if l["sv"] == "AT.2":
-                l["segmentacao"] = "Outra"
-        s = Calculo(self.d).segmentada(["202701"])
-        at = next(g for g in s["gerencias"] if g["id"] == "AT")
-        self.assertEqual(at["pilares"]["fanta"]["meta"], 6 * 1500)
-        self.assertNotIn("AT.2", [x["id"] for x in s["supervisoes"]])
+    def test_supervisao_e_gc_somam_todas_as_rotas(self):
+        s = self.calcular().segmentada(["202702"])
+        meta = lambda nivel, i: next(u for u in s[nivel] if u["id"] == i)["pilares"]["fanta"]["meta"]
+        self.assertEqual(meta("supervisoes", "AN.1"), 3 * 1500)            # as três, com a que é da Mista
+        self.assertEqual(meta("gerencias", "AT"), meta("supervisoes", "AT.1") + meta("supervisoes", "AT.2"))
+
+    def test_lista_da_segmentada(self):
+        self.assertEqual((len(R.SUPERVISOES_SEGMENTADAS), len(set(R.ROTAS_SEGMENTADAS))), (6, 19))
 
     def test_leitura_que_nao_fecha_deixa_so_a_segmentada_sem_dado(self):
         fonte = Simulado()

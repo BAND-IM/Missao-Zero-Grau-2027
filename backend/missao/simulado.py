@@ -14,7 +14,9 @@ def _n(*chaves) -> int:
 class Simulado:
     svs = [f"{g}.{i}" for g in R.GERENCIAS for i in (1, 2)]
     # Supervisões segmentadas em gerências mistas: só no volume, para não mexer no comodato
-    segmentadas = ["AP.3", "G1.3", "G2.3"]
+    segmentadas = ["G1.3", "G2.3"]
+    rotas_segmentadas = [f"{s}-{r}" for s in ("AP.1", "AT.1", "AT.2", "G1.3", "G2.3") for r in (1, 2, 3)] + [
+        "AN.1-1", "AN.1-2", "GU.1-1", "PA.1-1", "RV.1-1"]
     pdvs = {"gc": dict.fromkeys(R.GERENCIAS, 200), "sv": {f"{g}.{i}": 100 for g in R.GERENCIAS for i in (1, 2)},
             "rota": {f"{g}.{i}-{r}": n for g in R.GERENCIAS for i in (1, 2) for r, n in ((1, 34), (2, 33), (3, 33))}}
 

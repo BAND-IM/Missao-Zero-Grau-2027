@@ -29,7 +29,7 @@
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua nem tem meta de Lista Foco; o realizado aparece." },
     { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },
     { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." },
-    { "id": "segmentada", "titulo": "Segmentada", "texto": "O desempate não está na apresentação: por enquanto, o maior % de Volume Refri. Rota segmentada de supervisão mista continua na Mista." },
+    { "id": "segmentada", "titulo": "Segmentada", "texto": "O desempate não está na apresentação: por enquanto, o maior % de Volume Refri. As supervisões e rotas são as do Q4 de 2026; a supervisão soma todas as rotas dela." },
     { "id": "invasao", "titulo": "Combate à invasão", "texto": "Os percentuais são sobre geladeiras. Por enquanto só contam as KO: falta a base de geladeiras Monster por rota." }
   ]
 }
