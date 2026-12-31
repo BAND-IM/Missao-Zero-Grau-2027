@@ -1,0 +1,39 @@
+# Gera a planilha do parque por contrato, com código de cliente, e a deixa em Artifacts por 1 dia.
+#
+# O repositório é público: qualquer conta do GitHub baixa o arquivo. Por isso ele só sai cifrado, com a senha do secret
+# SENHA_PARQUE. Não grave a planilha no repositório e não adicione os gatilhos push, schedule ou pull_request aqui.
+name: Exportar parque com código de cliente
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements.txt openpyxl==3.1.5 msoffcrypto-tool==6.1.2
+      - name: Ler o Datasphere e cifrar
+        working-directory: backend
+        env:
+          PYTHONUTF8: "1"
+          DATASPHERE_TENANT_URL: ${{ secrets.DATASPHERE_TENANT_URL }}
+          DATASPHERE_TOKEN_URL: ${{ secrets.DATASPHERE_TOKEN_URL }}
+          DATASPHERE_CLIENT_ID: ${{ secrets.DATASPHERE_CLIENT_ID }}
+          DATASPHERE_CLIENT_SECRET: ${{ secrets.DATASPHERE_CLIENT_SECRET }}
+          DATASPHERE_SPACE: ${{ secrets.DATASPHERE_SPACE }}
+          SENHA_PARQUE: ${{ secrets.SENHA_PARQUE }}
+        run: python exportar_parque.py "$RUNNER_TEMP/parque_2026.xlsx"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parque_2026
+          path: ${{ runner.temp }}/parque_2026.xlsx
+          retention-days: 1
+          if-no-files-found: error
