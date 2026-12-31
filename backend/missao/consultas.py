@@ -120,6 +120,22 @@ class Datasphere:
         colunas = sorted(set(re.findall(r'<Property\b[^>]*?\bName="([^"]+)"', xml)))
         return escolher_marca(colunas)
 
+    def diagnostico_marca(self, mes: str) -> None:
+        """Quando a marca não fecha: mostra no log os nomes das colunas e os totais da empresa, para achar a coluna certa."""
+        cfg = carregar_config()
+        for objeto in (R.VOLUME, R.META_COMODATO):
+            modo = "analytical" if objeto == R.VOLUME else "relational"
+            xml = get_xml(f"{cfg.url_consumo}/{modo}/{cfg.space}/{objeto}/$metadata").decode("utf-8", "replace")
+            nomes = sorted(set(re.findall(r'<Property\b[^>]*?\bName="([^"]+)"', xml)))
+            print(f"  Colunas de {objeto}: {', '.join(c for c in nomes if re.search('MARCA|META|AGRUP|PRODU', c.upper()))}")
+        por_marca: dict = defaultdict(float)
+        for l in self.volume_marca_meta([mes]):
+            por_marca[l["marca"]] += l["valor"]
+        print(f"  Meta de {mes} por {self.coluna_marca()}: {dict(por_marca)}")
+        col, meta, ref = "AGRUPADOR_PRODU_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP", "ANOMES_REF_Chave_Meta_SAP"
+        print(f"  Meta de {mes} por agrupador: "
+              f"{ {l[col]: l[meta] for l in self._linhas('analytical', R.VOLUME, [ref, col, meta], igual(ref, mes))} }")
+
     def volume_marca_meta(self, meses: list[str]) -> list[dict]:
         mes, rota, meta = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP"
         marca = self.coluna_marca()
@@ -170,6 +186,11 @@ def coletar_marcas(fonte, dados: dict, meses: list[str]) -> dict:
             raise ValueError(f"marcas sem meta: {', '.join(faltam)}. Marcas com meta: {', '.join(sorted(lidas))}")
     except (ErroOData, ValueError, KeyError) as erro:
         print(f"Atenção: a Segmentada ficou sem dados. {erro}")
+        if isinstance(fonte, Datasphere):
+            try:
+                fonte.diagnostico_marca(meses[-1])
+            except (ErroOData, ValueError, KeyError) as outro:
+                print(f"  O diagnóstico da marca parou: {type(outro).__name__}")
         return {}
     pilar = {_simples(n): p for p, n in R.MARCAS_SEGMENTADA.items()}
     return {nome: [{**l, "marca": pilar[l["marca"]]} for l in linhas if l["marca"] in pilar] for nome, linhas in marcas.items()}
