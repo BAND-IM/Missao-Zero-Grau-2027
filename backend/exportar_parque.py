@@ -1,28 +1,25 @@
 """
-Planilha do parque por contrato, com código de cliente, protegida por senha. Usada só pelo fluxo "Exportar parque com
-código de cliente".
+Planilha do parque com código de cliente. Usada só pelo fluxo "Exportar parque com código de cliente", que a cifra
+antes de guardar: o repositório é público. Nada de cliente vai para o log.
 
-O repositório é público e qualquer conta do GitHub baixa um arquivo gerado por ele. Por isso a planilha só sai cifrada
-(a senha do próprio Excel, AES-256) e a senha vem do secret SENHA_PARQUE. Nada de cliente vai para o log.
+Leva só códigos: gerência, supervisão, rota e cliente. Sem nome, sem contrato.
 """
 from __future__ import annotations
 
-import io
-import os
 import sys
+from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-import msoffcrypto
-from msoffcrypto.format.ooxml import OOXMLFile
 from openpyxl import Workbook
 
+from gerar import BRASILIA, so_codigo
 from missao import regras as R
+from missao.consultas import Datasphere, codigo_gc, codigo_rota, codigo_sv
+from odata import ErroAutenticacao, ErroConfiguracao, ErroOData
 
-SENHA_MINIMA = 14
-COLUNAS = {R.GC: "Gerência", R.SV: "Supervisão", R.ROTA: "Rota", R.CLIENTE: "Cliente", R.CONTRATO: "Contrato",
-           R.AGRUPADOR: "Equipamento", R.CLASSE: "Classe", R.STATUS: "Status do contrato", R.SEGMENTACAO: "Segmentação",
-           R.DIA_VISITA: "Dia de visita", R.MES_INICIO: "Mês de início", R.QTD: "Quantidade"}
+COLUNAS = ["Gerência", "Supervisão", "Rota", "Cliente", "Equipamento", "Classe", "Status do contrato", "Segmentação",
+           "Tem dia de visita", "Conta no parque", "Quantidade"]
 
 
 def conta_no_parque(linha: dict) -> bool:
@@ -32,47 +29,44 @@ def conta_no_parque(linha: dict) -> bool:
             and not any(linha[c] in v for c, v in regra["excluir"].items()))
 
 
-def montar(linhas: list[dict], senha: str, capturado_em: str) -> tuple[bytes, float]:
-    """Devolve a planilha cifrada e o total de geladeiras do parque."""
-    if len(senha) < SENHA_MINIMA:
-        raise ValueError(f"O secret SENHA_PARQUE não existe ou tem menos de {SENHA_MINIMA} caracteres.")
+def resumir(linhas: list[dict]) -> list[list]:
+    """Uma linha por cliente e tipo de equipamento, com a quantidade."""
+    soma: dict = defaultdict(float)
+    for l in linhas:
+        rota = codigo_rota(l[R.ROTA])
+        soma[(codigo_gc(l[R.GC]), codigo_sv(l[R.SV]), rota if so_codigo(rota) else "outra", str(l[R.CLIENTE] or ""),
+              *(str(l[c] or "") for c in (R.AGRUPADOR, R.CLASSE, R.STATUS, R.SEGMENTACAO)),
+              "Não" if l[R.DIA_VISITA] in (None, "", "--") else "Sim",
+              "Sim" if conta_no_parque(l) else "Não")] += float(l[R.QTD] or 0)
+    return [[*chave, v] for chave, v in sorted(soma.items()) if v]
+
+
+def gravar_planilha(tabela: list[list], destino: Path) -> None:
     livro = Workbook(write_only=True)
     aba = livro.create_sheet("Parque")
     aba.freeze_panes = "A2"
-    aba.append([*COLUNAS.values(), "Conta no parque", "Lido em"])
-    total = 0.0
-    for l in linhas:
-        conta = conta_no_parque(l)
-        total += float(l[R.QTD] or 0) if conta else 0
-        aba.append([*(l[c] if c == R.QTD else str(l[c] or "") for c in COLUNAS), "Sim" if conta else "Não", capturado_em])
-    aberta, cifrada = io.BytesIO(), io.BytesIO()
-    livro.save(aberta)
-    aberta.seek(0)
-    OOXMLFile(aberta).encrypt(senha, cifrada)
-    cifrada.seek(0)
-    if not msoffcrypto.OfficeFile(cifrada).is_encrypted():
-        raise ValueError("A planilha não saiu cifrada.")
-    return cifrada.getvalue(), total
+    aba.auto_filter.ref = f"A1:K{len(tabela) + 1}"
+    for i, largura in enumerate((11, 12, 9, 14, 18, 18, 30, 20, 17, 16, 12)):
+        aba.column_dimensions["ABCDEFGHIJK"[i]].width = largura
+    aba.append(COLUNAS)
+    for linha in tabela:
+        aba.append(linha)
+    livro.save(destino)
 
 
 def main() -> None:
-    from gerar import BRASILIA
-    from missao.consultas import Datasphere
-    from odata import ErroAutenticacao, ErroConfiguracao, ErroOData
-    senha = os.getenv("SENHA_PARQUE") or ""
-    if len(senha) < SENHA_MINIMA:
-        sys.exit(f"Cadastre o secret SENHA_PARQUE com pelo menos {SENHA_MINIMA} caracteres. Nada foi lido.")
     agora = datetime.now(BRASILIA)
+    if agora.strftime("%Y%m") > R.PARQUE_MES:
+        sys.exit("O parque de 31/12/2026 não pode mais ser lido: o Datasphere já mostra outra data.")
     try:
-        linhas = Datasphere().parque_detalhe()
+        tabela = resumir(Datasphere().parque_detalhe())
     except (ErroAutenticacao, ErroConfiguracao, ErroOData) as erro:
         sys.exit(f"A leitura do Datasphere falhou: {type(erro).__name__}. Nada foi gerado.")
-    if not linhas:
+    if not tabela:
         sys.exit("O Datasphere não devolveu contratos. Nada foi gerado.")
-    dados, total = montar(linhas, senha, agora.strftime("%d/%m/%Y %H:%M"))
-    destino = Path(sys.argv[1])
-    destino.write_bytes(dados)
-    print(f"Planilha cifrada: {len(linhas)} contratos, {total:.0f} geladeiras no parque.")
+    gravar_planilha(tabela, Path(sys.argv[1]))
+    print(f"Lido em {agora:%d/%m/%Y %H:%M}: {len(tabela)} linhas, "
+          f"{sum(l[-1] for l in tabela if l[-2] == 'Sim'):.0f} geladeiras no parque.")
 
 
 if __name__ == "__main__":

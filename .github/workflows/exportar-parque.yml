@@ -1,14 +1,15 @@
-# Gera a planilha do parque por contrato, com código de cliente, e a deixa em Artifacts por 1 dia.
+# Gera a planilha do parque com código de cliente e a guarda, cifrada, num rascunho de release.
 #
-# O repositório é público: qualquer conta do GitHub baixa o arquivo. Por isso ele só sai cifrado, com a senha do secret
-# SENHA_PARQUE. Não grave a planilha no repositório e não adicione os gatilhos push, schedule ou pull_request aqui.
+# O rascunho só aparece para quem tem acesso de escrita ao repositório, e o arquivo só abre com a chave privada do par de
+# config/parque_cert.pem, que nunca entra aqui. Apague o rascunho depois de baixar. Não grave a planilha no repositório e
+# não adicione os gatilhos push, schedule ou pull_request.
 name: Exportar parque com código de cliente
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   exportar:
@@ -19,8 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r backend/requirements.txt openpyxl==3.1.5 msoffcrypto-tool==6.1.2
-      - name: Ler o Datasphere e cifrar
+      - run: pip install -r backend/requirements.txt openpyxl==3.1.5
+      - name: Ler o Datasphere
         working-directory: backend
         env:
           PYTHONUTF8: "1"
@@ -29,11 +30,12 @@ jobs:
           DATASPHERE_CLIENT_ID: ${{ secrets.DATASPHERE_CLIENT_ID }}
           DATASPHERE_CLIENT_SECRET: ${{ secrets.DATASPHERE_CLIENT_SECRET }}
           DATASPHERE_SPACE: ${{ secrets.DATASPHERE_SPACE }}
-          SENHA_PARQUE: ${{ secrets.SENHA_PARQUE }}
         run: python exportar_parque.py "$RUNNER_TEMP/parque_2026.xlsx"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: parque_2026
-          path: ${{ runner.temp }}/parque_2026.xlsx
-          retention-days: 1
-          if-no-files-found: error
+      - name: Cifrar e guardar no rascunho
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          openssl cms -encrypt -aes-256-cbc -binary -outform DER -in parque_2026.xlsx -out parque_2026.cms "$GITHUB_WORKSPACE/config/parque_cert.pem"
+          rm parque_2026.xlsx
+          gh release create "parque-$GITHUB_RUN_ID" parque_2026.cms --repo "$GITHUB_REPOSITORY" --draft --title "Parque cifrado" --notes "Apagar depois de baixar."
