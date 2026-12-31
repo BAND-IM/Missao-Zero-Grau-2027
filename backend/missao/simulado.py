@@ -13,6 +13,8 @@ def _n(*chaves) -> int:
 
 class Simulado:
     svs = [f"{g}.{i}" for g in R.GERENCIAS for i in (1, 2)]
+    # Supervisões segmentadas em gerências mistas: só no volume, para não mexer no comodato
+    segmentadas = ["AP.3", "G1.3", "G2.3"]
     pdvs = {"gc": dict.fromkeys(R.GERENCIAS, 200), "sv": {f"{g}.{i}": 100 for g in R.GERENCIAS for i in (1, 2)},
             "rota": {f"{g}.{i}-{r}": n for g in R.GERENCIAS for i in (1, 2) for r, n in ((1, 34), (2, 33), (3, 33))}}
 
@@ -39,8 +41,8 @@ class Simulado:
 
     def estrutura(self):
         return [{"rota": f"{s}-{r}", "sv": s, "clientes": 100.0,
-                 "segmentacao": "Segmentada Mod" if s.startswith("AT") else R.SEGMENTACAO_MISTA}
-                for s in self.svs for r in (1, 2, 3)]
+                 "segmentacao": "Segmentada Mod" if s.startswith("AT") or s in self.segmentadas else R.SEGMENTACAO_MISTA}
+                for s in self.svs + self.segmentadas for r in (1, 2, 3)]
 
     def volume_meta(self, meses):
         return [{"rota": l["rota"], "mes": m, "valor": 9000.0} for l in self.estrutura() for m in meses]
@@ -48,3 +50,16 @@ class Simulado:
     def volume_real(self, meses):
         return [{"rota": l["rota"], "mes": m, "valor": 7800.0 + _n(l["rota"], m) % 2400}
                 for l in self.estrutura() for m in meses]
+
+    def volume_marca_meta(self, meses):
+        partes = {"FANTA": 1500.0, "SPRITE": 900.0, "KUAT": 500.0, "COCA-COLA": 6100.0}
+        return [{**l, "marca": m, "valor": v} for l in self.volume_meta(meses) for m, v in partes.items()]
+
+    def volume_marca_real(self, meses):
+        saida = []
+        for l in self.volume_real(meses):
+            partes = {m: float(round(v * (0.86 + _n(m, l["rota"], l["mes"]) % 37 / 100)))
+                      for m, v in (("FANTA", 1500), ("SPRITE", 900), ("KUAT", 500))}
+            partes["COCA-COLA"] = l["valor"] - sum(partes.values())
+            saida += [{**l, "marca": m, "valor": v} for m, v in partes.items()]
+        return saida

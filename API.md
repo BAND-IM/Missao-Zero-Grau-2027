@@ -66,6 +66,19 @@ Regras de leitura:
 - Base instalada, Venda Zero e perdidos são a situação na data da atualização, não uma soma dos meses.
 - Durante o trimestre, a meta é a do trimestre inteiro e o realizado vai até a data da atualização.
 
+## Segmentada
+
+Só nos arquivos de mês, em `segmentada`, com três listas: `gerencias`, `supervisoes` (com `gerencia`) e `rotas` (com `gerencia` e `supervisao`). Cada item traz:
+
+```json
+{ "id": "AP.1", "volume_refri": { "meta": 61000, "realizado": 60200 },
+  "pilares": { "fanta": { "meta": 9000, "realizado": 9450 }, "sprite": { "meta": 5000, "realizado": 5100 }, "kuat": { "meta": 3000, "realizado": 2800 } } }
+```
+
+- É segmentada a supervisão em que a maioria dos clientes é Segmentada, também nas gerências mistas. A rota segmentada de uma supervisão mista continua na Mista.
+- A gerência `AT` conta o volume inteiro dela. As outras trazem só as supervisões segmentadas e servem para acompanhamento.
+- Meta e realizado vêm da dimensão Marca, dentro do agrupador Refrigerantes. A soma de todas as marcas precisa fechar com o total de refrigerantes, com folga de 0,5%; se não fechar, `segmentada` não é publicada e `pendencias` avisa.
+
 ## Combate à invasão
 
 `invasao/index.json` lista os meses com pesquisa: `{"meses": ["202701"]}`. Cada `invasao/{AAAAMM}.json` tem `ate` (data da última pesquisa), `encerrado` e `rotas`, no formato `{"A11": [50, 47]}`: geladeiras pesquisadas e, dessas, as sem invasão. Rota ausente tem zero pesquisadas. As ativas vêm de `cpi.base_instalada` da rota em `meses/{AAAAMM}.json`.
@@ -79,6 +92,7 @@ Da apresentação do incentivo, por trimestre:
 - **Combate à invasão:** +20 pontos para SV, GC e GM/SM que, no trimestre, pesquisam pelo menos 70% das geladeiras ativas da equipe e têm pelo menos 90% das pesquisadas sem invasão. Máximo de 210 pontos.
 - **Gatilhos:** volume de refrigerantes de pelo menos 90%, CPI de pelo menos 85% e no mínimo 120 pontos no trimestre.
 - **Desempate:** maior CPI, depois maior percentual de volume.
+- **Segmentada:** cada marca (Fanta, Sprite e Kuat) pontua todo mês pela mesma régua da instalação, e os três meses **se somam**, até 1.260 pontos. Gatilhos: Volume Refri de pelo menos 90% no trimestre e no mínimo 600 pontos.
 
 ## Antes de publicar números
 

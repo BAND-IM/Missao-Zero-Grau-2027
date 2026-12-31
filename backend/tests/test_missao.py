@@ -13,7 +13,7 @@ import receber_invasao
 import servidor
 import simular_ano
 from missao import regras as R
-from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
+from missao.consultas import codigo_gc, codigo_sv, coletar, coletar_marcas, escolher_marca, filtro_medida
 from missao.indicadores import (Calculo, cpi_apresentacao, cpi_sac, id_trimestre, meses_do_trimestre, pct,
                                 resumir_foto)
 from missao.lista import carregar, codificar, codigo_cliente, confere, decodificar
@@ -131,6 +131,54 @@ class Niveis(unittest.TestCase):
         b = Calculo(self.d, None).bloco("gc", ["AN"], MESES)
         self.assertIsNone(b["cpi"]["base_instalada"])
         self.assertIsNone(b["cpi"]["cpi_pct"])
+
+
+class Segmentada(unittest.TestCase):
+    def setUp(self):
+        self.d = coletar(Simulado(), MESES)
+        self.d |= coletar_marcas(Simulado(), self.d, MESES)
+
+    def test_supervisao_segmentada_de_gerencia_mista_entra(self):
+        c = Calculo(self.d)
+        self.assertEqual(c.segmentadas, ["AP.3", "AT.1", "AT.2", "G1.3", "G2.3"])
+        self.assertFalse(set(c.segmentadas) & set(c.mistas))
+        s = c.segmentada(["202701"])
+        self.assertEqual([g["id"] for g in s["gerencias"]], ["AP", "AT", "G1", "G2"])
+        self.assertEqual({r["supervisao"] for r in s["rotas"]}, set(c.segmentadas))
+        ap = next(g for g in s["gerencias"] if g["id"] == "AP")
+        self.assertEqual(ap["pilares"], next(x for x in s["supervisoes"] if x["id"] == "AP.3")["pilares"])
+
+    def test_rotas_fecham_com_supervisao_e_gerencia(self):
+        s = Calculo(self.d).segmentada(["202702"])
+        for p in R.MARCAS_SEGMENTADA:
+            for campo in ("meta", "realizado"):
+                totais = [round(sum(u["pilares"][p][campo] for u in s[n]), 1) for n in ("rotas", "supervisoes", "gerencias")]
+                self.assertEqual(len(set(totais)), 1, totais)
+        self.assertEqual(Calculo(self.d).segmentada(["202702"], rotas=False)["rotas"], [])
+
+    def test_gc_da_segmentada_conta_o_volume_inteiro(self):
+        for l in self.d["estrutura"]:
+            if l["sv"] == "AT.2":
+                l["segmentacao"] = "Outra"
+        s = Calculo(self.d).segmentada(["202701"])
+        at = next(g for g in s["gerencias"] if g["id"] == "AT")
+        self.assertEqual(at["pilares"]["fanta"]["meta"], 6 * 1500)
+        self.assertNotIn("AT.2", [x["id"] for x in s["supervisoes"]])
+
+    def test_leitura_que_nao_fecha_deixa_so_a_segmentada_sem_dado(self):
+        fonte = Simulado()
+        with mock.patch.object(fonte, "volume_marca_real", lambda m: []), mock.patch("builtins.print") as aviso:
+            self.assertEqual(coletar_marcas(fonte, self.d, MESES), {})
+        self.assertIn("volume_real", aviso.call_args[0][0])
+        sem = {k: v for k, v in self.d.items() if not k.startswith("marca")}
+        self.assertIsNone(Calculo(sem).segmentada(["202701"]))
+
+    def test_coluna_da_marca(self):
+        self.assertEqual(escolher_marca(["CD_ROTA", "DS_MARCA_Produto", "MARCA_Chave_Meta_SAP"]), "MARCA_Chave_Meta_SAP")
+        self.assertEqual(escolher_marca(["CD_MARCA_Produto", "DS_MARCA_Produto"]), "DS_MARCA_Produto")
+        for colunas in (["CD_ROTA"], ["DS_MARCA_Produto", "DS_MARCA_Clien"], ["A_MARCA_Chave_Meta_SAP", "B_MARCA_Chave_Meta_SAP"]):
+            with self.assertRaises(ValueError):
+                escolher_marca(colunas)
 
 
 class Servidor(unittest.TestCase):

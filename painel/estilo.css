@@ -42,10 +42,10 @@ main { padding: 8px var(--lado) 0; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 /* Parque e Combate à invasão são acompanhamentos à parte: ficam separados das abas do trimestre. */
-#aba-parque, #aba-invasao, #aba-segmentada { border-color: var(--gelo); color: var(--gelo); }
+#aba-parque, #aba-invasao { border-color: var(--gelo); color: var(--gelo); }
 #aba-parque { position: relative; margin-left: 26px; }
 #aba-parque::before { content: ""; position: absolute; left: -17px; top: 5px; bottom: 5px; width: 1px; background: rgba(255, 255, 255, .4); }
-#aba-parque[aria-selected="true"], #aba-invasao[aria-selected="true"], #aba-segmentada[aria-selected="true"] { background: #1c4596; color: #fff; }
+#aba-parque[aria-selected="true"], #aba-invasao[aria-selected="true"] { background: #1c4596; color: #fff; }
 .visao { display: flex; }
 .visao button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-left-width: 0; font-weight: 700; cursor: pointer; }
 .visao button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }

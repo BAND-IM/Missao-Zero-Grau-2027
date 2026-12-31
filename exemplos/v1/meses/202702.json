@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T19:48:54-03:00",
+ "atualizado_em": "2026-12-31T12:24:59-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes": "202702",
@@ -20,9 +20,9 @@
    "cpi_sac_pct": 92.82
   },
   "volume_refri": {
-   "meta": 864000.0,
-   "realizado": 800850.0,
-   "atingimento_pct": 92.69
+   "meta": 945000.0,
+   "realizado": 885093.0,
+   "atingimento_pct": 93.66
   },
   "lista_foco": {
    "status": "ok",
@@ -49,9 +49,9 @@
    "cpi_sac_pct": 92.75
   },
   "volume_refri": {
-   "meta": 810000.0,
-   "realizado": 753378.0,
-   "atingimento_pct": 93.0
+   "meta": 891000.0,
+   "realizado": 837621.0,
+   "atingimento_pct": 94.0
   },
   "lista_foco": {
    "status": "ok",
@@ -112,9 +112,9 @@
     "cpi_sac_pct": 92.44
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 47280.0,
-    "atingimento_pct": 87.55
+    "meta": 81000.0,
+    "realizado": 70965.0,
+    "atingimento_pct": 87.61
    },
    "lista_foco": {
     "status": "ok",
@@ -205,9 +205,9 @@
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60444.0,
-    "atingimento_pct": 111.93
+    "meta": 81000.0,
+    "realizado": 90711.0,
+    "atingimento_pct": 111.98
    },
    "lista_foco": {
     "status": "ok",
@@ -236,9 +236,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60492.0,
-    "atingimento_pct": 112.02
+    "meta": 81000.0,
+    "realizado": 90783.0,
+    "atingimento_pct": 112.07
    },
    "lista_foco": {
     "status": "ok",
@@ -616,9 +616,9 @@
     "cpi_sac_pct": 92.44
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 47280.0,
-    "atingimento_pct": 87.55
+    "meta": 81000.0,
+    "realizado": 70965.0,
+    "atingimento_pct": 87.61
    },
    "lista_foco": {
     "status": "ok",
@@ -650,9 +650,9 @@
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60444.0,
-    "atingimento_pct": 111.93
+    "meta": 81000.0,
+    "realizado": 90711.0,
+    "atingimento_pct": 111.98
    },
    "lista_foco": {
     "status": "ok",
@@ -684,9 +684,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60492.0,
-    "atingimento_pct": 112.02
+    "meta": 81000.0,
+    "realizado": 90783.0,
+    "atingimento_pct": 112.07
    },
    "lista_foco": {
     "status": "ok",
@@ -963,9 +963,9 @@
     "cpi_sac_pct": 93.03
    },
    "volume_refri": {
-    "meta": 108000.0,
-    "realizado": 94464.0,
-    "atingimento_pct": 87.46
+    "meta": 135000.0,
+    "realizado": 118149.0,
+    "atingimento_pct": 87.51
    },
    "lista_foco": {
     "status": "ok",
@@ -999,9 +999,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 162000.0,
-    "realizado": 181476.0,
-    "atingimento_pct": 112.02
+    "meta": 216000.0,
+    "realizado": 242034.0,
+    "atingimento_pct": 112.05
    },
    "lista_foco": {
     "status": "ok",
@@ -4825,5 +4825,552 @@
     "percentual": null
    }
   }
- ]
+ ],
+ "segmentada": {
+  "gerencias": [
+   {
+    "id": "AP",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23685.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4605.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2772.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1630.0
+     }
+    }
+   },
+   {
+    "id": "AT",
+    "volume_refri": {
+     "meta": 54000.0,
+     "realizado": 47472.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 9000.0,
+      "realizado": 9315.0
+     },
+     "sprite": {
+      "meta": 5400.0,
+      "realizado": 5742.0
+     },
+     "kuat": {
+      "meta": 3000.0,
+      "realizado": 3035.0
+     }
+    }
+   },
+   {
+    "id": "G1",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30267.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4680.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2808.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1475.0
+     }
+    }
+   },
+   {
+    "id": "G2",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30291.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4755.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2880.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1670.0
+     }
+    }
+   }
+  ],
+  "supervisoes": [
+   {
+    "id": "AP.3",
+    "gerencia": "AP",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23685.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4605.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2772.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1630.0
+     }
+    }
+   },
+   {
+    "id": "AT.1",
+    "gerencia": "AT",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23721.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4575.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2808.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1405.0
+     }
+    }
+   },
+   {
+    "id": "AT.2",
+    "gerencia": "AT",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23751.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4740.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2934.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1630.0
+     }
+    }
+   },
+   {
+    "id": "G1.3",
+    "gerencia": "G1",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30267.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4680.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2808.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1475.0
+     }
+    }
+   },
+   {
+    "id": "G2.3",
+    "gerencia": "G2",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30291.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4755.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2880.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1670.0
+     }
+    }
+   }
+  ],
+  "rotas": [
+   {
+    "id": "AP.3-1",
+    "gerencia": "AP",
+    "supervisao": "AP.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7883.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1635.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 864.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 520.0
+     }
+    }
+   },
+   {
+    "id": "AP.3-2",
+    "gerencia": "AP",
+    "supervisao": "AP.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7895.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1350.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1035.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 605.0
+     }
+    }
+   },
+   {
+    "id": "AP.3-3",
+    "gerencia": "AP",
+    "supervisao": "AP.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7907.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1620.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 873.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 505.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-1",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7895.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1440.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1098.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 445.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-2",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7907.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1710.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 936.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 530.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-3",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7919.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1425.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 774.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 430.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-1",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7905.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1680.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 918.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 520.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-2",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7917.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1395.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1089.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 605.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-3",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7929.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1665.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 927.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 505.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-1",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10077.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1290.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1098.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 530.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-2",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10089.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1560.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 936.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 430.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-3",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10101.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1830.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 774.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 515.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-1",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10085.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1500.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 900.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 595.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-2",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10097.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1770.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1071.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 495.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-3",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10109.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1485.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 909.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 580.0
+     }
+    }
+   }
+  ]
+ }
 }

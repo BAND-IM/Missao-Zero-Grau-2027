@@ -34,8 +34,8 @@ def cpi_sac(base, venda_zero, perdidos) -> float | None:
     return None if None in (base, venda_zero, perdidos) else pct(base - venda_zero - perdidos, base)
 
 
-def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str]]:
-    """({rota: supervisão}, supervisões em que a segmentação Mista tem mais clientes)."""
+def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str], list[str]]:
+    """({rota: supervisão}, supervisões mistas, supervisões segmentadas), pela segmentação com mais clientes em cada uma."""
     por_rota: dict = defaultdict(lambda: defaultdict(float))
     por_sv: dict = defaultdict(lambda: defaultdict(float))
     for l in linhas:
@@ -43,8 +43,9 @@ def estrutura_rotas(linhas: list[dict]) -> tuple[dict[str, str], list[str]]:
             por_rota[l["rota"]][l["sv"]] += l["clientes"]
             por_sv[l["sv"]][l["segmentacao"]] += l["clientes"]
     rotas = {r: max(s, key=s.get) for r, s in por_rota.items()}
-    return rotas, sorted(s for s, g in por_sv.items() if max(g, key=g.get) == R.SEGMENTACAO_MISTA
-                         and s.split(".")[0] in R.GERENCIAS)
+    maior = {s: str(max(g, key=g.get) or "") for s, g in por_sv.items() if s.split(".")[0] in R.GERENCIAS}
+    return (rotas, sorted(s for s, g in maior.items() if g == R.SEGMENTACAO_MISTA),
+            sorted(s for s, g in maior.items() if g.upper().startswith(R.SEGMENTACAO_SEGMENTADA)))
 
 
 class Calculo:
@@ -53,7 +54,7 @@ class Calculo:
         self.foto = foto                    # {medida: {"gc": {...}, "sv": {...}, "rota": {...}}} ou None
         self.parque = parque                # {"gc": {...}, "sv": {...}, "rota": {...}} ou None
         self.pdvs = pdvs                    # PDVs da Lista Foco: {"gc": {...}, "sv": {...}, "rota": {...}} ou None
-        self.rota_sv, self.mistas = estrutura_rotas(dados["estrutura"])
+        self.rota_sv, self.mistas, self.segmentadas = estrutura_rotas(dados["estrutura"])
 
     def _fluxo(self, nome: str, campo: str, ids: set[str], meses: list[str]) -> float:
         return sum(l["valor"] for l in self.d[nome] if l[campo] in ids and l["mes"] in meses)
@@ -116,6 +117,33 @@ class Calculo:
                      for n in ("instalacoes", "retiradas"))
         return {"status": "ok", "ativacoes": instalacoes, "ativacoes_foco": inst - ret,
                 "maximo_foco": sum(self.pdvs[campo].get(i, 0) for i in ids), "percentual": pct(inst - ret, meta)}
+
+    def segmentada(self, meses: list[str], rotas: bool = True) -> dict | None:
+        """
+        Volume de refrigerantes e das marcas da Segmentada por gerência, supervisão e rota. A GC da Segmentada conta o
+        volume inteiro dela; nas gerências mistas entram só as supervisões segmentadas. None sem a leitura por marca.
+        """
+        if "marca_meta" not in self.d:
+            return None
+        def bloco(campo, ids):
+            def dono(rota):
+                return rota if campo == "rota" else self.rota_sv.get(rota, "")
+            def medir(meta, real, marca=None):
+                m, r = (round(sum(l["valor"] for l in self.d[n] if l["mes"] in meses and dono(l["rota"]) in ids
+                                  and (marca is None or l["marca"] == marca)), 2) for n in (meta, real))
+                return {"meta": m or None, "realizado": r}
+            return {"volume_refri": medir("volume_meta", "volume_real"),
+                    "pilares": {p: medir("marca_meta", "marca_real", p) for p in R.MARCAS_SEGMENTADA}}
+        por_gc = defaultdict(set)
+        for s in self.segmentadas:
+            por_gc[s.split(".")[0]].add(s)
+        por_gc[R.GERENCIA_SEGMENTADA] |= {s for s in self.rota_sv.values() if s.split(".")[0] == R.GERENCIA_SEGMENTADA}
+        return {
+            "gerencias": [{"id": g, **bloco("sv", por_gc[g])} for g in sorted(por_gc)],
+            "supervisoes": [{"id": s, "gerencia": s.split(".")[0], **bloco("sv", {s})} for s in self.segmentadas],
+            "rotas": [{"id": r, "gerencia": s.split(".")[0], "supervisao": s, **bloco("rota", {r})}
+                      for r, s in sorted(self.rota_sv.items(), key=lambda x: (x[1], x[0])) if s in self.segmentadas and rotas],
+        }
 
     def niveis(self, meses: list[str], gm_sm: dict[str, list[str]], rotas: bool = True) -> dict:
         mistas = set(self.mistas)

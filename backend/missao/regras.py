@@ -96,6 +96,10 @@ def meta_do_mes(grupo: str, mes: str) -> int:
 
 
 SEGMENTACAO_MISTA = "Mista"
+SEGMENTACAO_SEGMENTADA = "SEGMENTAD"             # começo do texto, em maiúsculas: "Segmentada Mod" e afins
+# Pilares da Segmentada: nome no JSON -> valor da dimensão MARCA no SAC
+MARCAS_SEGMENTADA = {"fanta": "Fanta", "sprite": "Sprite", "kuat": "Kuat"}
+GERENCIA_SEGMENTADA = "AT"                       # a GC que disputa a Segmentada: conta o volume inteiro dela
 PARQUE_MES = "202612"
 
 # Textos do rodapé da tela de validação. Ao mudar um filtro acima, atualize aqui.
@@ -112,5 +116,6 @@ NOTAS = [
     ("Fora da conta", "Rotas eventuais e clientes sem Dia de Visita, exceto em Perdidos."),
     ("CPI SAC", "(Base − Venda Zero − Perdidos) ÷ Base."),
     ("CPI Apresentação", "(Base + Meta − Venda Zero − Perdidos) ÷ (Base + Meta + Perdidos). Não aparece no SAC."),
+    ("Segmentada", "Volume de Fanta, Sprite e Kuat pela dimensão Marca, nas supervisões em que a maioria dos clientes é Segmentada."),
     ("Volume", "Agrupador Refrigerantes, pela rota da meta. Não inclui os pedidos de hoje."),
 ]
