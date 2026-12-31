@@ -294,7 +294,7 @@ function desenhar() {
   $("painel").replaceChildren(TELAS[E.aba]());
 }
 
-/** Botões Trimestre e meses. O mês sem arquivo fica desabilitado. */
+/** Botões dos meses e, por último, Trimestre. O painel abre no mês mais recente com leitura. O mês sem arquivo fica desabilitado. */
 function montarVisao() {
   const mensal = E.mes && NIVEIS.includes(E.aba), parcial = E.dados.ate_mes !== E.dados.meses.at(-1);
   $("situacao").textContent = E.previa ? `Mês de ${nomeMes(E.dados.ate_mes)}, antes do incentivo`
@@ -308,7 +308,7 @@ function montarVisao() {
   // O combate à invasão só tem visão mensal, com mês próprio: não muda o período escolhido nas outras abas
   const naInvasao = E.aba === "invasao" && Boolean(E.mesInvasao), campo = naInvasao ? "mesInvasao" : "mes", comDado = naInvasao ? E.invasao : E.meses;
   if (naInvasao) $("situacao").textContent = `Mês de ${nomeMes(E.mesInvasao)}, ${E.invasao[E.mesInvasao].encerrado ? "encerrado" : "em andamento"}`;
-  const opcoes = [...(naInvasao || E.previa ? [] : [["", "Trimestre"]]), ...E.dados.meses.map(m => [m, nomeMes(m).split("/")[0]])];
+  const opcoes = [...E.dados.meses.map(m => [m, nomeMes(m).split("/")[0]]), ...(naInvasao || E.previa ? [] : [["", "Trimestre"]])];
   $("campo-visao").replaceChildren(...opcoes.map(([m, rotulo]) => {
     const b = el("button", { type: "button", "aria-pressed": String(m === E[campo]), disabled: Boolean(m) && !comDado[m] }, rotulo);
     b.onclick = () => { E[campo] = m; desenhar(); [...$("campo-visao").children].find(x => x.getAttribute("aria-pressed") === "true").focus(); };
