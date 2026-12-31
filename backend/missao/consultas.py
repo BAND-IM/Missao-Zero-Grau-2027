@@ -121,20 +121,47 @@ class Datasphere:
         return escolher_marca(colunas)
 
     def diagnostico_marca(self, mes: str) -> None:
-        """Quando a marca não fecha: mostra no log os nomes das colunas e os totais da empresa, para achar a coluna certa."""
+        """
+        Quando a marca não fecha: mostra no log a meta e o real por marca SEM o filtro de agrupador, quanto disso vem de
+        cada agrupador, e em que outras tabelas há marca e meta. Só nomes de colunas e totais da empresa.
+        """
+        ref, rota, ag = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "AGRUPADOR_PRODU_Chave_Meta_SAP"
+        marca, meta, vol = self.coluna_marca(), "META_VOLUME_Chave_Meta_SAP", "FX_VOL_PADRAO_FAT"
+        alvo = um_de(marca, self.nomes_da_marca(marca, mes))
+        for titulo, colunas in (("por marca", [ref, marca]), ("por marca e rota, somada", [ref, rota, marca]),
+                                ("por marca e agrupador", [ref, rota, marca, ag])):
+            soma: dict = defaultdict(lambda: [0.0, 0.0])
+            for l in self._linhas("analytical", R.VOLUME, [*colunas, meta, vol], f"{igual(ref, mes)} and {alvo}"):
+                s = soma[" / ".join(str(l[c]) for c in colunas if c not in (ref, rota))]
+                s[0] += float(l[meta] or 0)
+                s[1] += float(l[vol] or 0)
+            print(f"  {mes} {titulo} [meta, volume]: { {k: [round(x, 1) for x in v] for k, v in sorted(soma.items()) if any(v)} }")
+
+    def nomes_da_marca(self, marca: str, mes: str) -> list[str]:
+        """Como Fanta, Sprite e Kuat estão escritos no modelo."""
+        alvos = {_simples(n) for n in R.MARCAS_SEGMENTADA.values()}
+        ref = "ANOMES_REF_Chave_Meta_SAP"
+        nomes = {l[marca] for l in self._linhas("analytical", R.VOLUME, [ref, marca, "FX_VOL_PADRAO_FAT"], igual(ref, mes))}
+        achados = sorted(n for n in nomes if n and _simples(n) in alvos)
+        if not achados:
+            raise ValueError("nenhuma das marcas foi encontrada")
+        return achados
+
+    def tabelas_com_marca(self) -> None:
         cfg = carregar_config()
-        for objeto in (R.VOLUME, R.META_COMODATO):
-            modo = "analytical" if objeto == R.VOLUME else "relational"
-            xml = get_xml(f"{cfg.url_consumo}/{modo}/{cfg.space}/{objeto}/$metadata").decode("utf-8", "replace")
-            nomes = sorted(set(re.findall(r'<Property\b[^>]*?\bName="([^"]+)"', xml)))
-            print(f"  Colunas de {objeto}: {', '.join(c for c in nomes if re.search('MARCA|META|AGRUP|PRODU', c.upper()))}")
-        por_marca: dict = defaultdict(float)
-        for l in self.volume_marca_meta([mes]):
-            por_marca[l["marca"]] += l["valor"]
-        print(f"  Meta de {mes} por {self.coluna_marca()}: {dict(por_marca)}")
-        col, meta, ref = "AGRUPADOR_PRODU_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP", "ANOMES_REF_Chave_Meta_SAP"
-        print(f"  Meta de {mes} por agrupador: "
-              f"{ {l[col]: l[meta] for l in self._linhas('analytical', R.VOLUME, [ref, col, meta], igual(ref, mes))} }")
+        ativos = [a for pg in iterar_paginas(f"{cfg.url_catalogo}/spaces('{cfg.space}')/assets") for a in pg]
+        def colunas(a: dict) -> tuple[str, list[str]]:
+            url = a.get("assetAnalyticalMetadataUrl") or a.get("assetRelationalMetadataUrl")
+            try:
+                xml = get_xml(url).decode("utf-8", "replace") if url else ""
+            except ErroOData:
+                return a["name"], ["(sem acesso)"]
+            return a["name"], sorted(set(re.findall(r'<Property\b[^>]*?\bName="([^"]+)"', xml)))
+        with ThreadPoolExecutor(4) as ex:
+            for nome, cols in ex.map(colunas, ativos):
+                achadas = [c for c in cols if re.search("MARCA|META", c.upper())]
+                if any("MARCA" in c.upper() for c in achadas) or "META" in nome.upper():
+                    print(f"  Tabela {nome}: {', '.join(achadas[:25]) or 'sem coluna de marca ou meta'}")
 
     def volume_marca_meta(self, meses: list[str]) -> list[dict]:
         mes, rota, meta = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP"
@@ -187,10 +214,11 @@ def coletar_marcas(fonte, dados: dict, meses: list[str]) -> dict:
     except (ErroOData, ValueError, KeyError) as erro:
         print(f"Atenção: a Segmentada ficou sem dados. {erro}")
         if isinstance(fonte, Datasphere):
-            try:
-                fonte.diagnostico_marca(meses[-1])
-            except (ErroOData, ValueError, KeyError) as outro:
-                print(f"  O diagnóstico da marca parou: {type(outro).__name__}")
+            for passo in (lambda: fonte.diagnostico_marca(meses[-1]), fonte.tabelas_com_marca):
+                try:
+                    passo()
+                except (ErroOData, ValueError, KeyError, TypeError) as outro:
+                    print(f"  O diagnóstico da marca parou: {type(outro).__name__}")
         return {}
     pilar = {_simples(n): p for p, n in R.MARCAS_SEGMENTADA.items()}
     return {nome: [{**l, "marca": pilar[l["marca"]]} for l in linhas if l["marca"] in pilar] for nome, linhas in marcas.items()}
