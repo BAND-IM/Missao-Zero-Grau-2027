@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T20:40:37-03:00",
+ "atualizado_em": "2026-12-31T04:57:07-03:00",
  "simulado": false,
  "comodato_validado": false,
  "mes_referencia": "202612",
@@ -142,10 +142,6 @@
   {
    "id": "gm_sm",
    "descricao": "Falta informar as gerências de cada GM/SM em config/gm_sm.json."
-  },
-  {
-   "id": "parque",
-   "descricao": "Falta a foto do parque de 31/12/2026 (gerar.py --congelar-parque)."
   },
   {
    "id": "metas_pares",
