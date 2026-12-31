@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-31T12:55:09-03:00",
+ "atualizado_em": "2026-12-31T13:09:56-03:00",
  "simulado": false,
  "comodato_validado": false,
  "mes_referencia": "202612",
@@ -126,6 +126,10 @@
    "texto": "(Base + Meta − Venda Zero − Perdidos) ÷ (Base + Meta + Perdidos). Não aparece no SAC."
   },
   {
+   "titulo": "Segmentada",
+   "texto": "Volume de Fanta, Sprite e Kuat pela dimensão Marca, nas supervisões e rotas da Segmentada."
+  },
+  {
    "titulo": "Volume",
    "texto": "Agrupador Refrigerantes, pela rota da meta. Não inclui os pedidos de hoje."
   }
@@ -134,6 +138,10 @@
   {
    "id": "comodato_nao_validado",
    "descricao": "Medidas de comodato ainda em conferência com a story do SAC."
+  },
+  {
+   "id": "segmentada",
+   "descricao": "Segmentada sem dados: a leitura de volume por marca falhou ou não fechou com o total."
   },
   {
    "id": "metas_supervisao",
