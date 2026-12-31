@@ -14,11 +14,12 @@ import json
 import os
 import re
 import sys
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from missao import lista, regras as R
-from missao.consultas import Datasphere, coletar, coletar_marcas
+from missao.consultas import Datasphere, codigo_gc, codigo_rota, codigo_sv, coletar, coletar_marcas
 from missao.indicadores import Calculo, id_trimestre, meses_do_trimestre, resumir_foto
 from missao.simulado import Simulado
 from odata import ErroAutenticacao, ErroConfiguracao, ErroOData
@@ -50,6 +51,29 @@ def publicavel(foto: dict) -> dict:
                      for k, n in niveis.items() if k != "rota" or R.PUBLICAR_ROTAS} for medida, niveis in foto.items()}
 
 
+def resumir_parque(linhas: list[dict]) -> list[dict]:
+    """
+    Quantidade de equipamentos por equipe e por cada campo que a regra do parque filtra. Permite refazer o parque se o
+    filtro mudar, sem contrato, sem cliente e sem nome: serve para o repositório público.
+    """
+    soma: dict = defaultdict(float)
+    for l in linhas:
+        rota = codigo_rota(l[R.ROTA])
+        soma[(codigo_gc(l[R.GC]), codigo_sv(l[R.SV]), rota if R.PUBLICAR_ROTAS and so_codigo(rota) else "outra",
+              l[R.AGRUPADOR], l[R.CLASSE], l[R.STATUS], l[R.SEGMENTACAO], l[R.DIA_VISITA] not in (None, "", "--"))] += float(l[R.QTD] or 0)
+    campos = ("gc", "sv", "rota", "agrupador", "classe", "status", "segmentacao", "tem_dia_visita")
+    return [dict(zip(campos, chave), quantidade=v) for chave, v in sorted(soma.items(), key=lambda x: str(x[0])) if v]
+
+
+def total_do_resumo(resumo: list[dict]) -> float:
+    """O parque refeito a partir do resumo, com o mesmo filtro da base instalada."""
+    regra = R.MEDIDAS["base_instalada"]
+    return sum(l["quantidade"] for l in resumo
+               if l["agrupador"] in regra["filtros"][R.AGRUPADOR] and l["classe"] in regra["filtros"][R.CLASSE]
+               and l["status"] in regra["filtros"][R.STATUS] and l["segmentacao"] not in regra["excluir"][R.SEGMENTACAO]
+               and l["tem_dia_visita"])
+
+
 def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
     destino = pasta / "parque.json"
     if agora.strftime("%Y%m") > R.PARQUE_MES and not forcar:
@@ -76,6 +100,16 @@ def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar:
         os.replace(tmp, arquivo)
         print(f"Detalhe salvo: {len(detalhe)} contratos.")
     gravar(destino, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+    if isinstance(fonte, Datasphere):           # a foto acima já está salva: um problema aqui não a derruba
+        try:
+            resumo = resumir_parque(fonte.parque_detalhe())
+            refeito, total = total_do_resumo(resumo), sum(l["valor"] for l in linhas)
+            gravar(pasta / "parque_resumo.json", {"capturado_em": agora.isoformat(timespec="seconds"), "total_refeito": refeito,
+                                                  "total_foto": total, "linhas": resumo})
+            print(f"Resumo do parque salvo: {len(resumo)} linhas, {refeito:.0f} geladeiras refeitas contra {total:.0f} na foto."
+                  + (" Atenção: a diferença é maior que a esperada." if abs(refeito - total) > 5 else ""))
+        except (ErroOData, ValueError, KeyError) as erro:
+            print(f"Atenção: o resumo do parque não foi gravado. {erro}")
     print(f"Parque salvo em {destino}: {sum(foto['gc'].get(g, 0) for g in R.GERENCIAS):.0f} geladeiras.")
 
 

@@ -133,6 +133,23 @@ class Niveis(unittest.TestCase):
         self.assertIsNone(b["cpi"]["cpi_pct"])
 
 
+class ResumoDoParque(unittest.TestCase):
+    def linha(self, **o):
+        return {R.CONTRATO: "C1", R.CLIENTE: "987654", R.DIA_VISITA: "Seg", R.GC: "Gc. An", R.SV: "Sv. An.1", R.ROTA: "A11",
+                R.SEGMENTACAO: "Mista", R.AGRUPADOR: "Total Ko", R.CLASSE: "Geladeira", R.STATUS: R.STATUS_CONTRATO[0], R.QTD: 1, **o}
+
+    def test_refaz_o_total_com_o_filtro_da_regra(self):
+        fora = [{R.DIA_VISITA: "--"}, {R.SEGMENTACAO: "Eventual"}, {R.AGRUPADOR: "Monster"}, {R.CLASSE: "Post Mix"}]
+        r = gerar.resumir_parque([self.linha(), self.linha(**{R.QTD: 2}), *(self.linha(**f) for f in fora)])
+        self.assertEqual(sum(l["quantidade"] for l in r), 7)
+        self.assertEqual(gerar.total_do_resumo(r), 3)
+
+    def test_nao_leva_cliente_contrato_nem_nome(self):
+        r = gerar.resumir_parque([self.linha(**{R.ROTA: "FULANO DE TAL"})])
+        self.assertEqual(r[0]["rota"], "outra")
+        self.assertFalse([x for x in ("987654", "C1", "FULANO") if x in str(r)])
+
+
 class Segmentada(unittest.TestCase):
     def setUp(self):
         self.d = coletar(Simulado(), MESES)

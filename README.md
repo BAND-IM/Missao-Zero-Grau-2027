@@ -71,6 +71,7 @@ O GitHub Actions (`.github/workflows/atualizar-dados.yml`) lê o Datasphere todo
 
 - As credenciais ficam nos Secrets do repositório. Nunca coloque o `.env` no Git.
 - O repositório é **público**: tudo em `api/` e `dados/` pode ser visto por qualquer pessoa.
+- `dados/parque_resumo.json` guarda o parque por rota e por campo do filtro (equipamento, classe, status, segmentação e se tem dia de visita), sem cliente nem contrato. Com ele dá para refazer o parque se o filtro mudar.
 - `dados/parque_detalhe.json.gz` tem código de cliente e existe só na máquina que rodou `--congelar-parque`.
 - Antes de baixar as atualizações, descarte os dados gerados localmente: `git checkout -- api dados` e depois `git pull`.
 
