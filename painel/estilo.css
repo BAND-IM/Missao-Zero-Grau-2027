@@ -42,10 +42,10 @@ main { padding: 8px var(--lado) 0; }
 .barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; margin-bottom: 10px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px 18px; }
 /* Parque e Combate à invasão são acompanhamentos à parte: ficam separados das abas do trimestre. */
-#aba-parque, #aba-invasao { border-color: var(--gelo); color: var(--gelo); }
+#aba-parque, #aba-invasao, #aba-segmentada { border-color: var(--gelo); color: var(--gelo); }
 #aba-parque { position: relative; margin-left: 26px; }
 #aba-parque::before { content: ""; position: absolute; left: -17px; top: 5px; bottom: 5px; width: 1px; background: rgba(255, 255, 255, .4); }
-#aba-parque[aria-selected="true"], #aba-invasao[aria-selected="true"] { background: #1c4596; color: #fff; }
+#aba-parque[aria-selected="true"], #aba-invasao[aria-selected="true"], #aba-segmentada[aria-selected="true"] { background: #1c4596; color: #fff; }
 .visao { display: flex; }
 .visao button { min-height: 32px; padding: 0 12px; background: var(--bloco); border: 1px solid #5b5665; border-left-width: 0; font-weight: 700; cursor: pointer; }
 .visao button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
@@ -91,6 +91,8 @@ tbody tr.total { border-top: 2px solid #fff; font-weight: 700; background: #2421
 .niveis td.volume { background: rgba(143, 220, 255, .04); }
 .niveis tr td.volume .selo { min-width: 0; padding-inline: .4em; background: none; font-size: .96em; }
 .niveis tr td.volume .selo.falta { background: rgba(255, 120, 145, .16); }
+.meta-seg { background: #17693a; } td.meta-seg { background: rgba(99, 214, 141, .07); }
+.niveis .colunas .meta-seg { background: #23824b; }
 .niveis .colunas .cpi { background: #2d59b0; }
 .niveis td.pontos { font-size: 1.1em; }
 .niveis thead .status { background: #24212b; }

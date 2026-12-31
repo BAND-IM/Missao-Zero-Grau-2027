@@ -1,16 +1,16 @@
 // tela.js: só mostra. Pontos, gatilhos, status e ranking vêm de motor.js; números de regra, de regras.json.
-import { apurarMes, apurarInvasao, apurarParque, apurarTrimestre, juntarInvasao, maximoPontos, paraExibir, pct, primeiroMes, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
+import { apurarMes, apurarInvasao, apurarParque, apurarSegmentada, apurarTrimestre, juntarInvasao, maximoPontos, maximoSegmentada, paraExibir, pct, primeiroMes, totalizarApuradas, totalizarInvasao, truncar } from "./motor.js";
 
 const API = "../api/v1/", EXEMPLOS = "../exemplos/v1/";
 const POR_PAGINA = 12;                       // linhas que cabem na janela maximizada de um notebook
-const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "parque", "invasao"];
-const NIVEIS = ["gerencia", "supervisao", "rota"];       // abas que têm visão mensal
+const ABAS = ["gerencia", "supervisao", "rota", "ranking", "regras", "parque", "invasao", "segmentada"];
+const NIVEIS = ["gerencia", "supervisao", "rota", "segmentada"];       // abas que têm visão mensal
 const PREMIADOS = { gerencias_agrupadas: "GC", gm_sm: "GM / SM", supervisoes_mistas: "Supervisão Mista" };
 const CONDICOES = { pontuacao: "pontuação mínima", volume: "Volume Refri", cpi: "CPI" };
 const FORMULAS = { sac: "SAC", apresentacao: "Apresentação" };
 
 const $ = id => document.getElementById(id);
-const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: null, previa: false, parque: null, invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
+const E = { regras: null, dados: null, apurado: null, indice: null, meses: {}, mes: null, previa: false, parque: null, segmentada: null, invasao: {}, mesInvasao: "", base: API, aba: "gerencia", gerencia: "", supervisao: "", busca: "", pagina: 1, pedido: 0 };
 
 const numero = (v, casas = 0) => {
   const t = truncar(v, casas);
@@ -106,11 +106,29 @@ const blocosParque = [
     ["% crescimento", u => selo(percentual(u.pct), u.dif ? corSimNao(u.dif > 0) : "")]]],
 ];
 
+/** Segmentada: no mês, o volume de cada pilar; no trimestre, os pontos dos três meses, que se somam. */
+function blocosSegmentada() {
+  const cores = ["lista", "meta-seg", "instalacao"], doMes = u => u.meses[E.mes];
+  const cor = p => (p.faixa == null ? "" : `f${p.faixa}`);
+  const pilares = Object.entries(E.regras.segmentada.pilares).map(([p, nome], i) => [nome, cores[i], E.mes ? [
+    ["Meta", u => numero(doMes(u).pilares[p].meta)],
+    ["Real", u => numero(doMes(u).pilares[p].realizado)],
+    ["Dif", u => numero(doMes(u).pilares[p].dif), u => doMes(u).pilares[p].dif < 0 && "negativo"],
+    ["%", u => selo(percentual(doMes(u).pilares[p].pct), cor(doMes(u).pilares[p]))],
+    ["Pts", u => seloPontos(doMes(u).pilares[p].pontos, cor(doMes(u).pilares[p]))],
+  ] : E.dados.meses.map(m => [nomeMes(m).split("/")[0], u => seloPontos(u.meses[m].pilares[p].pontos, cor(u.meses[m].pilares[p]))])]);
+  const gatilho = ["Gatilho", "volume", [["Vol. Refri", u => { const v = E.mes ? doMes(u).volume : u.volume; return seloGatilho(v.pct, v.ok); }]]];
+  if (E.mes) return [gatilho, ...pilares, ["Total", "pontos", [["Mês", u => pontos(doMes(u).pontos)], ["Trimestre", u => pontos(u.pontos)]]]];
+  return [gatilho, ...pilares, ["Total", "pontos", [["Pts", u => pontos(u.pontos)]]],
+    ["Posição", "status", [[null, u => (u.propria ? "" : u.posicao ? `${u.posicao}º` : "–")]]],
+    ["Status", "status", [[null, u => (u.bateu == null ? selo("Em andamento", "") : seloSituacao(u.bateu))]]]];
+}
+
 function tabela(rotulo, unidades, soma, codigo = u => u.id, BLOCOS = blocos()) {
   const colunas = BLOCOS.flatMap(([, classe, cs]) => cs.map(c => [classe, ...c]));
   const linha = (u, nome, extra) => el("tr", { class: extra ?? (u.bateu ? "bateu" : null) }, el("th", { scope: "row" }, nome),
     ...colunas.map(([bloco, titulo, valor, classe]) => el("td", { class: [bloco, classe?.(u)].filter(Boolean).join(" ") },
-      extra && titulo === "Pts" && u.id !== "BAND" ? "" : valor(u))));        // só o total da BAND tem pontuação própria
+      extra && titulo === "Pts" && u.id !== "BAND" && !u.propria ? "" : valor(u))));        // só a BAND e a GC da Segmentada têm pontuação própria
   return el("table", { class: "niveis", style: `--linhas:${Math.max(unidades.length, POR_PAGINA - 1) + 1}` },
     el("thead", {},
       el("tr", { class: "blocos" }, el("th", {}), ...BLOCOS.map(([t, classe, cs]) => el("th", { class: classe, colspan: cs.length, rowspan: cs[0][0] == null ? 2 : null, scope: cs[0][0] == null ? "col" : "colgroup" }, t))),
@@ -175,6 +193,11 @@ const TELAS = {
   },
   parque() {
     return tabela("GC", paginar(E.parque.unidades, "gerências"), E.parque.total, undefined, blocosParque);
+  },
+  segmentada() {
+    const { gerencia, supervisoes } = E.segmentada;
+    const bateu = u => ({ ...u, bateu: E.mes ? null : u.bateu });       // a linha só é pintada no trimestre
+    return tabela("Supervisão", paginar(supervisoes.map(bateu), "supervisões"), { ...bateu(gerencia), id: `GC ${gerencia.id}`, propria: true }, u => `SV.${u.id}`, blocosSegmentada());
   },
   invasao() {
     if (!E.mesInvasao) {
@@ -263,6 +286,10 @@ const TELAS = {
         ...(E.previa && !E.mesInvasao ? [] : [el("h2", {}, "Combate à invasão"),
           linhas([["Pesquisadas", `mínimo de ${r.invasao.pesquisada_pct}% das geladeiras ativas`], ["Sem invasão", `mínimo de ${r.invasao.sem_invasao_pct}% das pesquisadas`],
             ["SV, GC e GM/SM que cumprem os dois no trimestre", `+${r.invasao.pontos}`, "bateu"], ["Máximo do trimestre", `${maximoPontos(r)} pontos`]])]),
+        ...(E.segmentada ? [el("h2", {}, "Segmentada (GC At e supervisões)"),
+          linhas([["Pilares", `volume de ${Object.values(r.segmentada.pilares).join(", ")}, cada um com a régua acima`], ["Pontos", "apurados mês a mês; os três meses se somam"],
+            ["Volume Refri no trimestre", `mínimo de ${r.segmentada.volume_pct}%`], ["Pontuação no trimestre", `mínimo de ${r.segmentada.pontos_min} de ${numero(maximoSegmentada(r))}`],
+            ["Premiação", `${r.segmentada.posicoes_premiadas} primeiras supervisões; a GC, se bater`]])] : []),
         el("h2", {}, "Parque"),
         linhas([["Meta", "total de instalação líquida do incentivo, de janeiro a setembro"], ["Saldo", "instaladas menos retiradas, desde janeiro"], ["% crescimento", "Saldo sobre o parque de 31/12/2026"]]),
         el("h2", {}, "Posições premiadas no trimestre"),
@@ -286,7 +313,7 @@ function desenhar() {
   $("campo-gerencia").hidden = !porRota && E.aba !== "supervisao";
   $("campo-supervisao").hidden = !porRota;
   $("campo-busca").hidden = !porRota;
-  const escolhido = $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
+  const escolhido = E.aba === "segmentada" ? "GC At e supervisões segmentadas" : $("campo-gerencia").hidden ? "Todos os GCs, sem AT"
     : (porRota && E.supervisao && `SV.${E.supervisao}`) || E.gerencia || "Supervisões mistas, todas";
   $("campo-visao").hidden = !porRota && !NIVEIS.includes(E.aba);
   montarVisao();
@@ -298,7 +325,7 @@ function desenhar() {
 function montarVisao() {
   const mensal = E.mes && NIVEIS.includes(E.aba), parcial = E.dados.ate_mes !== E.dados.meses.at(-1);
   $("situacao").textContent = E.previa ? `Mês de ${nomeMes(E.dados.ate_mes)}, antes do incentivo`
-    : mensal ? `Mês de ${nomeMes(E.mes)}, só acompanhamento`
+    : mensal ? `Mês de ${nomeMes(E.mes)}, ${E.aba === "segmentada" ? "soma no trimestre" : "só acompanhamento"}`
     : `Prévia até ${nomeMes(E.dados.ate_mes)}${parcial ? ", meta do trimestre inteiro" : ""}`;
   if (E.aba === "parque") {
     const de = MESES[primeiroMes(E.regras).slice(4) - 1], aberto = E.indice.pendencias?.some(p => p.id === "parque");
@@ -358,6 +385,9 @@ async function carregar() {
   E.invasao = Object.fromEntries(invasao.map(m => [m.mes, m]));
   if (!E.invasao[E.mesInvasao]) E.mesInvasao = invasao.at(-1)?.mes ?? "";
   E.parque = apurarParque([...anteriores, ...meses], E.regras);
+  E.segmentada = meses.some(m => m.segmentada) ? apurarSegmentada(meses, dados.meses, E.regras) : null;
+  $("aba-segmentada").hidden = !E.segmentada;
+  if (!E.segmentada && E.aba === "segmentada") E.aba = "gerencia";
   $("aba-ranking").hidden = E.previa;                 // antes do incentivo não há pontos nem posição
   E.dados = dados;
   E.apurado = apurarTrimestre(dados, E.regras, invasao.length ? invasao.flatMap(m => m.rotas) : null);

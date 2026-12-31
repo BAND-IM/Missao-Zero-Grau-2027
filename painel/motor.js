@@ -345,3 +345,50 @@ export function totalizarInvasao(id, rotas, regras) {
   const somar = c => (rotas.length && temDado(...rotas.map(u => u[c])) ? rotas.reduce((t, u) => t + u[c], 0) : null);
   return apurarRotaInvasao({ id, ativas: somar("ativas"), pesquisadas: somar("pesquisadas"), sem_invasao: somar("sem_invasao") }, regras.invasao);
 }
+
+/** Maior pontuação possível na Segmentada em um trimestre: todos os pilares no teto, nos três meses. */
+export const maximoSegmentada = regras => Object.keys(regras.segmentada.pilares).length * 3 * maximoInstalacao(regras);
+
+/**
+ * Segmentada: um pilar de volume por marca, pontuado mês a mês pela régua da instalação. Aqui os pontos dos meses se somam,
+ * ao contrário da Mista. O gatilho de Volume Refri vale sobre o total do trimestre.
+ * `meses` são os arquivos de mês já publicados; `doTrimestre`, os três códigos de mês. Com mês faltando ou sem dado,
+ * o resultado fica em aberto (null), a não ser que o mínimo de pontos já não possa ser alcançado.
+ */
+export function apurarSegmentada(meses, doTrimestre, regras) {
+  const regra = regras.segmentada, pilares = Object.keys(regra.pilares), teto = maximoInstalacao(regras);
+  const somar = vs => (vs.length && temDado(...vs) ? vs.reduce((a, b) => a + b, 0) : null);
+  const volume = blocos => {
+    const p = pct(somar(blocos.map(b => b?.realizado)), somar(blocos.map(b => b?.meta)));
+    return { pct: p, ok: gatilho(p, regra.volume_pct) };
+  };
+  const montar = (id, achar) => {
+    const blocos = new Map(meses.map(m => [m.mes, m.segmentada && achar(m.segmentada)]));
+    const porMes = Object.fromEntries(doTrimestre.map(mes => {
+      const b = blocos.get(mes);
+      const partes = Object.fromEntries(pilares.map(p => {
+        const { meta = null, realizado = null } = b?.pilares?.[p] ?? {}, atingimento = pct(realizado, meta);
+        return [p, { meta, realizado, dif: temDado(meta, realizado) ? realizado - meta : null, pct: atingimento,
+                     faixa: temDado(atingimento) ? faixa(atingimento, regras.instalacao.faixas) : null, pontos: pontosInstalacao(atingimento, regras.instalacao) }];
+      }));
+      const conhecidos = pilares.map(p => partes[p].pontos).filter(p => p != null);
+      return [mes, { pilares: partes, volume: volume([b?.volume_refri]), pontos: conhecidos.length ? conhecidos.reduce((a, c) => a + c, 0) : null, faltam: pilares.length - conhecidos.length }];
+    }));
+    const lista = Object.values(porMes), faltam = lista.reduce((t, m) => t + m.faltam, 0);
+    const total = faltam === pilares.length * doTrimestre.length ? null : lista.reduce((t, m) => t + (m.pontos ?? 0), 0);
+    const refri = volume(meses.map(m => blocos.get(m.mes)?.volume_refri));
+    const pontuacao = atinge(total ?? 0, regra.pontos_min) ? true : atinge((total ?? 0) + faltam * teto, regra.pontos_min) ? null : false;
+    const completo = faltam === 0 && doTrimestre.every(m => blocos.has(m));
+    const condicoes = { pontuacao, volume: completo || refri.ok == null ? refri.ok : null };
+    return { id, meses: porMes, volume: refri, pontos: total, completo, condicoes, bateu: juntar(Object.values(condicoes)) };
+  };
+  const ids = [...new Set(meses.flatMap(m => m.segmentada?.supervisoes.map(s => s.id) ?? []))].sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+  const supervisoes = ids.map(id => montar(id, s => s.supervisoes.find(x => x.id === id)));
+  const chave = u => [u.bateu ? 1 : 0, u.pontos ?? -1, u.volume.pct ?? -1];
+  const ordem = [...supervisoes].sort((a, b) => chave(b).reduce((r, v, i) => r || v - chave(a)[i], 0));
+  const posicoes = new Map(ordem.filter(u => u.bateu).map((u, i) => [u.id, i + 1]));
+  return {
+    gerencia: montar(meses.find(m => m.segmentada)?.segmentada.gerencia.id ?? null, s => s.gerencia),
+    supervisoes: supervisoes.map(u => ({ ...u, posicao: posicoes.get(u.id) ?? null, premiado: (posicoes.get(u.id) ?? Infinity) <= regra.posicoes_premiadas })),
+  };
+}
