@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T19:48:54-03:00",
+ "atualizado_em": "2026-12-31T12:53:28-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes": "202702",
@@ -20,9 +20,9 @@
    "cpi_sac_pct": 92.82
   },
   "volume_refri": {
-   "meta": 864000.0,
-   "realizado": 800850.0,
-   "atingimento_pct": 92.69
+   "meta": 918000.0,
+   "realizado": 861408.0,
+   "atingimento_pct": 93.83
   },
   "lista_foco": {
    "status": "ok",
@@ -49,9 +49,9 @@
    "cpi_sac_pct": 92.75
   },
   "volume_refri": {
-   "meta": 810000.0,
-   "realizado": 753378.0,
-   "atingimento_pct": 93.0
+   "meta": 864000.0,
+   "realizado": 813936.0,
+   "atingimento_pct": 94.2
   },
   "lista_foco": {
    "status": "ok",
@@ -205,9 +205,9 @@
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60444.0,
-    "atingimento_pct": 111.93
+    "meta": 81000.0,
+    "realizado": 90711.0,
+    "atingimento_pct": 111.98
    },
    "lista_foco": {
     "status": "ok",
@@ -236,9 +236,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60492.0,
-    "atingimento_pct": 112.02
+    "meta": 81000.0,
+    "realizado": 90783.0,
+    "atingimento_pct": 112.07
    },
    "lista_foco": {
     "status": "ok",
@@ -650,9 +650,9 @@
     "cpi_sac_pct": 91.64
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60444.0,
-    "atingimento_pct": 111.93
+    "meta": 81000.0,
+    "realizado": 90711.0,
+    "atingimento_pct": 111.98
    },
    "lista_foco": {
     "status": "ok",
@@ -684,9 +684,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 54000.0,
-    "realizado": 60492.0,
-    "atingimento_pct": 112.02
+    "meta": 81000.0,
+    "realizado": 90783.0,
+    "atingimento_pct": 112.07
    },
    "lista_foco": {
     "status": "ok",
@@ -999,9 +999,9 @@
     "cpi_sac_pct": 93.22
    },
    "volume_refri": {
-    "meta": 162000.0,
-    "realizado": 181476.0,
-    "atingimento_pct": 112.02
+    "meta": 216000.0,
+    "realizado": 242034.0,
+    "atingimento_pct": 112.05
    },
    "lista_foco": {
     "status": "ok",
@@ -1013,37 +1013,6 @@
   }
  ],
  "supervisoes_mistas": [
-  {
-   "id": "AN.1",
-   "gerencia": "AN",
-   "instalacao": {
-    "parque_inicial": 631.0,
-    "instalacoes": 28.0,
-    "retiradas": 7.0,
-    "liquida": 21.0,
-    "meta": null,
-    "atingimento_pct": null
-   },
-   "cpi": {
-    "base_instalada": 631.0,
-    "venda_zero": 33.0,
-    "perdidos": 2.0,
-    "cpi_pct": null,
-    "cpi_sac_pct": 94.45
-   },
-   "volume_refri": {
-    "meta": 27000.0,
-    "realizado": 23577.0,
-    "atingimento_pct": 87.32
-   },
-   "lista_foco": {
-    "status": "ok",
-    "ativacoes": 28.0,
-    "ativacoes_foco": 11.0,
-    "maximo_foco": 100,
-    "percentual": null
-   }
-  },
   {
    "id": "AN.2",
    "gerencia": "AN",
@@ -1071,37 +1040,6 @@
     "status": "ok",
     "ativacoes": 22.0,
     "ativacoes_foco": 6.0,
-    "maximo_foco": 100,
-    "percentual": null
-   }
-  },
-  {
-   "id": "AP.1",
-   "gerencia": "AP",
-   "instalacao": {
-    "parque_inicial": 477.0,
-    "instalacoes": 26.0,
-    "retiradas": 7.0,
-    "liquida": 19.0,
-    "meta": null,
-    "atingimento_pct": null
-   },
-   "cpi": {
-    "base_instalada": 477.0,
-    "venda_zero": 21.0,
-    "perdidos": 6.0,
-    "cpi_pct": null,
-    "cpi_sac_pct": 94.33
-   },
-   "volume_refri": {
-    "meta": 27000.0,
-    "realizado": 23625.0,
-    "atingimento_pct": 87.5
-   },
-   "lista_foco": {
-    "status": "ok",
-    "ativacoes": 26.0,
-    "ativacoes_foco": 10.0,
     "maximo_foco": 100,
     "percentual": null
    }
@@ -1949,6 +1887,7 @@
    "id": "AN.1-1",
    "gerencia": "AN",
    "supervisao": "AN.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 211.0,
     "instalacoes": 10.0,
@@ -1981,6 +1920,7 @@
    "id": "AN.1-2",
    "gerencia": "AN",
    "supervisao": "AN.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 210.0,
     "instalacoes": 9.0,
@@ -2013,6 +1953,7 @@
    "id": "AN.1-3",
    "gerencia": "AN",
    "supervisao": "AN.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 210.0,
     "instalacoes": 9.0,
@@ -2045,6 +1986,7 @@
    "id": "AN.2-1",
    "gerencia": "AN",
    "supervisao": "AN.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 152.0,
     "instalacoes": 8.0,
@@ -2077,6 +2019,7 @@
    "id": "AN.2-2",
    "gerencia": "AN",
    "supervisao": "AN.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 152.0,
     "instalacoes": 7.0,
@@ -2109,6 +2052,7 @@
    "id": "AN.2-3",
    "gerencia": "AN",
    "supervisao": "AN.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 152.0,
     "instalacoes": 7.0,
@@ -2141,6 +2085,7 @@
    "id": "AP.1-1",
    "gerencia": "AP",
    "supervisao": "AP.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 159.0,
     "instalacoes": 9.0,
@@ -2173,6 +2118,7 @@
    "id": "AP.1-2",
    "gerencia": "AP",
    "supervisao": "AP.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 159.0,
     "instalacoes": 9.0,
@@ -2205,6 +2151,7 @@
    "id": "AP.1-3",
    "gerencia": "AP",
    "supervisao": "AP.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 159.0,
     "instalacoes": 8.0,
@@ -2237,6 +2184,7 @@
    "id": "AP.2-1",
    "gerencia": "AP",
    "supervisao": "AP.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 168.0,
     "instalacoes": 7.0,
@@ -2269,6 +2217,7 @@
    "id": "AP.2-2",
    "gerencia": "AP",
    "supervisao": "AP.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 167.0,
     "instalacoes": 7.0,
@@ -2301,6 +2250,7 @@
    "id": "AP.2-3",
    "gerencia": "AP",
    "supervisao": "AP.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 167.0,
     "instalacoes": 6.0,
@@ -2333,6 +2283,7 @@
    "id": "DI.1-1",
    "gerencia": "DI",
    "supervisao": "DI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 9.0,
@@ -2365,6 +2316,7 @@
    "id": "DI.1-2",
    "gerencia": "DI",
    "supervisao": "DI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 9.0,
@@ -2397,6 +2349,7 @@
    "id": "DI.1-3",
    "gerencia": "DI",
    "supervisao": "DI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 9.0,
@@ -2429,6 +2382,7 @@
    "id": "DI.2-1",
    "gerencia": "DI",
    "supervisao": "DI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 203.0,
     "instalacoes": 7.0,
@@ -2461,6 +2415,7 @@
    "id": "DI.2-2",
    "gerencia": "DI",
    "supervisao": "DI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 202.0,
     "instalacoes": 7.0,
@@ -2493,6 +2448,7 @@
    "id": "DI.2-3",
    "gerencia": "DI",
    "supervisao": "DI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 202.0,
     "instalacoes": 7.0,
@@ -2525,6 +2481,7 @@
    "id": "G1.1-1",
    "gerencia": "G1",
    "supervisao": "G1.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 166.0,
     "instalacoes": 8.0,
@@ -2557,6 +2514,7 @@
    "id": "G1.1-2",
    "gerencia": "G1",
    "supervisao": "G1.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 165.0,
     "instalacoes": 8.0,
@@ -2589,6 +2547,7 @@
    "id": "G1.1-3",
    "gerencia": "G1",
    "supervisao": "G1.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 165.0,
     "instalacoes": 8.0,
@@ -2621,6 +2580,7 @@
    "id": "G1.2-1",
    "gerencia": "G1",
    "supervisao": "G1.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 174.0,
     "instalacoes": 6.0,
@@ -2653,6 +2613,7 @@
    "id": "G1.2-2",
    "gerencia": "G1",
    "supervisao": "G1.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 174.0,
     "instalacoes": 6.0,
@@ -2685,6 +2646,7 @@
    "id": "G1.2-3",
    "gerencia": "G1",
    "supervisao": "G1.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 6.0,
@@ -2717,6 +2679,7 @@
    "id": "G2.1-1",
    "gerencia": "G2",
    "supervisao": "G2.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 10.0,
@@ -2749,6 +2712,7 @@
    "id": "G2.1-2",
    "gerencia": "G2",
    "supervisao": "G2.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 10.0,
@@ -2781,6 +2745,7 @@
    "id": "G2.1-3",
    "gerencia": "G2",
    "supervisao": "G2.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 10.0,
@@ -2813,6 +2778,7 @@
    "id": "G2.2-1",
    "gerencia": "G2",
    "supervisao": "G2.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 182.0,
     "instalacoes": 8.0,
@@ -2845,6 +2811,7 @@
    "id": "G2.2-2",
    "gerencia": "G2",
    "supervisao": "G2.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 8.0,
@@ -2877,6 +2844,7 @@
    "id": "G2.2-3",
    "gerencia": "G2",
    "supervisao": "G2.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 8.0,
@@ -2909,6 +2877,7 @@
    "id": "G3.1-1",
    "gerencia": "G3",
    "supervisao": "G3.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 8.0,
@@ -2941,6 +2910,7 @@
    "id": "G3.1-2",
    "gerencia": "G3",
    "supervisao": "G3.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 7.0,
@@ -2973,6 +2943,7 @@
    "id": "G3.1-3",
    "gerencia": "G3",
    "supervisao": "G3.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 180.0,
     "instalacoes": 7.0,
@@ -3005,6 +2976,7 @@
    "id": "G3.2-1",
    "gerencia": "G3",
    "supervisao": "G3.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 189.0,
     "instalacoes": 10.0,
@@ -3037,6 +3009,7 @@
    "id": "G3.2-2",
    "gerencia": "G3",
    "supervisao": "G3.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 189.0,
     "instalacoes": 10.0,
@@ -3069,6 +3042,7 @@
    "id": "G3.2-3",
    "gerencia": "G3",
    "supervisao": "G3.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 189.0,
     "instalacoes": 10.0,
@@ -3101,6 +3075,7 @@
    "id": "GU.1-1",
    "gerencia": "GU",
    "supervisao": "GU.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 175.0,
     "instalacoes": 10.0,
@@ -3133,6 +3108,7 @@
    "id": "GU.1-2",
    "gerencia": "GU",
    "supervisao": "GU.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 175.0,
     "instalacoes": 10.0,
@@ -3165,6 +3141,7 @@
    "id": "GU.1-3",
    "gerencia": "GU",
    "supervisao": "GU.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 174.0,
     "instalacoes": 10.0,
@@ -3197,6 +3174,7 @@
    "id": "GU.2-1",
    "gerencia": "GU",
    "supervisao": "GU.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 183.0,
     "instalacoes": 8.0,
@@ -3229,6 +3207,7 @@
    "id": "GU.2-2",
    "gerencia": "GU",
    "supervisao": "GU.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 183.0,
     "instalacoes": 8.0,
@@ -3261,6 +3240,7 @@
    "id": "GU.2-3",
    "gerencia": "GU",
    "supervisao": "GU.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 183.0,
     "instalacoes": 8.0,
@@ -3293,6 +3273,7 @@
    "id": "IT.1-1",
    "gerencia": "IT",
    "supervisao": "IT.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 182.0,
     "instalacoes": 7.0,
@@ -3325,6 +3306,7 @@
    "id": "IT.1-2",
    "gerencia": "IT",
    "supervisao": "IT.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 182.0,
     "instalacoes": 7.0,
@@ -3357,6 +3339,7 @@
    "id": "IT.1-3",
    "gerencia": "IT",
    "supervisao": "IT.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 6.0,
@@ -3389,6 +3372,7 @@
    "id": "IT.2-1",
    "gerencia": "IT",
    "supervisao": "IT.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 190.0,
     "instalacoes": 10.0,
@@ -3421,6 +3405,7 @@
    "id": "IT.2-2",
    "gerencia": "IT",
    "supervisao": "IT.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 190.0,
     "instalacoes": 9.0,
@@ -3453,6 +3438,7 @@
    "id": "IT.2-3",
    "gerencia": "IT",
    "supervisao": "IT.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 190.0,
     "instalacoes": 9.0,
@@ -3485,6 +3471,7 @@
    "id": "MO.1-1",
    "gerencia": "MO",
    "supervisao": "MO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 8.0,
@@ -3517,6 +3504,7 @@
    "id": "MO.1-2",
    "gerencia": "MO",
    "supervisao": "MO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 173.0,
     "instalacoes": 8.0,
@@ -3549,6 +3537,7 @@
    "id": "MO.1-3",
    "gerencia": "MO",
    "supervisao": "MO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 172.0,
     "instalacoes": 8.0,
@@ -3581,6 +3570,7 @@
    "id": "MO.2-1",
    "gerencia": "MO",
    "supervisao": "MO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 6.0,
@@ -3613,6 +3603,7 @@
    "id": "MO.2-2",
    "gerencia": "MO",
    "supervisao": "MO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 6.0,
@@ -3645,6 +3636,7 @@
    "id": "MO.2-3",
    "gerencia": "MO",
    "supervisao": "MO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 181.0,
     "instalacoes": 6.0,
@@ -3677,6 +3669,7 @@
    "id": "PA.1-1",
    "gerencia": "PA",
    "supervisao": "PA.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 154.0,
     "instalacoes": 9.0,
@@ -3709,6 +3702,7 @@
    "id": "PA.1-2",
    "gerencia": "PA",
    "supervisao": "PA.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 154.0,
     "instalacoes": 8.0,
@@ -3741,6 +3735,7 @@
    "id": "PA.1-3",
    "gerencia": "PA",
    "supervisao": "PA.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 154.0,
     "instalacoes": 8.0,
@@ -3773,6 +3768,7 @@
    "id": "PA.2-1",
    "gerencia": "PA",
    "supervisao": "PA.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 163.0,
     "instalacoes": 7.0,
@@ -3805,6 +3801,7 @@
    "id": "PA.2-2",
    "gerencia": "PA",
    "supervisao": "PA.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 162.0,
     "instalacoes": 6.0,
@@ -3837,6 +3834,7 @@
    "id": "PA.2-3",
    "gerencia": "PA",
    "supervisao": "PA.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 162.0,
     "instalacoes": 6.0,
@@ -3869,6 +3867,7 @@
    "id": "PO.1-1",
    "gerencia": "PO",
    "supervisao": "PO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 195.0,
     "instalacoes": 9.0,
@@ -3901,6 +3900,7 @@
    "id": "PO.1-2",
    "gerencia": "PO",
    "supervisao": "PO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 195.0,
     "instalacoes": 8.0,
@@ -3933,6 +3933,7 @@
    "id": "PO.1-3",
    "gerencia": "PO",
    "supervisao": "PO.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 8.0,
@@ -3965,6 +3966,7 @@
    "id": "PO.2-1",
    "gerencia": "PO",
    "supervisao": "PO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 203.0,
     "instalacoes": 7.0,
@@ -3997,6 +3999,7 @@
    "id": "PO.2-2",
    "gerencia": "PO",
    "supervisao": "PO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 203.0,
     "instalacoes": 6.0,
@@ -4029,6 +4032,7 @@
    "id": "PO.2-3",
    "gerencia": "PO",
    "supervisao": "PO.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 203.0,
     "instalacoes": 6.0,
@@ -4061,6 +4065,7 @@
    "id": "RI.1-1",
    "gerencia": "RI",
    "supervisao": "RI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 164.0,
     "instalacoes": 9.0,
@@ -4093,6 +4098,7 @@
    "id": "RI.1-2",
    "gerencia": "RI",
    "supervisao": "RI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 163.0,
     "instalacoes": 9.0,
@@ -4125,6 +4131,7 @@
    "id": "RI.1-3",
    "gerencia": "RI",
    "supervisao": "RI.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 163.0,
     "instalacoes": 9.0,
@@ -4157,6 +4164,7 @@
    "id": "RI.2-1",
    "gerencia": "RI",
    "supervisao": "RI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 172.0,
     "instalacoes": 7.0,
@@ -4189,6 +4197,7 @@
    "id": "RI.2-2",
    "gerencia": "RI",
    "supervisao": "RI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 172.0,
     "instalacoes": 7.0,
@@ -4221,6 +4230,7 @@
    "id": "RI.2-3",
    "gerencia": "RI",
    "supervisao": "RI.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 171.0,
     "instalacoes": 7.0,
@@ -4253,6 +4263,7 @@
    "id": "RV.1-1",
    "gerencia": "RV",
    "supervisao": "RV.1",
+   "segmentada": true,
    "instalacao": {
     "parque_inicial": 197.0,
     "instalacoes": 7.0,
@@ -4285,6 +4296,7 @@
    "id": "RV.1-2",
    "gerencia": "RV",
    "supervisao": "RV.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 196.0,
     "instalacoes": 7.0,
@@ -4317,6 +4329,7 @@
    "id": "RV.1-3",
    "gerencia": "RV",
    "supervisao": "RV.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 196.0,
     "instalacoes": 7.0,
@@ -4349,6 +4362,7 @@
    "id": "RV.2-1",
    "gerencia": "RV",
    "supervisao": "RV.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 205.0,
     "instalacoes": 10.0,
@@ -4381,6 +4395,7 @@
    "id": "RV.2-2",
    "gerencia": "RV",
    "supervisao": "RV.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 205.0,
     "instalacoes": 10.0,
@@ -4413,6 +4428,7 @@
    "id": "RV.2-3",
    "gerencia": "RV",
    "supervisao": "RV.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 204.0,
     "instalacoes": 9.0,
@@ -4445,6 +4461,7 @@
    "id": "SL.1-1",
    "gerencia": "SL",
    "supervisao": "SL.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 8.0,
@@ -4477,6 +4494,7 @@
    "id": "SL.1-2",
    "gerencia": "SL",
    "supervisao": "SL.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 194.0,
     "instalacoes": 7.0,
@@ -4509,6 +4527,7 @@
    "id": "SL.1-3",
    "gerencia": "SL",
    "supervisao": "SL.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 193.0,
     "instalacoes": 7.0,
@@ -4541,6 +4560,7 @@
    "id": "SL.2-1",
    "gerencia": "SL",
    "supervisao": "SL.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 202.0,
     "instalacoes": 10.0,
@@ -4573,6 +4593,7 @@
    "id": "SL.2-2",
    "gerencia": "SL",
    "supervisao": "SL.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 202.0,
     "instalacoes": 10.0,
@@ -4605,6 +4626,7 @@
    "id": "SL.2-3",
    "gerencia": "SL",
    "supervisao": "SL.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 202.0,
     "instalacoes": 10.0,
@@ -4637,6 +4659,7 @@
    "id": "UR.1-1",
    "gerencia": "UR",
    "supervisao": "UR.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 188.0,
     "instalacoes": 9.0,
@@ -4669,6 +4692,7 @@
    "id": "UR.1-2",
    "gerencia": "UR",
    "supervisao": "UR.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 188.0,
     "instalacoes": 9.0,
@@ -4701,6 +4725,7 @@
    "id": "UR.1-3",
    "gerencia": "UR",
    "supervisao": "UR.1",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 187.0,
     "instalacoes": 8.0,
@@ -4733,6 +4758,7 @@
    "id": "UR.2-1",
    "gerencia": "UR",
    "supervisao": "UR.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 196.0,
     "instalacoes": 7.0,
@@ -4765,6 +4791,7 @@
    "id": "UR.2-2",
    "gerencia": "UR",
    "supervisao": "UR.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 196.0,
     "instalacoes": 7.0,
@@ -4797,6 +4824,7 @@
    "id": "UR.2-3",
    "gerencia": "UR",
    "supervisao": "UR.2",
+   "segmentada": false,
    "instalacao": {
     "parque_inicial": 196.0,
     "instalacoes": 6.0,
@@ -4825,5 +4853,626 @@
     "percentual": null
    }
   }
- ]
+ ],
+ "segmentada": {
+  "gerencias": [
+   {
+    "id": "AT",
+    "volume_refri": {
+     "meta": 54000.0,
+     "realizado": 47472.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 9000.0,
+      "realizado": 9315.0
+     },
+     "sprite": {
+      "meta": 5400.0,
+      "realizado": 5742.0
+     },
+     "kuat": {
+      "meta": 3000.0,
+      "realizado": 3035.0
+     }
+    }
+   }
+  ],
+  "supervisoes": [
+   {
+    "id": "AN.1",
+    "gerencia": "AN",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23577.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4680.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2709.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1715.0
+     }
+    }
+   },
+   {
+    "id": "AP.1",
+    "gerencia": "AP",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23625.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4830.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2853.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1550.0
+     }
+    }
+   },
+   {
+    "id": "AT.1",
+    "gerencia": "AT",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23721.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4575.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2808.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1405.0
+     }
+    }
+   },
+   {
+    "id": "AT.2",
+    "gerencia": "AT",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 23751.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4740.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2934.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1630.0
+     }
+    }
+   },
+   {
+    "id": "G1.3",
+    "gerencia": "G1",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30267.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4680.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2808.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1475.0
+     }
+    }
+   },
+   {
+    "id": "G2.3",
+    "gerencia": "G2",
+    "volume_refri": {
+     "meta": 27000.0,
+     "realizado": 30291.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 4500.0,
+      "realizado": 4755.0
+     },
+     "sprite": {
+      "meta": 2700.0,
+      "realizado": 2880.0
+     },
+     "kuat": {
+      "meta": 1500.0,
+      "realizado": 1670.0
+     }
+    }
+   }
+  ],
+  "rotas": [
+   {
+    "id": "AN.1-1",
+    "gerencia": "AN",
+    "supervisao": "AN.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7847.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1290.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 954.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 610.0
+     }
+    }
+   },
+   {
+    "id": "AN.1-2",
+    "gerencia": "AN",
+    "supervisao": "AN.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7859.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1560.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 792.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 510.0
+     }
+    }
+   },
+   {
+    "id": "AP.1-1",
+    "gerencia": "AP",
+    "supervisao": "AP.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7863.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1710.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 891.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 555.0
+     }
+    }
+   },
+   {
+    "id": "AP.1-2",
+    "gerencia": "AP",
+    "supervisao": "AP.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7875.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1425.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1062.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 455.0
+     }
+    }
+   },
+   {
+    "id": "AP.1-3",
+    "gerencia": "AP",
+    "supervisao": "AP.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7887.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1695.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 900.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 540.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-1",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7895.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1440.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1098.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 445.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-2",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7907.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1710.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 936.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 530.0
+     }
+    }
+   },
+   {
+    "id": "AT.1-3",
+    "gerencia": "AT",
+    "supervisao": "AT.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7919.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1425.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 774.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 430.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-1",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7905.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1680.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 918.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 520.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-2",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7917.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1395.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1089.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 605.0
+     }
+    }
+   },
+   {
+    "id": "AT.2-3",
+    "gerencia": "AT",
+    "supervisao": "AT.2",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7929.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1665.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 927.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 505.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-1",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10077.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1290.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1098.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 530.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-2",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10089.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1560.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 936.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 430.0
+     }
+    }
+   },
+   {
+    "id": "G1.3-3",
+    "gerencia": "G1",
+    "supervisao": "G1.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10101.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1830.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 774.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 515.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-1",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10085.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1500.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 900.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 595.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-2",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10097.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1770.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1071.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 495.0
+     }
+    }
+   },
+   {
+    "id": "G2.3-3",
+    "gerencia": "G2",
+    "supervisao": "G2.3",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 10109.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1485.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 909.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 580.0
+     }
+    }
+   },
+   {
+    "id": "GU.1-1",
+    "gerencia": "GU",
+    "supervisao": "GU.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7945.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1710.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 990.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 500.0
+     }
+    }
+   },
+   {
+    "id": "PA.1-1",
+    "gerencia": "PA",
+    "supervisao": "PA.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 7848.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1485.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 1089.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 480.0
+     }
+    }
+   },
+   {
+    "id": "RV.1-1",
+    "gerencia": "RV",
+    "supervisao": "RV.1",
+    "volume_refri": {
+     "meta": 9000.0,
+     "realizado": 8030.0
+    },
+    "pilares": {
+     "fanta": {
+      "meta": 1500.0,
+      "realizado": 1290.0
+     },
+     "sprite": {
+      "meta": 900.0,
+      "realizado": 846.0
+     },
+     "kuat": {
+      "meta": 500.0,
+      "realizado": 485.0
+     }
+    }
+   }
+  ]
+ }
 }

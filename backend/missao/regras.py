@@ -96,6 +96,16 @@ def meta_do_mes(grupo: str, mes: str) -> int:
 
 
 SEGMENTACAO_MISTA = "Mista"
+SEGMENTACAO_SEGMENTADA = "SEGMENTAD"             # começo do texto, em maiúsculas: "Segmentada Mod" e afins
+# Pilares da Segmentada: nome no JSON -> valor da dimensão MARCA no SAC
+MARCAS_SEGMENTADA = {"fanta": "Fanta", "sprite": "Sprite", "kuat": "Kuat"}
+GERENCIA_SEGMENTADA = "AT"                       # a única GC da Segmentada: conta o volume inteiro dela
+# Quem é da Segmentada, como no incentivo do Q4 de 2026 (decisão de 31/12/2026). A supervisão soma todas as rotas dela.
+# A lista é fixa porque a base de clientes diverge: a AN.1, por exemplo, tem mais clientes da Mista.
+SUPERVISOES_SEGMENTADAS = ["AN.1", "AP.1", "AT.1", "AT.2", "G1.3", "G2.3"]
+# As três últimas são de supervisões mistas: a rota aparece na Segmentada e a supervisão continua na Mista.
+ROTAS_SEGMENTADAS = ["A11", "A12", "511", "512", "513", "514", "515", "411", "421", "131", "132", "133",
+                     "231", "232", "233", "234", "G11", "P11", "R11"]
 PARQUE_MES = "202612"
 
 # Textos do rodapé da tela de validação. Ao mudar um filtro acima, atualize aqui.
@@ -112,5 +122,6 @@ NOTAS = [
     ("Fora da conta", "Rotas eventuais e clientes sem Dia de Visita, exceto em Perdidos."),
     ("CPI SAC", "(Base − Venda Zero − Perdidos) ÷ Base."),
     ("CPI Apresentação", "(Base + Meta − Venda Zero − Perdidos) ÷ (Base + Meta + Perdidos). Não aparece no SAC."),
+    ("Segmentada", "Volume de Fanta, Sprite e Kuat pela dimensão Marca, nas supervisões e rotas da Segmentada."),
     ("Volume", "Agrupador Refrigerantes, pela rota da meta. Não inclui os pedidos de hoje."),
 ]

@@ -13,7 +13,7 @@ import receber_invasao
 import servidor
 import simular_ano
 from missao import regras as R
-from missao.consultas import codigo_gc, codigo_sv, coletar, filtro_medida
+from missao.consultas import codigo_gc, codigo_sv, coletar, coletar_marcas, escolher_marca, filtro_medida
 from missao.indicadores import (Calculo, cpi_apresentacao, cpi_sac, id_trimestre, meses_do_trimestre, pct,
                                 resumir_foto)
 from missao.lista import carregar, codificar, codigo_cliente, confere, decodificar
@@ -131,6 +131,75 @@ class Niveis(unittest.TestCase):
         b = Calculo(self.d, None).bloco("gc", ["AN"], MESES)
         self.assertIsNone(b["cpi"]["base_instalada"])
         self.assertIsNone(b["cpi"]["cpi_pct"])
+
+
+class ResumoDoParque(unittest.TestCase):
+    def linha(self, **o):
+        return {R.CONTRATO: "C1", R.CLIENTE: "987654", R.DIA_VISITA: "Seg", R.GC: "Gc. An", R.SV: "Sv. An.1", R.ROTA: "A11",
+                R.SEGMENTACAO: "Mista", R.AGRUPADOR: "Total Ko", R.CLASSE: "Geladeira", R.STATUS: R.STATUS_CONTRATO[0], R.QTD: 1, **o}
+
+    def test_refaz_o_total_com_o_filtro_da_regra(self):
+        fora = [{R.DIA_VISITA: "--"}, {R.SEGMENTACAO: "Eventual"}, {R.AGRUPADOR: "Monster"}, {R.CLASSE: "Post Mix"}]
+        r = gerar.resumir_parque([self.linha(), self.linha(**{R.QTD: 2}), *(self.linha(**f) for f in fora)])
+        self.assertEqual(sum(l["quantidade"] for l in r), 7)
+        self.assertEqual(gerar.total_do_resumo(r), 3)
+
+    def test_nao_leva_cliente_contrato_nem_nome(self):
+        r = gerar.resumir_parque([self.linha(**{R.ROTA: "FULANO DE TAL"})])
+        self.assertEqual(r[0]["rota"], "outra")
+        self.assertFalse([x for x in ("987654", "C1", "FULANO") if x in str(r)])
+
+
+class Segmentada(unittest.TestCase):
+    def setUp(self):
+        self.d = coletar(Simulado(), MESES)
+        self.d |= coletar_marcas(Simulado(), self.d, MESES)
+
+    def calcular(self):
+        return Calculo(self.d, rotas_segmentadas=Simulado.rotas_segmentadas)
+
+    def test_supervisoes_da_lista_saem_da_mista(self):
+        c = self.calcular()
+        self.assertEqual(c.segmentadas, R.SUPERVISOES_SEGMENTADAS)
+        self.assertIn("AN.1", c.mistas_base)                # na base de clientes ela é mista; a lista prevalece
+        self.assertFalse(set(c.segmentadas) & set(c.mistas))
+        s = c.segmentada(["202701"])
+        self.assertEqual([g["id"] for g in s["gerencias"]], ["AT"])
+        self.assertEqual([x["id"] for x in s["supervisoes"]], R.SUPERVISOES_SEGMENTADAS)
+
+    def test_rota_segmentada_de_supervisao_mista(self):
+        c = self.calcular()
+        s = c.segmentada(["202701"])
+        self.assertEqual({r["id"] for r in s["rotas"]}, set(Simulado.rotas_segmentadas))
+        self.assertIn("GU.1", c.mistas)
+        # Continuam em "rotas", marcadas: o combate à invasão vale para todas
+        rotas = {r["id"]: r["segmentada"] for r in c.niveis(["202701"], {})["rotas"]}
+        self.assertEqual((rotas["GU.1-1"], rotas["GU.1-2"], rotas["AN.1-1"], rotas["AN.1-3"]), (True, False, True, False))
+        self.assertEqual(c.segmentada(["202702"], rotas=False)["rotas"], [])
+
+    def test_supervisao_e_gc_somam_todas_as_rotas(self):
+        s = self.calcular().segmentada(["202702"])
+        meta = lambda nivel, i: next(u for u in s[nivel] if u["id"] == i)["pilares"]["fanta"]["meta"]
+        self.assertEqual(meta("supervisoes", "AN.1"), 3 * 1500)            # as três, com a que é da Mista
+        self.assertEqual(meta("gerencias", "AT"), meta("supervisoes", "AT.1") + meta("supervisoes", "AT.2"))
+
+    def test_lista_da_segmentada(self):
+        self.assertEqual((len(R.SUPERVISOES_SEGMENTADAS), len(set(R.ROTAS_SEGMENTADAS))), (6, 19))
+
+    def test_leitura_que_nao_fecha_deixa_so_a_segmentada_sem_dado(self):
+        fonte = Simulado()
+        with mock.patch.object(fonte, "volume_marca_real", lambda m: []), mock.patch("builtins.print") as aviso:
+            self.assertEqual(coletar_marcas(fonte, self.d, MESES), {})
+        self.assertIn("volume_real", aviso.call_args[0][0])
+        sem = {k: v for k, v in self.d.items() if not k.startswith("marca")}
+        self.assertIsNone(Calculo(sem).segmentada(["202701"]))
+
+    def test_coluna_da_marca(self):
+        self.assertEqual(escolher_marca(["CD_ROTA", "DS_MARCA_Produto", "MARCA_Chave_Meta_SAP"]), "MARCA_Chave_Meta_SAP")
+        self.assertEqual(escolher_marca(["CD_MARCA_Produto", "DS_MARCA_Produto"]), "DS_MARCA_Produto")
+        for colunas in (["CD_ROTA"], ["DS_MARCA_Produto", "DS_MARCA_Clien"], ["A_MARCA_Chave_Meta_SAP", "B_MARCA_Chave_Meta_SAP"]):
+            with self.assertRaises(ValueError):
+                escolher_marca(colunas)
 
 
 class Servidor(unittest.TestCase):

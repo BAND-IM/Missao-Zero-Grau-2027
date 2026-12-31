@@ -1,6 +1,6 @@
 {
-  "versao": "0.9",
-  "data": "30/12/2026",
+  "versao": "1.0",
+  "data": "31/12/2026",
   "primeiro_trimestre": "2027T1",
   "instalacao": {
     "faixas": [
@@ -19,6 +19,7 @@
     "cpi_formula": "apresentacao"
   },
   "invasao": { "pesquisada_pct": 70, "sem_invasao_pct": 90, "pontos": 20 },
+  "segmentada": { "pilares": { "fanta": "Fanta", "sprite": "Sprite", "kuat": "Kuat" }, "volume_pct": 90, "pontos_min": 600, "gerencia": "AT", "posicoes_premiadas": 2 },
   "posicoes_premiadas": { "gerencias_agrupadas": 6, "gm_sm": 6, "supervisoes_mistas": 12 },
   "pendencias": [
     { "id": "perdidas_12_meses", "titulo": "Perdidas", "texto": "Contar todas, como hoje, ou só as dos últimos 12 meses." },
@@ -28,6 +29,7 @@
     { "id": "metas_supervisao", "titulo": "Metas da Supervisão Mista", "texto": "Sem meta de instalação, a supervisão não pontua nem tem meta de Lista Foco; o realizado aparece." },
     { "id": "rotas", "titulo": "Visão da rota", "texto": "Falta a meta de instalação por rota. A rota é só acompanhamento: não disputa o ranking do trimestre." },
     { "id": "perdidas_supervisao", "titulo": "Perdidas na supervisão", "texto": "Elas ficam em rotas sem supervisão. Falta definir como entram no CPI da supervisão." },
+    { "id": "segmentada", "titulo": "Segmentada", "texto": "O desempate não está na apresentação: por enquanto, o maior % de Volume Refri. As supervisões e rotas são as do Q4 de 2026; a supervisão soma todas as rotas dela." },
     { "id": "invasao", "titulo": "Combate à invasão", "texto": "Os percentuais são sobre geladeiras. Por enquanto só contam as KO: falta a base de geladeiras Monster por rota." }
   ]
 }

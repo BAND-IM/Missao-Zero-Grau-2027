@@ -193,7 +193,7 @@ test("exemplos: a visão mensal tem todas as unidades", () => {
   const tri = JSON.parse(ler("../../exemplos/v1/trimestres/2027T1.json"));
   const ms = tri.meses.filter(m => m <= tri.ate_mes).map(m => JSON.parse(ler(`../../exemplos/v1/meses/${m}.json`)));
   const u = apurarMes(ms, tri, REGRAS);
-  assert.deepEqual([u.gerencias_agrupadas.length, u.supervisoes_mistas.length, u.rotas.length], [11, 30, 90]);
+  assert.deepEqual([u.gerencias_agrupadas.length, u.supervisoes_mistas.length, u.rotas.length], [11, 28, 90]);
   assert.equal(u.total.instalacao.meta, ms.at(-1).incentivo.instalacao.meta);
 });
 
@@ -221,11 +221,11 @@ test("desempate: CPI, depois volume; empate total divide a posição", () => {
     { A: [1, "premiado"], B: [1, "premiado"], C: [3, "premiado"] });
 });
 
-test("arquivo de exemplo: 11 GCs, 30 supervisões e 90 rotas, sem repetição e sem mudar a entrada", () => {
+test("arquivo de exemplo: 11 GCs, 28 supervisões mistas e 90 rotas, sem repetição e sem mudar a entrada", () => {
   const texto = ler("../../exemplos/v1/trimestres/2027T1.json"), dados = JSON.parse(texto);
   const r = apurarTrimestre(dados, REGRAS);
   assert.equal(new Set(r.gerencias_agrupadas.map(u => u.id)).size, 11);
-  assert.equal(new Set(r.supervisoes_mistas.map(u => u.id)).size, 30);
+  assert.equal(new Set(r.supervisoes_mistas.map(u => u.id)).size, 28);
   assert.ok(r.supervisoes_mistas.every(u => u.pontos.total === null));
   assert.equal(new Set(r.rotas.map(u => u.id)).size, 90);
   for (const s of r.supervisoes_mistas) {

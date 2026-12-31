@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-30T19:48:54-03:00",
+ "atualizado_em": "2026-12-31T12:53:28-03:00",
  "simulado": true,
  "comodato_validado": false,
  "mes_referencia": "202702",
@@ -125,6 +125,10 @@
   {
    "titulo": "CPI Apresentação",
    "texto": "(Base + Meta − Venda Zero − Perdidos) ÷ (Base + Meta + Perdidos). Não aparece no SAC."
+  },
+  {
+   "titulo": "Segmentada",
+   "texto": "Volume de Fanta, Sprite e Kuat pela dimensão Marca, nas supervisões e rotas da Segmentada."
   },
   {
    "titulo": "Volume",

@@ -14,11 +14,12 @@ import json
 import os
 import re
 import sys
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from missao import lista, regras as R
-from missao.consultas import Datasphere, coletar
+from missao.consultas import Datasphere, codigo_gc, codigo_rota, codigo_sv, coletar, coletar_marcas
 from missao.indicadores import Calculo, id_trimestre, meses_do_trimestre, resumir_foto
 from missao.simulado import Simulado
 from odata import ErroAutenticacao, ErroConfiguracao, ErroOData
@@ -50,6 +51,29 @@ def publicavel(foto: dict) -> dict:
                      for k, n in niveis.items() if k != "rota" or R.PUBLICAR_ROTAS} for medida, niveis in foto.items()}
 
 
+def resumir_parque(linhas: list[dict]) -> list[dict]:
+    """
+    Quantidade de equipamentos por equipe e por cada campo que a regra do parque filtra. Permite refazer o parque se o
+    filtro mudar, sem contrato, sem cliente e sem nome: serve para o repositório público.
+    """
+    soma: dict = defaultdict(float)
+    for l in linhas:
+        rota = codigo_rota(l[R.ROTA])
+        soma[(codigo_gc(l[R.GC]), codigo_sv(l[R.SV]), rota if R.PUBLICAR_ROTAS and so_codigo(rota) else "outra",
+              l[R.AGRUPADOR], l[R.CLASSE], l[R.STATUS], l[R.SEGMENTACAO], l[R.DIA_VISITA] not in (None, "", "--"))] += float(l[R.QTD] or 0)
+    campos = ("gc", "sv", "rota", "agrupador", "classe", "status", "segmentacao", "tem_dia_visita")
+    return [dict(zip(campos, chave), quantidade=v) for chave, v in sorted(soma.items(), key=lambda x: str(x[0])) if v]
+
+
+def total_do_resumo(resumo: list[dict]) -> float:
+    """O parque refeito a partir do resumo, com o mesmo filtro da base instalada."""
+    regra = R.MEDIDAS["base_instalada"]
+    return sum(l["quantidade"] for l in resumo
+               if l["agrupador"] in regra["filtros"][R.AGRUPADOR] and l["classe"] in regra["filtros"][R.CLASSE]
+               and l["status"] in regra["filtros"][R.STATUS] and l["segmentacao"] not in regra["excluir"][R.SEGMENTACAO]
+               and l["tem_dia_visita"])
+
+
 def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar: bool) -> None:
     destino = pasta / "parque.json"
     if agora.strftime("%Y%m") > R.PARQUE_MES and not forcar:
@@ -76,12 +100,23 @@ def congelar_parque(fonte, pasta: Path, agora: datetime, forcar: bool, detalhar:
         os.replace(tmp, arquivo)
         print(f"Detalhe salvo: {len(detalhe)} contratos.")
     gravar(destino, {"capturado_em": agora.isoformat(timespec="seconds"), **foto})
+    if isinstance(fonte, Datasphere):           # a foto acima já está salva: um problema aqui não a derruba
+        try:
+            resumo = resumir_parque(fonte.parque_detalhe())
+            refeito, total = total_do_resumo(resumo), sum(l["valor"] for l in linhas)
+            gravar(pasta / "parque_resumo.json", {"capturado_em": agora.isoformat(timespec="seconds"), "total_refeito": refeito,
+                                                  "total_foto": total, "linhas": resumo})
+            print(f"Resumo do parque salvo: {len(resumo)} linhas, {refeito:.0f} geladeiras refeitas contra {total:.0f} na foto."
+                  + (" Atenção: a diferença é maior que a esperada." if abs(refeito - total) > 5 else ""))
+        except (ErroOData, ValueError, KeyError) as erro:
+            print(f"Atenção: o resumo do parque não foi gravado. {erro}")
     print(f"Parque salvo em {destino}: {sum(foto['gc'].get(g, 0) for g in R.GERENCIAS):.0f} geladeiras.")
 
 
-def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto, lista_ok: bool) -> list[dict]:
+def pendencias(parque_ok: bool, gm_sm, metas_ok: bool, foto, lista_ok: bool, segmentada_ok: bool) -> list[dict]:
     itens = [
         (not R.COMODATO_VALIDADO, "comodato_nao_validado", "Medidas de comodato ainda em conferência com a story do SAC."),
+        (not segmentada_ok, "segmentada", "Segmentada sem dados: a leitura de volume por marca falhou ou não fechou com o total."),
         (not lista_ok, "lista_foco", "Lista Foco sem dados: falta o secret LISTA_FOCO ou a leitura por cliente não fechou com o total."),
         (True, "metas_supervisao", "Metas de instalação da Supervisão Mista ainda não existem no Datasphere."),
         (not gm_sm, "gm_sm", "Falta informar as gerências de cada GM/SM em config/gm_sm.json."),
@@ -131,6 +166,8 @@ def main() -> None:
         print("Atenção: a leitura da Lista Foco por cliente não fechou com o total. O pilar ficou sem dados.")
         dados = {k: v for k, v in dados.items() if not k.endswith("_lista")}
 
+    dados |= coletar_marcas(fonte, dados, trimestre)
+
     arq_foto = dados_dir / "fotos" / f"{mes}.json"
     if eh_atual:
         foto = resumir_foto(dados)
@@ -149,7 +186,8 @@ def main() -> None:
     if invalidas := {g for gs in gm_sm.values() for g in gs} - set(R.GERENCIAS):
         sys.exit(f"config/gm_sm.json tem gerências desconhecidas: {', '.join(sorted(invalidas))}")
 
-    calc = Calculo(dados, foto, parque, pdvs)
+    da_segmentada = Simulado.rotas_segmentadas if a.simulado else R.ROTAS_SEGMENTADAS
+    calc = Calculo(dados, foto, parque, pdvs, da_segmentada)
     # Um contrato pode ser lançado depois da virada do mês: refaz os meses anteriores do trimestre do incentivo,
     # com a foto (base, Venda Zero e perdidos) guardada na época. Assim a soma dos meses fecha com o trimestre.
     fotos = {m: foto if a.simulado else ler(dados_dir / "fotos" / f"{m}.json")
@@ -163,7 +201,11 @@ def main() -> None:
 
     tri = niveis(calc, trimestre)
     for m, f in {**fotos, mes: foto}.items():
-        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(Calculo(dados, f, parque, pdvs), [m])})
+        c = Calculo(dados, f, parque, pdvs, da_segmentada)
+        seg = c.segmentada([m], rotas)
+        if seg:
+            seg["rotas"] = [r for r in seg["rotas"] if so_codigo(r["id"])]
+        gravar(api / "meses" / f"{m}.json", {**cab, "mes": m, **niveis(c, [m]), **({"segmentada": seg} if seg else {})})
     gravar(api / "trimestres" / f"{id_trimestre(mes)}.json",
            {**cab, "trimestre": id_trimestre(mes), "meses": trimestre, "ate_mes": mes, **tri})
     gravar(api / "index.json", {
@@ -172,9 +214,13 @@ def main() -> None:
         "trimestres": sorted(p.stem for p in (api / "trimestres").glob("*.json")),
         "gerencias": [{"id": g, "nome": n} for g, n in R.GERENCIAS.items()],
         "notas": [{"titulo": t, "texto": x} for t, x in R.NOTAS],
-        "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto, lista_ok)})
+        "pendencias": pendencias(parque_ok, gm_sm, tri["incentivo"]["instalacao"]["meta"] is not None, foto, lista_ok, "marca_meta" in dados)})
     if fora := sum(not so_codigo(r) for r in calc.rota_sv):
         print(f"Atenção: {fora} rotas ficaram fora da API porque o código não parece um código de rota.")
+    if faltam := (set(R.SUPERVISOES_SEGMENTADAS) - set(calc.segmentadas)) | (calc.rotas_segmentadas - set(calc.rota_sv)):
+        print(f"Atenção: da lista da Segmentada, não estão no cadastro: {', '.join(sorted(faltam))}.")
+    if outras := set(calc.segmentadas_base) - set(calc.segmentadas):
+        print(f"Atenção: supervisões com mais clientes da Segmentada, fora da lista: {', '.join(sorted(outras))}.")
     print(f"API gerada em {api} (mês {mes}, trimestre {id_trimestre(mes)}).")
 
 

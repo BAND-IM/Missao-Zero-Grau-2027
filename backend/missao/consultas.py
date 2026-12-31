@@ -6,7 +6,7 @@ import unicodedata
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from odata import carregar_config, iterar_paginas
+from odata import ErroOData, carregar_config, get_xml, iterar_paginas
 
 from . import regras as R
 from .lista import codigo_cliente
@@ -112,6 +112,67 @@ class Datasphere:
             if _simples(l["NF_STATUS_Nota_Fiscal"]) in aceitos:
                 soma[(codigo_rota(l[rota]), l[mes])] += float(l[vol] or 0)
         return [{"rota": r, "mes": m, "valor": v} for (r, m), v in soma.items()]
+
+    def coluna_marca(self) -> str:
+        """Nome técnico da dimensão MARCA ligada à chave da meta, a mesma do agrupador e da rota. Sai do próprio modelo."""
+        cfg = carregar_config()
+        xml = get_xml(f"{cfg.url_consumo}/analytical/{cfg.space}/{R.VOLUME}/$metadata").decode("utf-8", "replace")
+        colunas = sorted(set(re.findall(r'<Property\b[^>]*?\bName="([^"]+)"', xml)))
+        return escolher_marca(colunas)
+
+    def volume_marca_meta(self, meses: list[str]) -> list[dict]:
+        mes, rota, meta = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "META_VOLUME_Chave_Meta_SAP"
+        marca = self.coluna_marca()
+        linhas = self._linhas("analytical", R.VOLUME, [mes, rota, marca, meta],
+                              um_de(mes, meses) + " and " + igual("AGRUPADOR_PRODU_Chave_Meta_SAP", R.AGRUPADOR_REFRI))
+        return [{"rota": codigo_rota(l[rota]), "mes": l[mes], "marca": _simples(l[marca]), "valor": float(l[meta] or 0)} for l in linhas]
+
+    def volume_marca_real(self, meses: list[str]) -> list[dict]:
+        mes, rota, vol = "ANOMES_REF_Chave_Meta_SAP", "CD_ROTA_Chave_Meta_SAP", "FX_VOL_PADRAO_FAT"
+        marca, aceitos = self.coluna_marca(), {_simples(s) for s in R.STATUS_NF_REAL}
+        linhas = self._linhas("analytical", R.VOLUME, [mes, rota, marca, "NF_STATUS_Nota_Fiscal", vol],
+                              um_de(mes, meses) + " and " + igual("AGRUPADOR_PRODU_Chave_Meta_SAP", R.AGRUPADOR_REFRI)
+                              + " and " + R.FILTRO_PEDIDOS)
+        return [{"rota": codigo_rota(l[rota]), "mes": l[mes], "marca": _simples(l[marca]), "valor": float(l[vol] or 0)}
+                for l in linhas if _simples(l["NF_STATUS_Nota_Fiscal"]) in aceitos]
+
+
+def escolher_marca(colunas: list[str]) -> str:
+    """Entre as colunas do modelo, a da marca na chave da meta ou, sem ela, a única com MARCA no nome. Na dúvida, falha e diz o que achou, em vez de escolher."""
+    todas = [c for c in colunas if "MARCA" in c.upper()]
+    da_meta = [c for c in todas if c.upper().endswith("_CHAVE_META_SAP")]
+    for grupo in ([c for c in da_meta if c.upper() == "MARCA_CHAVE_META_SAP"], da_meta, todas):
+        nomes = [c for c in grupo if not c.upper().startswith("CD_")]      # o filtro é pelo nome da marca, não pelo código
+        if len(nomes) == 1:
+            return nomes[0]
+        if grupo:
+            break
+    raise ValueError(f"coluna da marca não identificada. Colunas com MARCA no modelo: {todas}")
+
+
+def coletar_marcas(fonte, dados: dict, meses: list[str]) -> dict:
+    """
+    Meta e realizado por marca, para a Segmentada. A soma de todas as marcas tem de fechar com o total de refrigerantes
+    já lido, com folga de 0,5% porque há nota nova entre uma consulta e outra. Um problema aqui deixa só a Segmentada
+    sem dado: não derruba o resto do painel.
+    """
+    try:
+        with ThreadPoolExecutor(2) as ex:
+            meta, real = ex.submit(fonte.volume_marca_meta, meses), ex.submit(fonte.volume_marca_real, meses)
+            marcas = {"marca_meta": meta.result(), "marca_real": real.result()}
+        for nome, total in (("marca_meta", "volume_meta"), ("marca_real", "volume_real")):
+            for m in meses:
+                a, b = (sum(l["valor"] for l in linhas if l["mes"] == m) for linhas in (marcas[nome], dados[total]))
+                if abs(a - b) > abs(b) * 0.005 + 0.01:
+                    raise ValueError(f"{total} de {m}: {a:.2f} somando as marcas, {b:.2f} no total")
+        lidas = {l["marca"] for l in marcas["marca_meta"] if l["valor"]}
+        if faltam := [n for n in R.MARCAS_SEGMENTADA.values() if _simples(n) not in lidas]:
+            raise ValueError(f"marcas sem meta: {', '.join(faltam)}. Marcas com meta: {', '.join(sorted(lidas))}")
+    except (ErroOData, ValueError, KeyError) as erro:
+        print(f"Atenção: a Segmentada ficou sem dados. {erro}")
+        return {}
+    pilar = {_simples(n): p for p, n in R.MARCAS_SEGMENTADA.items()}
+    return {nome: [{**l, "marca": pilar[l["marca"]]} for l in linhas if l["marca"] in pilar] for nome, linhas in marcas.items()}
 
 
 def coletar(fonte, meses: list[str], com_foto: bool = True, clientes: set[int] | None = None) -> dict:
