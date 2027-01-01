@@ -1,14 +1,16 @@
 {
- "atualizado_em": "2026-12-31T23:21:17-03:00",
+ "atualizado_em": "2027-01-01T15:17:02-03:00",
  "simulado": false,
  "comodato_validado": false,
- "mes_referencia": "202612",
- "trimestre_referencia": "2026T4",
+ "mes_referencia": "202701",
+ "trimestre_referencia": "2027T1",
  "meses": [
-  "202612"
+  "202612",
+  "202701"
  ],
  "trimestres": [
-  "2026T4"
+  "2026T4",
+  "2027T1"
  ],
  "gerencias": [
   {
@@ -154,10 +156,6 @@
   {
    "id": "metas_pares",
    "descricao": "Em 2027, Gu + Po, Ri + Ur, It + Mo e Pa + Di têm só meta conjunta, sem divisão por gerência."
-  },
-  {
-   "id": "metas_trimestre",
-   "descricao": "Metas de instalação incompletas no trimestre."
   },
   {
    "id": "metas_rota",
